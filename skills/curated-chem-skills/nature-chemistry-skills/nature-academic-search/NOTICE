@@ -1,0 +1,24 @@
+Nature Chemistry Skills
+Copyright 2026 taobaoaz for modifications
+
+This repository is a derivative work of nature-skills:
+https://github.com/Yuan1z0825/nature-skills
+
+The upstream project and this derivative are distributed under the Apache
+License, Version 2.0. The upstream Git history and existing copyright,
+license, trademark, and attribution notices are retained.
+
+Major modifications in this derivative include:
+
+- chemistry-wide research routing and a new nature-chemistry skill;
+- chemistry references spanning organic, inorganic, physical, analytical,
+  materials, polymer, catalytic, electrochemical, photochemical,
+  environmental, computational, chemical biology, medicinal, and process
+  chemistry;
+- chemistry-specific evidence, experimental safety, characterization,
+  computation, statistics, data, writing, review, figure, and presentation
+  gates; and
+- repository documentation, validation, metadata, installation links, and
+  release automation adapted for nature-chemistry-skills.
+
+See the Git history for the exact changes from the upstream project.

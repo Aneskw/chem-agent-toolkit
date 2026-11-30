@@ -1,0 +1,21 @@
+{
+  "name": "cdx-tools",
+  "version": "1.1.2",
+  "description": "Write native, editable ChemDraw .cdxml files: captioned structure grids, reaction schemes with arrows, reagents and conditions, multi-step routes. Reads .cdxml and .cdx.",
+  "author": {
+    "name": "Lancifonins"
+  },
+  "homepage": "https://github.com/Lancifonins/chem-skills",
+  "repository": "https://github.com/Lancifonins/chem-skills",
+  "license": "MIT",
+  "keywords": [
+    "chemistry",
+    "chemdraw",
+    "cdxml",
+    "reaction scheme",
+    "rdkit"
+  ],
+  "dependencies": [
+    "chem-tools"
+  ]
+}

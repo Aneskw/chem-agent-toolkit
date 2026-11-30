@@ -1,0 +1,45 @@
+name: nature-chemistry
+version: 1.4.0
+description: >
+  Chemistry-domain coordinator for the nature-* research skill suite.
+
+always_load:
+  - references/shared/skills/nature-shared/chemistry/scope-and-routing.md
+  - references/shared/skills/nature-shared/chemistry/evidence-and-reporting.md
+
+references:
+  on_demand:
+    - condition: task selection or multi-skill handoff is needed
+      path: references/workflow-map.md
+    - condition: hazardous operations, scale-up, environmental release, dual-use risk, or research-integrity concerns are present
+      path: references/shared/skills/nature-shared/chemistry/safety-and-integrity.md
+    - condition: chemical names, structures, identifiers, formulae, equations, or units must be normalized
+      path: references/shared/skills/nature-shared/chemistry/nomenclature-and-units.md
+    - condition: spectra, chromatography, diffraction, microscopy, composition, phase, structure, or purity evidence must be interpreted
+      path: references/shared/skills/nature-shared/chemistry/structure-and-characterization.md
+    - condition: NMR, IR, Raman, UV-Vis, fluorescence, chiroptical spectroscopy, EPR, or molecular spectral assignments must be audited
+      path: references/shared/skills/nature-shared/chemistry/nmr-and-molecular-spectroscopy.md
+    - condition: GC, LC, IC, CE, SEC, mass spectrometry, tandem MS, ion mobility, impurity profiling, or hyphenated analysis is involved
+      path: references/shared/skills/nature-shared/chemistry/mass-spectrometry-and-separations.md
+    - condition: chromatography data must be requested, ingested, baseline-corrected, peak-integrated, quantified, compared, quality-controlled, or plotted
+      path: references/shared/skills/nature-shared/chemistry/chromatography-analysis-workflow.md
+    - condition: powder or total scattering, surface spectroscopy, XPS, XAS, microscopy, particle sizing, area, or porosity is involved
+      path: references/shared/skills/nature-shared/chemistry/solid-state-surface-and-microscopy.md
+    - condition: SEM imaging, morphology or particle quantification, SEM-EDS spectra or maps, or EBSD orientation, phase, or grain analysis is involved
+      path: references/shared/skills/nature-shared/chemistry/sem-eds-and-ebsd-analysis.md
+    - condition: thermal analysis, elemental or trace analysis, water or volatile content, titration, or composition closure is involved
+      path: references/shared/skills/nature-shared/chemistry/thermal-elemental-and-composition-analysis.md
+    - condition: reactions, synthesis, catalysis, kinetics, isotope effects, intermediates, controls, or mechanisms must be analyzed
+      path: references/shared/skills/nature-shared/chemistry/reactions-kinetics-and-mechanisms.md
+    - condition: sampling, calibration, analytical validation, LOD or LOQ, quality control, traceability, or measurement uncertainty is involved
+      path: references/shared/skills/nature-shared/chemistry/analytical-quality-and-metrology.md
+    - condition: detailed validation planning, calibration models, performance characteristics, decision capability, uncertainty budgets, or method transfer is involved
+      path: references/shared/skills/nature-shared/chemistry/validation-calibration-and-uncertainty.md
+    - condition: electronic-structure calculations, molecular simulation, cheminformatics, property prediction, or chemical machine learning is involved
+      path: references/shared/skills/nature-shared/chemistry/computation-and-cheminformatics.md
+    - condition: materials, polymers, interfaces, catalysts, electrochemistry, photochemistry, energy devices, or structure-property claims are involved
+      path: references/shared/skills/nature-shared/chemistry/materials-catalysis-and-electrochemistry.md
+    - condition: chemical identifiers, data formats, provenance, repositories, checksums, or interoperable data packages are needed
+      path: references/shared/skills/nature-shared/chemistry/data-and-interoperability.md
+    - condition: authoritative terminology, reference data, file specifications, standards, or official chemical test guidance is needed
+      path: references/shared/skills/nature-shared/chemistry/authoritative-sources.md

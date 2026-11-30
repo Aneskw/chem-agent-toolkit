@@ -1,0 +1,20 @@
+{
+  "name": "chem-tools",
+  "version": "1.1.2",
+  "description": "Compound identity (name, CAS, SMILES, CID), GHS hazards, experimental properties, vendors, substructure and bioactive-similarity search, RDKit descriptors, SDF/RXN/PNG output.",
+  "author": {
+    "name": "Lancifonins"
+  },
+  "homepage": "https://github.com/Lancifonins/chem-skills",
+  "repository": "https://github.com/Lancifonins/chem-skills",
+  "license": "MIT",
+  "keywords": [
+    "chemistry",
+    "pubchem",
+    "chembl",
+    "rdkit",
+    "cas",
+    "ghs",
+    "cheminformatics"
+  ]
+}

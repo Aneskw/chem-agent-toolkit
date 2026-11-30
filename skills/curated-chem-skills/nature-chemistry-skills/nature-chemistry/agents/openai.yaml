@@ -1,0 +1,4 @@
+interface:
+  display_name: "Nature Chemistry"
+  short_description: "Chemistry research routing, data analysis, and evidence QA"
+  default_prompt: "Use $nature-chemistry to execute this chemistry research or data-analysis task with field-specific evidence checks and supported figures."

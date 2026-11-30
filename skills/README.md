@@ -8,6 +8,7 @@ Available instructions do not establish successful tool execution, scientific va
 
 - [Allene skill library](allene/README.md)
 - [Chemistry skill collection](legacy-pipeline/README.md)
+- [Curated chemistry skills](curated-chem-skills/README.md)
 
 ## Individual packages
 

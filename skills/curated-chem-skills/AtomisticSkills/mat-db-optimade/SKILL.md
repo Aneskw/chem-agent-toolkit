@@ -1,0 +1,68 @@
+---
+name: mat-db-optimade
+description: Query the Crystallography Open Database (COD) and other OPTIMADE-compliant databases for experimental crystal structures.
+metadata:
+  category:
+  - materials
+  venv:
+  - cpu
+---
+
+Resolve `${CLAUDE_SKILL_DIR}` to the directory containing this file. When running Bash commands from that directory, set `export CLAUDE_SKILL_DIR="$PWD"`.
+
+## Local execution
+
+Run from the package directory in the upstream scientific environment. The package-local `scripts/_vendor/venv/run` contains the upstream Linux/container launcher and environment specifications; use it to prepare the required environment. The `scripts/_vendor/src` tree contains the required tool implementations and shared modules. Configure model weights, API keys and scientific executables for the selected method.
+
+# mat-db-optimade
+
+## Goal
+To query experimental crystal structures (e.g. from the Crystallography Open Database - COD, NOMAD) using the standardized REST API provided by OPTIMADE, and to extract the structural data and metadata in a JSON format.
+
+## Instructions
+
+### Step 1. Querying an OPTIMADE Database
+
+Use the `query_optimade.py` script to fetch structure data based on standard OPTIMADE query language filters.
+
+```bash
+bash ${CLAUDE_SKILL_DIR}/scripts/_vendor/venv/run cpu python ${CLAUDE_SKILL_DIR}/scripts/query_optimade.py \
+    results.json \
+    --filter 'elements HAS ALL "Na", "Cl"' \
+    --provider cod \
+    --max_results 5
+```
+
+Parameters:
+- `output`: Path to the output JSON file where results will be stored.
+- `--filter`: The OPTIMADE filter string. (e.g., `elements HAS ALL "O", "Ti"`).
+- `--provider`: Comma-separated list of database providers. Defaults to `cod`.
+- `--max_results`: Maximum number of structures to pull per provider. Defaults to 10.
+
+### Supported Database Providers (Common short IDs)
+When using the `--provider` parameter, you can provide the following short string identifiers for well-known databases:
+- **`cod`**  – **Crystallography Open Database**: The largest open-access collection of experimentally determined crystal structures.
+- **`nmd`**  – **NOMAD**: Comprehensive repository of both theoretical methods and experimental configurations.
+- **`aflow`** – **AFLOW**: Automatic-FLOW Computational Materials Data Repository.
+- **`mp`**   – **Materials Project**: Well-known theoretical stable/unstable materials repository based on DFT.
+- **`oqmd`** – **Open Quantum Materials Database**: High-throughput DFT database of thermodynamic and structural properties.
+- **`jarvis`** – **JARVIS**: Joint Automated Repository for Various Integrated Simulations.
+
+## Constraints
+- **Environments**: The scripts require the `cpu` environment.
+- **Provider Status**: Sometimes specific providers (like Aflow or NOMAD) may experience API downtime. If a provider fails, the `optimade` client will log warnings.
+
+## References
+- Andersen, C. W., et al. "OPTIMADE, an API for exchanging materials data." *Scientific Data*, 8, 217 (2021). [DOI](https://doi.org/10.1038/s41597-021-00974-z)
+
+---
+
+**Author:** Bowen Deng
+**Contact:** [GitHub @learningmatter-mit](https://github.com/learningmatter-mit)
+
+
+## Source
+
+Adapted from [learningmatter-mit/AtomisticSkills](https://github.com/learningmatter-mit/AtomisticSkills/blob/0aee5ec716616344a5420af74a6c43cf92fdc9ce/skills/mat-db-optimade/SKILL.md) at `0aee5ec716616344a5420af74a6c43cf92fdc9ce`. Local changes cover package paths, required support files, and the selected workflow scope.
+
+Upstream terms: [LICENSE](LICENSE).

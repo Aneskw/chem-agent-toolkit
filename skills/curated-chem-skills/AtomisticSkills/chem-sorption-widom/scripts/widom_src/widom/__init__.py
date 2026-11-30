@@ -1,0 +1,25 @@
+"""
+Vendored Widom insertion implementation.
+
+This package is vendored from the widom package by CuspAI (Apache 2.0)
+to keep the chem-sorption skill self-contained. The public API is re-exported as:
+
+- `WidomInsertionResults`
+- `run_widom_insertion()`
+
+Requirements:
+    - Environment: fairchem (run with: venv/run fairchem python ...)
+    - Required packages: ase, numpy, pydantic, pymatgen
+"""
+
+import sys as _skill_sys
+from pathlib import Path as _SkillPath
+_skill_sys.path.insert(0, str((_SkillPath(__file__).resolve().parent / '../../_vendor').resolve()))
+
+# Copyright (c) 2025 CuspAI
+# Vendored from the widom package (CuspAI) for chem-sorption skill.
+# Modified by AtomisticSkills (docstring and attribution).
+
+from .run import WidomInsertionResults, run_widom_insertion
+
+__all__ = ["WidomInsertionResults", "run_widom_insertion"]
