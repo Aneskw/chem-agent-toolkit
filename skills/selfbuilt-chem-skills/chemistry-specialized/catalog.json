@@ -1,0 +1,714 @@
+{
+  "skills": [
+    {
+      "path": "aggregate-augmented-reaction-predictions",
+      "source": {
+        "repository": "https://github.com/Aneskw/chem-agent-toolkit",
+        "commit": "1e7cada4f693501b35e69b99676cdcbcc801c29c",
+        "path": "skills/generated/verified20-20260920-CABX3BR4-r01/aggregate-augmented-reaction-predictions"
+      }
+    },
+    {
+      "path": "analyst-quantify-calibrated-lcms-samples",
+      "papers": [
+        "10.1021/acs.jmedchem.5c00520"
+      ]
+    },
+    {
+      "path": "artemis-fit-calibrated-palladium-phosphorus-exafs",
+      "papers": [
+        "10.1016/j.cclet.2025.111286"
+      ]
+    },
+    {
+      "path": "artemis-fit-palladium-exafs-coordination",
+      "papers": [
+        "10.1039/d3sc06408e"
+      ]
+    },
+    {
+      "path": "augment-and-rank-retrosynthesis-predictions",
+      "source": {
+        "repository": "https://github.com/Aneskw/chem-agent-toolkit",
+        "commit": "1e7cada4f693501b35e69b99676cdcbcc801c29c",
+        "path": "models-skills/open-models/augment-and-rank-retrosynthesis-predictions"
+      }
+    },
+    {
+      "path": "auto-vtna-estimate-catalyst-order",
+      "papers": [
+        "10.1002/anie.202305680"
+      ]
+    },
+    {
+      "path": "autodock-vina-dock-prepared-ligands",
+      "papers": [
+        "10.1016/j.molstruc.2024.139035"
+      ]
+    },
+    {
+      "path": "build-encoded-reaction-space",
+      "papers": [
+        "10.1038/s41586-021-03213-y"
+      ]
+    },
+    {
+      "path": "check-mismatched-retrosynthesis-with-forward-prediction",
+      "source": {
+        "repository": "https://github.com/Aneskw/chem-agent-toolkit",
+        "commit": "1e7cada4f693501b35e69b99676cdcbcc801c29c",
+        "path": "skills/generated/verified20-20260920-P2R8K7X3-r01/check-mismatched-retrosynthesis-with-forward-prediction"
+      }
+    },
+    {
+      "path": "chem-chembl-activity",
+      "source": {
+        "repository": "https://github.com/Aneskw/chem-agent-toolkit",
+        "commit": "1e7cada4f693501b35e69b99676cdcbcc801c29c",
+        "path": "databases-skills/chembl/chem-chembl-activity"
+      }
+    },
+    {
+      "path": "chem-rdkit-compound-filter",
+      "source": {
+        "repository": "https://github.com/Aneskw/chem-agent-toolkit",
+        "commit": "1e7cada4f693501b35e69b99676cdcbcc801c29c",
+        "path": "tools-skills/rdkit/chem-rdkit-compound-filter"
+      }
+    },
+    {
+      "path": "chem-reaction-atommap-audit",
+      "source": {
+        "repository": "https://github.com/Aneskw/chem-agent-toolkit",
+        "commit": "1e7cada4f693501b35e69b99676cdcbcc801c29c",
+        "path": "tools-skills/rdkit/chem-reaction-atommap-audit"
+      }
+    },
+    {
+      "path": "chem-retro-candidate-evaluation",
+      "source": {
+        "repository": "https://github.com/Aneskw/chem-agent-toolkit",
+        "commit": "1e7cada4f693501b35e69b99676cdcbcc801c29c",
+        "path": "tools-skills/rdkit/chem-retro-candidate-evaluation"
+      }
+    },
+    {
+      "path": "chem-uspto50k-split",
+      "source": {
+        "repository": "https://github.com/Aneskw/chem-agent-toolkit",
+        "commit": "1e7cada4f693501b35e69b99676cdcbcc801c29c",
+        "path": "databases-skills/uspto50k/chem-uspto50k-split"
+      }
+    },
+    {
+      "path": "chembl-target-text-search",
+      "source": {
+        "repository": "https://github.com/Aneskw/chem-agent-toolkit",
+        "commit": "1e7cada4f693501b35e69b99676cdcbcc801c29c",
+        "path": "skills/generated/chembl-generic-route-fix-20260920/chembl-target-text-search"
+      }
+    },
+    {
+      "path": "choose-retrosynthesis-evaluation-scope",
+      "source": {
+        "repository": "https://github.com/Aneskw/chem-agent-toolkit",
+        "commit": "1e7cada4f693501b35e69b99676cdcbcc801c29c",
+        "path": "skills/generated/verified20-20260920-CABX3BR4-r01/choose-retrosynthesis-evaluation-scope"
+      }
+    },
+    {
+      "path": "committee-force-disagreement",
+      "source": {
+        "repository": "https://github.com/Aneskw/chem-agent-toolkit",
+        "commit": "1e7cada4f693501b35e69b99676cdcbcc801c29c",
+        "path": "skills/committee-force-disagreement"
+      }
+    },
+    {
+      "path": "construct-retrosynthetic-route-benchmark",
+      "source": {
+        "repository": "https://github.com/Aneskw/chem-agent-toolkit",
+        "commit": "1e7cada4f693501b35e69b99676cdcbcc801c29c",
+        "path": "skills/generated/verified20-20260920-52TVS7QP-r01/construct-retrosynthetic-route-benchmark"
+      }
+    },
+    {
+      "path": "context-aware-retrosynthetic-planning",
+      "source": {
+        "repository": "https://github.com/Aneskw/chem-agent-toolkit",
+        "commit": "1e7cada4f693501b35e69b99676cdcbcc801c29c",
+        "path": "skills/generated/verified20-20260920-52TVS7QP-r01/context-aware-retrosynthetic-planning"
+      }
+    },
+    {
+      "path": "convex-hull-reference-scale",
+      "source": {
+        "repository": "https://github.com/Aneskw/chem-agent-toolkit",
+        "commit": "1e7cada4f693501b35e69b99676cdcbcc801c29c",
+        "path": "skills/convex-hull-reference-scale"
+      }
+    },
+    {
+      "path": "copasi-simulate-competing-reaction-selectivity",
+      "papers": [
+        "10.1021/jacs.2c07969"
+      ]
+    },
+    {
+      "path": "crystalexplorer-analyze-hirshfeld-contact-fingerprints",
+      "papers": [
+        "10.1016/j.molstruc.2024.139035"
+      ]
+    },
+    {
+      "path": "defect-formation-reference",
+      "source": {
+        "repository": "https://github.com/Aneskw/chem-agent-toolkit",
+        "commit": "1e7cada4f693501b35e69b99676cdcbcc801c29c",
+        "path": "skills/defect-formation-reference"
+      }
+    },
+    {
+      "path": "delaney-esol-scaffold-evaluation",
+      "source": {
+        "repository": "https://github.com/Aneskw/chem-agent-toolkit",
+        "commit": "1e7cada4f693501b35e69b99676cdcbcc801c29c",
+        "path": "databases-skills/delaney-esol/delaney-esol-scaffold-evaluation"
+      }
+    },
+    {
+      "path": "derive-local-reaction-template-library",
+      "source": {
+        "repository": "https://github.com/Aneskw/chem-agent-toolkit",
+        "commit": "1e7cada4f693501b35e69b99676cdcbcc801c29c",
+        "path": "skills/generated/my-localretro-02/derive-local-reaction-template-library"
+      }
+    },
+    {
+      "path": "dp4plusapp-rank-stereoisomer-candidates",
+      "papers": [
+        "10.1021/acs.joc.2c01962"
+      ]
+    },
+    {
+      "path": "easyspin-compare-xq-band-frozen-spectra",
+      "papers": [
+        "10.1002/anie.202318956"
+      ]
+    },
+    {
+      "path": "easyspin-simulate-frozen-solution-epr",
+      "papers": [
+        "10.1038/s41557-025-01945-2"
+      ]
+    },
+    {
+      "path": "easyspin-simulate-solution-epr-hyperfine",
+      "papers": [
+        "10.1039/d4ob01847h"
+      ]
+    },
+    {
+      "path": "electrochemical-stability-window",
+      "source": {
+        "repository": "https://github.com/Aneskw/chem-agent-toolkit",
+        "commit": "1e7cada4f693501b35e69b99676cdcbcc801c29c",
+        "path": "skills/electrochemical-stability-window"
+      }
+    },
+    {
+      "path": "evaluate-planning-with-depth-pruning-and-set-matching",
+      "source": {
+        "repository": "https://github.com/Aneskw/chem-agent-toolkit",
+        "commit": "1e7cada4f693501b35e69b99676cdcbcc801c29c",
+        "path": "skills/generated/verified20-20260920-52TVS7QP-r01/evaluate-planning-with-depth-pruning-and-set-matching"
+      }
+    },
+    {
+      "path": "freestyle-review-peptide-msms-spectra",
+      "papers": [
+        "10.1021/acs.jmedchem.0c01464"
+      ]
+    },
+    {
+      "path": "gaussian-build-rhodium-free-energy-profiles",
+      "papers": [
+        "10.1038/s41467-024-52209-5"
+      ]
+    },
+    {
+      "path": "gaussian-calculate-dp4plus-compatible-giao-shielding",
+      "papers": [
+        "10.1021/acs.joc.2c01962"
+      ]
+    },
+    {
+      "path": "gaussian-calculate-nmr-shielding-and-couplings",
+      "papers": [
+        "10.1021/jacs.3c12597"
+      ]
+    },
+    {
+      "path": "gaussian-calculate-rhodium-thf-free-energies",
+      "papers": [
+        "10.1038/s41929-021-00643-9"
+      ]
+    },
+    {
+      "path": "gaussian-export-ecd-transition-data",
+      "papers": [
+        "10.1002/anie.202403707"
+      ]
+    },
+    {
+      "path": "gaussian-validate-palladium-stationary-points",
+      "papers": [
+        "10.1039/d2nj04657a"
+      ]
+    },
+    {
+      "path": "gln-constrained-retrosynthesis-search",
+      "source": {
+        "repository": "https://github.com/Aneskw/chem-agent-toolkit",
+        "commit": "1e7cada4f693501b35e69b99676cdcbcc801c29c",
+        "path": "skills/generated/verified-resume-20260920-29BYRNCZ-r01/gln-constrained-retrosynthesis-search"
+      }
+    },
+    {
+      "path": "goodvibes-analyze-reaction-profile-kinetics",
+      "papers": [
+        "10.1021/acs.joc.3c02322"
+      ]
+    },
+    {
+      "path": "identify-reaction-centers-and-extract-synthons",
+      "source": {
+        "repository": "https://github.com/Aneskw/chem-agent-toolkit",
+        "commit": "1e7cada4f693501b35e69b99676cdcbcc801c29c",
+        "path": "skills/generated/verified20-20260920-P2R8K7X3-r01/identify-reaction-centers-and-extract-synthons"
+      }
+    },
+    {
+      "path": "ir-spectrum-candidate-ranking",
+      "source": {
+        "repository": "https://github.com/Aneskw/chem-agent-toolkit",
+        "commit": "1e7cada4f693501b35e69b99676cdcbcc801c29c",
+        "path": "skills/ir-spectrum-candidate-ranking"
+      }
+    },
+    {
+      "path": "larch-fit-exafs-scattering-paths",
+      "papers": [
+        "10.1007/s12274-022-4395-2"
+      ]
+    },
+    {
+      "path": "localretro-single-step-retrosynthesis",
+      "source": {
+        "repository": "https://github.com/Aneskw/chem-agent-toolkit",
+        "commit": "1e7cada4f693501b35e69b99676cdcbcc801c29c",
+        "path": "models-skills/open-models/localretro-single-step-retrosynthesis"
+      }
+    },
+    {
+      "path": "localretro-template-library-preflight",
+      "source": {
+        "repository": "https://github.com/Aneskw/chem-agent-toolkit",
+        "commit": "1e7cada4f693501b35e69b99676cdcbcc801c29c",
+        "path": "models-skills/open-models/localretro-template-library-preflight"
+      }
+    },
+    {
+      "path": "matlab-estimate-oxygen18-incorporation",
+      "papers": [
+        "10.1016/j.tet.2009.04.023"
+      ]
+    },
+    {
+      "path": "microstate-aware-virtual-screening",
+      "source": {
+        "repository": "https://github.com/Aneskw/chem-agent-toolkit",
+        "commit": "1e7cada4f693501b35e69b99676cdcbcc801c29c",
+        "path": "skills/microstate-aware-virtual-screening"
+      }
+    },
+    {
+      "path": "mlip-unit-consistent-error-audit",
+      "source": {
+        "repository": "https://github.com/Aneskw/chem-agent-toolkit",
+        "commit": "1e7cada4f693501b35e69b99676cdcbcc801c29c",
+        "path": "skills/mlip-unit-consistent-error-audit"
+      }
+    },
+    {
+      "path": "mnova-calculate-internal-standard-nmr-purity",
+      "papers": [
+        "10.1021/acs.jmedchem.5c00520"
+      ]
+    },
+    {
+      "path": "mnova-review-and-export-nmr-documents",
+      "papers": [
+        "10.1038/s41467-024-48936-4"
+      ]
+    },
+    {
+      "path": "nmr-kinetics-deconvolution",
+      "source": {
+        "repository": "https://github.com/Aneskw/chem-agent-toolkit",
+        "commit": "1e7cada4f693501b35e69b99676cdcbcc801c29c",
+        "path": "skills/nmr-kinetics-deconvolution"
+      }
+    },
+    {
+      "path": "olex2-refine-small-molecule-crystal-models",
+      "papers": [
+        "10.1039/d3sc04474b"
+      ]
+    },
+    {
+      "path": "parent-standardized-lead-triage",
+      "source": {
+        "repository": "https://github.com/Aneskw/chem-agent-toolkit",
+        "commit": "1e7cada4f693501b35e69b99676cdcbcc801c29c",
+        "path": "skills/parent-standardized-lead-triage"
+      }
+    },
+    {
+      "path": "pca-doe-initial-batch",
+      "papers": [
+        "10.1038/s41586-021-03213-y"
+      ]
+    },
+    {
+      "path": "pkcsm-predict-admet-properties",
+      "papers": [
+        "10.1016/j.molstruc.2024.139035"
+      ]
+    },
+    {
+      "path": "polymorph-free-energy-comparison",
+      "source": {
+        "repository": "https://github.com/Aneskw/chem-agent-toolkit",
+        "commit": "1e7cada4f693501b35e69b99676cdcbcc801c29c",
+        "path": "skills/polymorph-free-energy-comparison"
+      }
+    },
+    {
+      "path": "pose-geometry-validity-gate",
+      "source": {
+        "repository": "https://github.com/Aneskw/chem-agent-toolkit",
+        "commit": "1e7cada4f693501b35e69b99676cdcbcc801c29c",
+        "path": "skills/pose-geometry-validity-gate"
+      }
+    },
+    {
+      "path": "ppb-inspect-multifingerprint-target-consensus",
+      "papers": [
+        "10.1002/chem.202303027"
+      ]
+    },
+    {
+      "path": "predict-class-conditioned-local-retrosynthesis",
+      "source": {
+        "repository": "https://github.com/Aneskw/chem-agent-toolkit",
+        "commit": "1e7cada4f693501b35e69b99676cdcbcc801c29c",
+        "path": "skills/generated/my-localretro-02/predict-class-conditioned-local-retrosynthesis"
+      }
+    },
+    {
+      "path": "predict-reactants-through-reaction-centers",
+      "source": {
+        "repository": "https://github.com/Aneskw/chem-agent-toolkit",
+        "commit": "1e7cada4f693501b35e69b99676cdcbcc801c29c",
+        "path": "skills/generated/verified20-20260920-74LHJIVM-r01/predict-reactants-through-reaction-centers"
+      }
+    },
+    {
+      "path": "predict-reaction-products-with-confidence-abstention",
+      "source": {
+        "repository": "https://github.com/Aneskw/chem-agent-toolkit",
+        "commit": "1e7cada4f693501b35e69b99676cdcbcc801c29c",
+        "path": "skills/generated/verified20-LJMZ9IL6-resource-label-fix/predict-reaction-products-with-confidence-abstention"
+      }
+    },
+    {
+      "path": "prepare-single-product-reaction-sequences",
+      "source": {
+        "repository": "https://github.com/Aneskw/chem-agent-toolkit",
+        "commit": "1e7cada4f693501b35e69b99676cdcbcc801c29c",
+        "path": "skills/generated/verified20-LJMZ9IL6-resource-label-fix/prepare-single-product-reaction-sequences"
+      }
+    },
+    {
+      "path": "quasi-harmonic-volume-scan",
+      "source": {
+        "repository": "https://github.com/Aneskw/chem-agent-toolkit",
+        "commit": "1e7cada4f693501b35e69b99676cdcbcc801c29c",
+        "path": "skills/quasi-harmonic-volume-scan"
+      }
+    },
+    {
+      "path": "rdkit-compare-natural-product-likeness-and-qed",
+      "papers": [
+        "10.1002/chem.202303027"
+      ]
+    },
+    {
+      "path": "reaction-center-guided-retrosynthesis",
+      "source": {
+        "repository": "https://github.com/Aneskw/chem-agent-toolkit",
+        "commit": "1e7cada4f693501b35e69b99676cdcbcc801c29c",
+        "path": "models-skills/open-models/reaction-center-guided-retrosynthesis"
+      }
+    },
+    {
+      "path": "replicate-ligand-md-stability",
+      "source": {
+        "repository": "https://github.com/Aneskw/chem-agent-toolkit",
+        "commit": "1e7cada4f693501b35e69b99676cdcbcc801c29c",
+        "path": "skills/replicate-ligand-md-stability"
+      }
+    },
+    {
+      "path": "retro-star-retrosynthetic-planning",
+      "source": {
+        "repository": "https://github.com/Aneskw/chem-agent-toolkit",
+        "commit": "1e7cada4f693501b35e69b99676cdcbcc801c29c",
+        "path": "models-skills/open-models/retro-star-retrosynthetic-planning"
+      }
+    },
+    {
+      "path": "retroprime-inference-preflight",
+      "source": {
+        "repository": "https://github.com/Aneskw/chem-agent-toolkit",
+        "commit": "1e7cada4f693501b35e69b99676cdcbcc801c29c",
+        "path": "models-skills/open-models/retroprime-inference-preflight"
+      }
+    },
+    {
+      "path": "retroprime-two-stage-inference-check",
+      "source": {
+        "repository": "https://github.com/Aneskw/chem-agent-toolkit",
+        "commit": "1e7cada4f693501b35e69b99676cdcbcc801c29c",
+        "path": "models-skills/open-models/retroprime-two-stage-inference-check"
+      }
+    },
+    {
+      "path": "scikit-learn-fit-descriptor-selectivity",
+      "papers": [
+        "10.1021/jacs.0c01637",
+        "10.1126/sciadv.adg1002"
+      ]
+    },
+    {
+      "path": "scipy-analyze-initial-rates-isotope-effects-and-orders",
+      "papers": [
+        "10.1002/anie.202419127"
+      ]
+    },
+    {
+      "path": "scipy-check-catalyst-product-ee-linearity",
+      "papers": [
+        "10.1038/s41467-025-57381-w"
+      ]
+    },
+    {
+      "path": "scipy-check-depletion-and-catalyst-rate-linearity",
+      "papers": [
+        "10.1039/c9sc00603f"
+      ]
+    },
+    {
+      "path": "scipy-compare-intensity-and-lifetime-quenching",
+      "papers": [
+        "10.1039/d4qo01153h"
+      ]
+    },
+    {
+      "path": "scipy-compare-polymer-conformation",
+      "papers": [
+        "10.1002/anie.202425648"
+      ]
+    },
+    {
+      "path": "scipy-compare-transition-state-ensemble-selectivity",
+      "papers": [
+        "10.1002/chem.202001236"
+      ]
+    },
+    {
+      "path": "scipy-extract-second-order-rates-from-absorbance",
+      "papers": [
+        "10.1039/d1cc06786a",
+        "10.1039/d4sc04852k"
+      ]
+    },
+    {
+      "path": "scipy-fit-concentration-or-pressure-orders",
+      "papers": [
+        "10.1002/anie.202424273"
+      ]
+    },
+    {
+      "path": "scipy-fit-eyring-temperature-dependence",
+      "papers": [
+        "10.1039/d3sc06408e"
+      ]
+    },
+    {
+      "path": "scipy-fit-first-order-substrate-depletion",
+      "papers": [
+        "10.1038/s41929-019-0346-z"
+      ]
+    },
+    {
+      "path": "scipy-fit-grouped-initial-rate-orders",
+      "papers": [
+        "10.1002/anie.202416089"
+      ]
+    },
+    {
+      "path": "scipy-fit-hammett-diastereoselectivity",
+      "papers": [
+        "10.1021/acscatal.2c00464"
+      ]
+    },
+    {
+      "path": "scipy-fit-hammett-enantioselectivity",
+      "papers": [
+        "10.1038/s41467-025-57381-w"
+      ]
+    },
+    {
+      "path": "scipy-fit-hammett-rate-correlations",
+      "papers": [
+        "10.1039/d5sc02831k"
+      ]
+    },
+    {
+      "path": "scipy-fit-polymerization-semilog-kinetics",
+      "papers": [
+        "10.1016/j.polymer.2022.124712",
+        "10.1021/acs.macromol.0c02198",
+        "10.1021/acs.macromol.4c00699"
+      ]
+    },
+    {
+      "path": "scipy-fit-rate-concentration-or-loading",
+      "papers": [
+        "10.1021/acs.orglett.4c04586",
+        "10.1021/acscatal.0c05225",
+        "10.1021/acscatal.5c03915",
+        "10.1021/acscatal.5c05647"
+      ]
+    },
+    {
+      "path": "scipy-fit-stern-volmer-quenching",
+      "papers": [
+        "10.1002/chem.202304010",
+        "10.1002/cjoc.202400705",
+        "10.1021/acscatal.5c04424",
+        "10.1038/s41467-022-30655-3"
+      ]
+    },
+    {
+      "path": "scipy-fit-uncaging-rate-constants",
+      "papers": [
+        "10.1039/d3sc06408e"
+      ]
+    },
+    {
+      "path": "sea-query-target-hypotheses",
+      "papers": [
+        "10.1002/chem.202303027"
+      ]
+    },
+    {
+      "path": "select-and-evaluate-graph2smiles-predictions",
+      "source": {
+        "repository": "https://github.com/Aneskw/chem-agent-toolkit",
+        "commit": "1e7cada4f693501b35e69b99676cdcbcc801c29c",
+        "path": "skills/generated/graph2smiles-20260920-r01/select-and-evaluate-graph2smiles-predictions"
+      }
+    },
+    {
+      "path": "select-reaction-smiles-augmentation",
+      "source": {
+        "repository": "https://github.com/Aneskw/chem-agent-toolkit",
+        "commit": "1e7cada4f693501b35e69b99676cdcbcc801c29c",
+        "path": "skills/generated/verified20-20260920-CABX3BR4-r01/select-reaction-smiles-augmentation"
+      }
+    },
+    {
+      "path": "skyline-calculate-modified-peptide-precursors",
+      "papers": [
+        "10.1021/acs.jmedchem.0c01464"
+      ]
+    },
+    {
+      "path": "spartan-compare-conformer-weighted-nmr",
+      "papers": [
+        "10.1021/jacs.4c11661"
+      ]
+    },
+    {
+      "path": "stda-predict-xtb-ecd-transitions",
+      "papers": [
+        "10.1002/anie.202421310"
+      ]
+    },
+    {
+      "path": "swissadme-screen-druglikeness",
+      "papers": [
+        "10.1016/j.molstruc.2024.139035"
+      ]
+    },
+    {
+      "path": "swisstargetprediction-inspect-target-hypotheses",
+      "papers": [
+        "10.1002/chem.202303027"
+      ]
+    },
+    {
+      "path": "symmetry-aware-redocking-control",
+      "source": {
+        "repository": "https://github.com/Aneskw/chem-agent-toolkit",
+        "commit": "1e7cada4f693501b35e69b99676cdcbcc801c29c",
+        "path": "skills/symmetry-aware-redocking-control"
+      }
+    },
+    {
+      "path": "synthesis-precursor-evidence",
+      "source": {
+        "repository": "https://github.com/Aneskw/chem-agent-toolkit",
+        "commit": "1e7cada4f693501b35e69b99676cdcbcc801c29c",
+        "path": "skills/synthesis-precursor-evidence"
+      }
+    },
+    {
+      "path": "template-guided-docking-box",
+      "source": {
+        "repository": "https://github.com/Aneskw/chem-agent-toolkit",
+        "commit": "1e7cada4f693501b35e69b99676cdcbcc801c29c",
+        "path": "skills/template-guided-docking-box"
+      }
+    },
+    {
+      "path": "widom-sorbent-screening",
+      "source": {
+        "repository": "https://github.com/Aneskw/chem-agent-toolkit",
+        "commit": "1e7cada4f693501b35e69b99676cdcbcc801c29c",
+        "path": "skills/widom-sorbent-screening"
+      }
+    },
+    {
+      "path": "xrd-mixture-phase-quantification",
+      "source": {
+        "repository": "https://github.com/Aneskw/chem-agent-toolkit",
+        "commit": "1e7cada4f693501b35e69b99676cdcbcc801c29c",
+        "path": "skills/xrd-mixture-phase-quantification"
+      }
+    }
+  ]
+}

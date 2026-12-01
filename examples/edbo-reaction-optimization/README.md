@@ -38,8 +38,8 @@ repository example code; it is not presented as a validated protocol from the Na
 
 | Delivered skill | Task | Writing basis | Final review |
 | --- | --- | --- | --- |
-| [build-encoded-reaction-space](../../skills/build-encoded-reaction-space/SKILL.md) | Encode supplied reaction components, clean features and expand the Cartesian search space | [basis](records/build-encoded-reaction-space/basis.json) | [review](records/build-encoded-reaction-space/review.json) |
-| [pca-doe-initial-batch](../../skills/pca-doe-initial-batch/SKILL.md) | Map an initial design through component PCA coordinates to valid rows of a prepared EDBO reaction space | [basis](records/pca-doe-initial-batch/basis.json) | [review](records/pca-doe-initial-batch/review.json) |
+| [build-encoded-reaction-space](../../skills/selfbuilt-chem-skills/chemistry-specialized/build-encoded-reaction-space/SKILL.md) | Encode supplied reaction components, clean features and expand the Cartesian search space | [basis](records/build-encoded-reaction-space/basis.json) | [review](records/build-encoded-reaction-space/review.json) |
+| [pca-doe-initial-batch](../../skills/selfbuilt-chem-skills/chemistry-specialized/pca-doe-initial-batch/SKILL.md) | Map an initial design through component PCA coordinates to valid rows of a prepared EDBO reaction space | [basis](records/pca-doe-initial-batch/basis.json) | [review](records/pca-doe-initial-batch/review.json) |
 
 The recorded development run considered three candidates and published two packages. Iterative
 Bayesian optimization was deferred under its build limit, rather than rejected as having no

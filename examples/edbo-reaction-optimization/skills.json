@@ -1,7 +1,7 @@
 [
   {
     "name": "build-encoded-reaction-space",
-    "path": "../../skills/build-encoded-reaction-space",
+    "path": "../../skills/selfbuilt-chem-skills/chemistry-specialized/build-encoded-reaction-space",
     "files": [
       {
         "path": "SKILL.md",
@@ -13,7 +13,7 @@
   },
   {
     "name": "pca-doe-initial-batch",
-    "path": "../../skills/pca-doe-initial-batch",
+    "path": "../../skills/selfbuilt-chem-skills/chemistry-specialized/pca-doe-initial-batch",
     "files": [
       {
         "path": "SKILL.md",

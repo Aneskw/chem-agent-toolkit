@@ -1,0 +1,28 @@
+{
+  "skills": [
+    {
+      "path": "prism-compare-treatments-with-control",
+      "papers": [
+        "10.1021/acs.jmedchem.5c00520"
+      ]
+    },
+    {
+      "path": "prism-plot-assay-summaries",
+      "papers": [
+        "10.1021/acs.jmedchem.0c01464"
+      ]
+    },
+    {
+      "path": "scipy-estimate-linear-regression-inference",
+      "papers": [
+        "10.1002/chem.202101078"
+      ]
+    },
+    {
+      "path": "scipy-fit-nonlinear-measurement-models",
+      "papers": [
+        "10.1002/chem.202101078"
+      ]
+    }
+  ]
+}
