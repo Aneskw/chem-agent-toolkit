@@ -62,7 +62,7 @@ Phase 0: Clarify + Mode Select → Phase 1: Disambiguate + Profile → Phase 2: 
 | Cross-domain | Interdisciplinary | Resolve each entity in its domain |
 
 ### Cross-Skill Delegation
-- Gene/protein deep-dive: `tooluniverse-target-research`
+- Gene/protein deep-dive: `target-research`
 - Drug profile: `tooluniverse-drug-research`
 - Disease profile: `tooluniverse-disease-research`
 
@@ -88,7 +88,7 @@ InterPro_get_protein_domains, UniProt_get_ptm_processing_by_accession, HPA_get_s
 GTEx_get_median_gene_expression, GO_get_annotations_for_gene, Reactome_map_uniprot_to_pathways,
 STRING_get_protein_interactions, intact_get_interactions, OpenTargets_get_target_tractability_by_ensemblID
 ```
-GPCR targets: delegate to `tooluniverse-target-research`.
+GPCR targets: delegate to `target-research`.
 
 ### 1.5 Drug Disambiguation
 **Identity**: `OpenTargets_get_drug_chembId_by_generic_name`, `ChEMBL_get_drug`, `PubChem_get_CID_by_compound_name`, `drugbank_get_drug_basic_info_by_drug_name_or_id`
@@ -224,3 +224,6 @@ Do NOT expose: raw tool outputs, dedup counts, search round details.
 Adapted from [mims-harvard/ToolUniverse](https://github.com/mims-harvard/ToolUniverse/blob/23168a559128900f743be48f4094e4b99596f672/skills/tooluniverse-literature-deep-research/SKILL.md) at `23168a559128900f743be48f4094e4b99596f672`. Local changes cover package paths, required support files, and the selected workflow scope.
 
 Upstream terms: [LICENSE](LICENSE).
+
+
+Consolidated source record: [SOURCES.md](SOURCES.md).

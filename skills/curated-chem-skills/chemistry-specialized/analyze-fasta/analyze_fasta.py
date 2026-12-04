@@ -125,6 +125,7 @@ def analyze_nucleotide(record):
     seq = record.seq
 
     seq_str = str(seq).upper()
+    seq_type = "RNA" if "U" in seq_str and "T" not in seq_str else "DNA"
 
     length = len(seq)
 
@@ -139,6 +140,7 @@ def analyze_nucleotide(record):
         "description": record.description,
 
         "length_bp": length,
+        "sequence_type": seq_type,
 
         "gc_content": round(gc_fraction(seq) * 100, 2),
 
@@ -153,6 +155,7 @@ def analyze_nucleotide(record):
             "C": comp.get("C", 0),
 
             "N": comp.get("N", 0),
+            "U": comp.get("U", 0),
 
         },
 
@@ -188,7 +191,7 @@ def analyze_nucleotide(record):
 
     stops = {"TAA", "TAG", "TGA"}
 
-    _COMPLEMENT = str.maketrans("ATCGN", "TAGCN")
+    _COMPLEMENT = str.maketrans("ACGTRYMKSWBDHVN", "TGCAYRKMSWVHDBN")
 
 
 
@@ -272,9 +275,10 @@ def analyze_nucleotide(record):
 
 
 
-    rc_seq = _revcomp(seq_str)
+    dna_sequence = seq_str.replace("U", "T")
+    rc_seq = _revcomp(dna_sequence)
 
-    orfs = _scan_orfs(seq_str, "+") + _scan_orfs(rc_seq, "-")
+    orfs = _scan_orfs(dna_sequence, "+") + _scan_orfs(rc_seq, "-")
 
     orfs.sort(key=lambda o: o["length_bp"], reverse=True)
 
@@ -288,7 +292,7 @@ def analyze_nucleotide(record):
 
     try:
 
-        mw = molecular_weight(seq, "DNA")
+        mw = molecular_weight(seq, seq_type)
 
         result["molecular_weight_da"] = round(mw, 1)
 

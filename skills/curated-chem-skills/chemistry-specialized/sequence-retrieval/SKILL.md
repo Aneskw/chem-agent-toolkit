@@ -1,6 +1,6 @@
 ---
 name: sequence-retrieval
-description: 'Retrieve DNA/RNA/protein sequences from NCBI and ENA with disambiguation. Quality hierarchy: RefSeq (NM_/NP_) > RefSeq predicted (XM_/XP_) > GenBank submissions. Use for fetching specific sequences by accession, gene-symbol-to-sequence lookup, transcript-isoform retrieval, and curated-vs-raw-submission preference.'
+description: "Resolve biological sequence identifiers and retrieve nucleotide/protein records through ToolUniverse or direct Entrez CLI. Covers gene/organism disambiguation, accession lookup, CDS translation, patent filters and source fallback."
 disable-model-invocation: true
 ---
 
@@ -305,8 +305,18 @@ Reach for this cluster when a workflow needs to hop between ID systems that this
 **When to use this instead of the dedicated tools above**: reach for dbfetch when you need one-off or batch fetches across DIFFERENT database types without juggling per-database tools/clients (e.g. grabbing a UniProt entry and a PDB entry and an EMBL entry in a short session), or specifically need `fetch_batch`'s multi-accession-in-one-call convenience. Prefer the dedicated tools above (UniProt/UniParc/ENA/NCBI) when you need their richer structured fields (cross-references, feature annotations, curation-level metadata) — dbfetch returns the database's native flat/FASTA/XML text, not a parsed structured object.
 
 
+## Additional workflows
+
+Use the primary instructions above for the default workflow. Read only the additional workflow needed for the task. Run its commands from its own directory.
+
+- [Entrez Cli](modes/entrez-cli/WORKFLOW.md): Use the direct Entrez CLI for accession search, CDS translation and patent-filtered retrieval; use the primary workflow for identity resolution and source fallback.
+
+
 ## Source
 
 Adapted from [mims-harvard/ToolUniverse](https://github.com/mims-harvard/ToolUniverse/blob/23168a559128900f743be48f4094e4b99596f672/skills/tooluniverse-sequence-retrieval/SKILL.md) at `23168a559128900f743be48f4094e4b99596f672`. Local changes cover package paths, required support files, and the selected workflow scope.
 
 Upstream terms: [LICENSE](LICENSE).
+
+
+Consolidated source record: [SOURCES.md](SOURCES.md).

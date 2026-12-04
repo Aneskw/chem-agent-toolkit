@@ -1,6 +1,6 @@
 ---
 name: molecular-property-gnn
-description: 'This skill covers graph neural networks for molecular property prediction: molecular graph construction from SMILES, SDF, RDKit molecules, and 3D conformers; node and edge featurization; 2D message-passing models; 3D continuous-filter and directional models; validation under scaffold and chemistry shifts; uncertainty estimation; and integration with molecular featurization, surrogate validation, and scientific visualization.'
+description: "Build and validate molecular graph property models with leakage-aware splits, 2D/3D features, baselines and uncertainty checks. Includes a chem_mat_data/PyTorch Lightning training CLI and an RDKit-oriented graph preparation workflow."
 domain: geometric-deep-learning
 maturity: draft
 tools:
@@ -644,8 +644,18 @@ def calibration_by_uncertainty_quantile(pred_df: pd.DataFrame, n_bins: int = 5) 
 6. Wieder, O., et al. (2020). *A compact review of molecular property prediction with graph neural networks.* Drug Discovery Today: Technologies, 37, 1-12. https://doi.org/10.1016/j.ddtec.2020.11.009
 
 
+## Additional workflows
+
+Use the primary instructions above for the default workflow. Read only the additional workflow needed for the task. Run its commands from its own directory.
+
+- [Chem Mat Training](modes/chem-mat-training/WORKFLOW.md): Use the bundled chem_mat_data/PyTorch Lightning training CLI; use the primary workflow for graph construction, validation and model comparison.
+
+
 ## Source
 
 Adapted from [SFETNI/Deep-Matter-Chem-Skills](https://github.com/SFETNI/Deep-Matter-Chem-Skills/blob/0a3ad100a791b8e34facb423e4514a1ba4bd027f/skills/geometric-deep-learning/molecular-property-gnn/SKILL.md) at `0a3ad100a791b8e34facb423e4514a1ba4bd027f`. Local changes cover package paths, required support files, and the selected workflow scope.
 
 Upstream terms: [LICENSE](LICENSE).
+
+
+Consolidated source record: [SOURCES.md](SOURCES.md).

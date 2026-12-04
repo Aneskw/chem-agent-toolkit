@@ -405,7 +405,7 @@ clade.width = 2.0
 
 # Add taxonomy information
 from Bio.Phylo.PhyloXML import Taxonomy
-taxonomy = Taxonomy(scientific_name="Homo sapiens", common_name="Human")
+taxonomy = Taxonomy(scientific_name="Homo sapiens", common_names=["Human"])
 clade.taxonomies.append(taxonomy)
 ```
 

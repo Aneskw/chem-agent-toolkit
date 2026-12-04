@@ -299,3 +299,6 @@ def illustrative_localization_score(matched_site_ions, total_ions, depth_p=0.04)
 Adapted from [GPTomics/bioSkills](https://github.com/GPTomics/bioSkills/blob/d91ed3d563019e649dc854c56ccd62551359488a/proteomics/ptm-analysis/SKILL.md) at `d91ed3d563019e649dc854c56ccd62551359488a`. Local changes cover package paths, required support files, and the selected workflow scope.
 
 Upstream terms: [LICENSE](LICENSE).
+
+
+Consolidated source record: [SOURCES.md](SOURCES.md).

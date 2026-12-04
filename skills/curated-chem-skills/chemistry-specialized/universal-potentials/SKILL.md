@@ -260,7 +260,7 @@ import numpy as np
 from pathlib import Path
 from ase.io import read, write
 from ase.optimize import FIRE
-from ase.constraints import ExpCellFilter
+from ase.filters import ExpCellFilter
 from mace.calculators import mace_mp
 
 
@@ -524,7 +524,7 @@ import numpy as np
 from pathlib import Path
 from ase.io import read, write
 from ase.optimize import FIRE
-from ase.constraints import ExpCellFilter
+from ase.filters import ExpCellFilter
 from mace.calculators import mace_mp
 
 

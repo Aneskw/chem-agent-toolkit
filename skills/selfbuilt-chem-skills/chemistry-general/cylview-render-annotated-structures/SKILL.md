@@ -1,13 +1,14 @@
 ---
 name: cylview-render-annotated-structures
-description: Use CYLview26 on Windows to turn Gaussian output or coordinate files into consistently scaled molecular figures with corrected display bonds, distance/angle/dihedral labels and reusable styles.
+description: Render annotated molecular figures, selected orbitals or charge panels in CYLview26, with reviewed
+  frame/bond identity, consistent scale and optional crystallographic views.
 ---
 
 # Annotated molecular figures with CYLview26
 
 ## Prepare the application and inputs
 
-Use **CYLview26 Windows build 1203** on Windows 10+ x86-64 with OpenGL 3.3 or later; a dedicated GPU is recommended. Obtain `CYLview26_Win_Build1203.exe` from the official [Download section](https://www.cylview.org/#download), install it and launch CYLview26. The download form requests a name and institution; email is optional. Check the installed build in **About…**. The [October 2026 manual](https://www.cylview.org/wiki.html) documents this interface. This is an interactive GUI workflow requiring desktop control or an operator handoff.
+Use **CYLview26 Windows build 1203** on Windows 10+ x86-64 with OpenGL 3.3 or later; a dedicated GPU is recommended. Obtain `CYLview26_Win_Build1203.exe` from the official [Download section](https://www.cylview.org/#download), install it and launch CYLview26. The download form requests a name and institution; email is optional. Check the installed build in **About…**. The [October 2026 manual](https://www.cylview.org/wiki.html) documents this interface. This is an interactive GUI workflow requiring desktop control or an operator handoff. The official platform alternatives documented for CYLview26 are macOS 15+ (Build 1203, ARM or Intel) and Linux x86-64 with glibc 2.35+ (Build 1204); use the selected platform's installation notes and confirm its build. The interface below follows the Windows build.
 
 Prepare:
 
@@ -78,3 +79,10 @@ Save the image, then open the exported file at its destination. Check geometry/f
 The image is the publication artifact; the pose preserves editable scene state. CYLview normally autosaves poses, styles and labels against the input file checksum when a file is closed or replaced, restoring them when the same file is reopened; this can be disabled under **Options > Automation**. Exported `.style` files transfer appearance settings between machines.
 
 Absent analysis panels mean the parser did not find the relevant data; they do not establish a successful calculation. If parsing is incomplete, inspect the raw input before trusting the displayed geometry or labels. Measurement labels describe the displayed coordinates; dashed or dotted bonds encode the chosen drawing convention.
+
+## Conditional display modes
+
+- For CIF symmetry expansion or displacement ellipsoids, read [crystallographic views](references/crystal-views.md).
+- For molecular-orbital surfaces or atomic-charge panels, read [electronic properties](references/electronic-properties.md). XYZ coordinates alone cannot supply these properties.
+
+The **Mirror** control reflects the molecule; it is not a camera rotation and can change stereochemical meaning. For multiple XYZ frames, select the intended conformer/trajectory frame and stop playback before rendering. A `.style` transfers appearance settings, not an entire atom-specific pose. **Orient** restores orientation only, whereas restoring a saved pose restores its full stored scene state.

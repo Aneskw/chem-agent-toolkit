@@ -1,86 +1,82 @@
 ---
 name: orca-screen-static-correlation
-description: Use ORCA fractional-occupation density analysis to screen the amount and spatial distribution of static correlation from prepared molecular coordinates and an electronic state.
+description: Screen potential single-reference limitations with ORCA fractional-occupation density maps and coupled-cluster
+  T1 diagnostics for prepared molecular structures and electronic states.
 ---
 
-# Screen static correlation with ORCA FOD
+# Screen static-correlation character with ORCA
 
-FOD provides a scalar diagnostic and a spatial map of potentially strongly correlated electrons. Use it as an initial indication when judging whether a single-reference treatment warrants further investigation; combine it with more sophisticated diagnostics before drawing a multireference conclusion.
+Use **FOD** to estimate the amount and spatial distribution of fractional-occupation density; use **T1** for a complementary coupled-cluster scalar diagnostic. Run either or both, according to the requested evidence and computational budget. These are screening results: small values do not establish the accuracy of a subsequent energy or property calculation.
 
-## Prepare ORCA and the molecular input
+## Environment and common inputs
 
-Use **ORCA 6.1.1**, including its bundled `orca_plot` utility. Obtain the platform build through the [official release and download links](https://www.faccts.de/orca-6-1-1/): the ORCA Forum requires registration for academic downloads; FACCTs provides academic and commercial acquisition. Follow the [installation instructions](https://www.faccts.de/docs/orca/6.1/manual/contents/quickstartguide/installation.html). The example below uses a serial calculation. Make the ORCA executables available on `PATH`, opening a new terminal after installation, or invoke them by their installed paths.
+Use **ORCA 6.1.1**, including its matching `orca_plot` utility. Obtain the platform installer through the [official release/download routes](https://www.faccts.de/orca-6-1-1/) (ORCA Forum registration for academic downloads; FACCTs for academic/commercial access). Follow [manual installation instructions, section 1.2](https://www.faccts.de/docs/orca/6.1/manual/). On Windows, unpack the installer ZIP and run its installer; a serial installation suffices for these examples. Parallel jobs additionally need the installer components and MPI version specified for that distribution. Do not launch ORCA through `mpirun`; use the ORCA driver with its full executable path.
 
-Required inputs:
+Supply:
 
-| Input | Preparation |
-|---|---|
-| Molecular geometry | A prepared single-structure XYZ file: atom count, comment line, then element and x/y/z coordinates in Ångström. |
-| Net charge | Integer molecular charge. |
-| Multiplicity | Integer `2S+1`; use the intended electronic state. |
-| Calculation directory | Put the XYZ and input file together; use a fresh directory/basename for each system to keep results distinct. |
+- A prepared single-structure XYZ file: atom count, comment line, then element and Cartesian coordinates in Å.
+- Total charge and spin multiplicity, plus the intended state/reference assignment. Geometry optimization, composition selection and state assignment are external preparation.
+- A separate working directory/basename for each structure, state and mode. Keep atom ordering so printed indices can be mapped back to the structure; ORCA atom indices start at zero.
+- For T1, basis coverage and an appropriate closed-shell or high-spin open-shell reference; see [the T1 route](references/t1.md). Spin-polarized open-shell singlets and antiferromagnetically coupled states do not have a valid T1 route through this DLPNO implementation.
 
-This workflow evaluates the supplied geometry; geometry optimization is a separate preparation step.
+Check charge, multiplicity, geometry and SCF convergence before interpreting either result. Preserve any independent wavefunction-stability assessment. If stability needs investigation, perform a separate zero-temperature HF/KS single point using `%scf STABPerform true end` with the chosen method/basis and geometry (manual section 2.16). Negative Hessian eigenvalues signal an instability in the tested space; inspect the orbitals and resolve the state/reference before proceeding. This analysis cannot be combined with finite-temperature FOD, and SCF convergence alone does not prove stability.
 
-## Run the diagnostic
+## FOD: calculation to spatial map
 
-For a neutral singlet, save this ASCII input as `screen.inp` beside the externally supplied `molecule.xyz`:
+Place `geometry.xyz` and the following complete input template in a fresh job directory as `fod.inp`:
 
 ```text
 ! FOD
-* xyzfile 0 1 molecule.xyz
+%scf
+  SmearTemp 5000
+end
+* xyzfile 0 1 geometry.xyz
 ```
 
-Replace `0 1` with the actual charge and multiplicity. The external-file coordinate directive has no closing star line. The `FOD` keyword selects **TPSS/def2-TZVP with TightSCF**, using electronic smearing at **5000 K**.
+Replace `0 1` by the supplied charge and multiplicity. `! FOD` selects TPSS/def2-TZVP and TightSCF; the explicit temperature documents the default 5000 K smearing. This is an electronic smearing parameter, not the physical sample temperature. Verify basis coverage if extending beyond the ordinary molecular elements supported by this setup.
 
-From that directory, run in a terminal (Windows Command Prompt or a POSIX shell):
+From that directory, run the installed driver. Example PowerShell commands (replace the installation path):
 
-```sh
-orca screen.inp > screen.out 2>&1
+```powershell
+& 'C:\ORCA_6.1.1\orca.exe' fod.inp > fod.out
+& 'C:\ORCA_6.1.1\orca_plot.exe' fod.gbw -i
 ```
 
-Inspect `screen.out` for SCF convergence and `ORCA TERMINATED NORMALLY` before interpreting it. Retain `screen.gbw` and `screen.densities` for plotting.
+Run the second command only after the first finishes successfully. Retain `fod.out`, `fod.gbw` and `fod.densities` together. The FOD density is named `fod.scfp_fod` **inside** the `fod.densities` container; a standalone file of that name need not exist.
 
-If deliberately choosing a different functional, replace the simple input line and add the corresponding electronic temperature. For example, the documented B3LYP alternative is:
+In `fod.out`, find `FOD:`, `N_FOD =` and `FOD BASED MULLIKEN REDUCED ORBITAL CHARGES`. Save the integrated N_FOD and atom/orbital contributions. These FOD contributions locate the density; ordinary total-density Mulliken/Löwdin populations are different quantities.
+
+In interactive `orca_plot`, use the displayed option labels, since menu numbers can differ:
+
+1. **List all available densities**; confirm `fod.scfp_fod`.
+2. **Enter type of plot** → electron density. When asked about the default density name, decline and supply exactly `fod.scfp_fod`.
+3. **Enter number of grid intervals**; 120 is a documented high-resolution example. Use adequate molecular coverage and comparable grid quality across the series.
+4. **Select output file format** → Gaussian cube.
+5. **Generate the plot**, record the actual emitted cube filename, then exit.
+
+Retain a terminal transcript of the choices, grid/bounds and output filename. Load that cube in a cube-capable molecular viewer, such as [ChimeraX](https://www.cgl.ucsf.edu/chimerax/) or Chemcraft, and display the positive FOD surface at **0.005 e/Bohr³**. Keep this isovalue fixed for comparisons; a separate 0.002 e/Bohr³ view can reveal weak features, but must be labelled and compared at that same value. Save the view/image and its settings. Large grids create large cubes and can take considerable time.
+
+### When changing the functional
+
+Keep the default TPSS route unless there is a scientific reason to change it. FOD depends strongly on the orbital gap and therefore on exact-exchange content. A documented B3LYP alternative replaces the FOD input method line and temperature together:
 
 ```text
 ! B3LYP def2-TZVP TightSCF
 %scf
   SmearTemp 9000
 end
-* xyzfile 0 1 molecule.xyz
+* xyzfile 0 1 geometry.xyz
 ```
 
-The manual's empirical prescription is `T_el = 20000 K × a_x + 5000 K`, with Fock-exchange fraction `a_x` expressed as a fraction: TPSS 0 → 5000 K, B3LYP 0.20 → 9000 K, PBE0 0.25 → 10000 K, M06-2X 0.54 → 15800 K. This is an electronic smearing parameter, not a molecular sample temperature. FOD depends strongly on the functional's gap and smearing; record both and use a consistent protocol for comparisons. See [FOD basic usage](https://www.faccts.de/docs/orca/6.1/manual/contents/spectroscopyproperties/fod.html#basic-usage) when customizing.
+Positive SmearTemp triggers FOD analysis. The manual's empirical prescription is
+`Tel = 20000 K × ax + 5000 K`, with `ax` the global exact-exchange fraction (0.20 for B3LYP). It gives 10000 K for PBE0 and 15800 K for M06-2X. Do not apply a single global fraction to an uncalibrated range-separated functional. Do not combine finite-temperature SCF with SOSCF. The spin expectation value is omitted for fractional occupations; its absence in this run is expected.
 
-## Read the scalar and atomic output
+## Interpretation and handoff
 
-In `screen.out`, locate:
+Compare structures under consistent geometry preparation, charge/state definitions, functional, basis, smearing temperature and display settings. N_FOD is a size-extensive integrated quantity, so a larger total for a larger molecule is not by itself stronger intrinsic multireference character. No universal N_FOD pass/fail threshold is supplied here.
 
-- `FOD:` and `N_FOD =`: the integrated FOD, a size-extensive scalar indicating the overall amount of static correlation. Account for molecular size when comparing values; do not invent a universal cutoff.
-- `FOD BASED MULLIKEN REDUCED ORBITAL CHARGES`: atomic/orbital contributions that help locate the signal. These refer to the FOD, rather than ordinary molecular partial charges. Match the zero-based atom labels to the input ordering.
+Report where FOD is concentrated and whether it is localized or broadly delocalized. Significant delocalized density supports concern about single-reference descriptions; negligible density at the stated contour is only a first indication. An empty surface can mean the density lies below that contour: inspect N_FOD and atomic contributions before concluding it is absent.
 
-With `SmearTemp > 0`, the FOD analysis is printed automatically. The usual spin-squared expectation is omitted because it is undefined for fractional occupations. Missing FOD output or unconverged SCF is an incomplete diagnostic, not evidence of negligible correlation.
+For scalar corroboration, follow [T1 calculation and interpretation](references/t1.md). If the diagnostics disagree, retain both observations and investigate the state/reference and method dependence; do not turn them into an automatic reliability verdict.
 
-## Export the spatial density
-
-The density named `screen.scfp_fod` is stored **inside `screen.densities`**; it need not exist as a separate file. Keep the container with `screen.gbw` and run:
-
-```sh
-orca_plot screen.gbw -i
-```
-
-Use the displayed menu labels, following this sequence:
-
-1. **List all available densities** (9): confirm `screen.scfp_fod` is present.
-2. **Enter type of plot** (1), then **electron density** (2). Reject the default density name with `n` and enter `screen.scfp_fod`.
-3. **Enter number of grid intervals** (4): enter `120`, the documented high-resolution example. This can produce large cubes and take considerable time.
-4. **Select output file format** (5): choose **Gaussian cube** (7).
-5. Confirm that the selected density is the FOD, then **Generate the plot** (11). Record the actual path printed after `PLOTTING FINISHED` / `Output file:`; do not assume the cube filename.
-6. **Exit** (12).
-
-The [utility reference](https://www.faccts.de/docs/orca/6.1/manual/contents/utilitiesvisualization/utilities.html#orca-plot) supplies these generation/exit menu numbers. Follow the live labels if they differ.
-
-Hand the resulting cube to a cube-capable molecular viewer. Display its positive isosurface at **0.005 e/Bohr³**, keeping that value fixed across compared systems. For borderline cases, additionally inspect **0.002 e/Bohr³**, explicitly labeling that different level. No visible surface at a chosen contour does not establish zero FOD.
-
-Report the input state and geometry identifier, functional/basis/SmearTemp, `N_FOD`, dominant atomic contributions, cube path, contour level and whether the map is localized or delocalized. Strong delocalized FOD motivates further multireference assessment; it does not itself prove a classification or select a replacement method. If the FOD density is missing from the container, resolve the calculation/file mismatch before interpreting an ordinary SCF density as FOD.
+Deliver the inputs and full logs, geometry/state assignments, exact ORCA version, N_FOD, relevant atom indices/contributions, density container/GBW, cube and plot transcript/settings. Add the T1 value and its calculation settings when that mode is used. State whether the evidence raises concern, gives no strong indication under these settings, or is inconclusive. A missing diagnostic, failed SCF/CC convergence or abnormal termination is a failed/incomplete screen, not a zero result.

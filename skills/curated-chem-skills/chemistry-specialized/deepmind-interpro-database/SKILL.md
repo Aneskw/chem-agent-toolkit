@@ -430,3 +430,6 @@ uv run ./scripts/interpro_client.py fetch structure
 Adapted from [google-deepmind/science-skills](https://github.com/google-deepmind/science-skills/blob/370f8f33e5bb27dffe8289ea9bdec436686613ce/skills/interpro_database/SKILL.md) at `370f8f33e5bb27dffe8289ea9bdec436686613ce`. Local changes cover package paths, required support files, and the selected workflow scope.
 
 Upstream terms: [LICENSE](LICENSE).
+
+
+Consolidated source record: [SOURCES.md](SOURCES.md).

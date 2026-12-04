@@ -463,7 +463,7 @@ print({k: g.get(k) for k in ["gene_symbol", "gene_id", "mgp_id",
 - `hmdb-database` — Local HMDB XML (220K metabolites, NMR/MS spectra, disease links) for offline queries
 - `pubchem-compound-search` — General compound property lookups (110M+ compounds) via PubChemPy
 - `kegg-database` — Pathway and orthology data complementary to MW's study/metabolite hits
-- `chembl-database-bioactivity` — Bioactivity data for the same compounds
+- `chembl` — Bioactivity data for the same compounds
 
 ## References
 

@@ -1,6 +1,6 @@
 ---
 name: general-plot-digitizer
-description: Extract continuous X-Y data from experimental spectrum images (Raman, XRD, UV-Vis, IR, etc.) via hybrid VLM + CV pipeline and agent-in-the-loop workflow.
+description: "Digitize numerical data from plot images with a metadata-driven VLM/CV pipeline or a local interactive editor and Python API. Use for extracting plotted curves and other supported chart data, with calibration and overlay inspection."
 metadata:
   category:
   - general
@@ -206,8 +206,18 @@ Full flag list: `python ${CLAUDE_SKILL_DIR}/scripts/digitize_pipeline.py --help`
 **Contact:** [GitHub @jdsanc](https://github.com/jdsanc)
 
 
+## Additional workflows
+
+Use the primary instructions above for the default workflow. Read only the additional workflow needed for the task. Run its commands from its own directory.
+
+- [Interactive Digitizer](modes/interactive-digitizer/WORKFLOW.md): Use the local browser editor or importable digitizer API for supported plot types; use the primary pipeline for metadata-driven extraction.
+
+
 ## Source
 
 Adapted from [learningmatter-mit/AtomisticSkills](https://github.com/learningmatter-mit/AtomisticSkills/blob/0aee5ec716616344a5420af74a6c43cf92fdc9ce/skills/general-plot-digitizer/SKILL.md) at `0aee5ec716616344a5420af74a6c43cf92fdc9ce`. Local changes cover package paths, required support files, and the selected workflow scope.
 
 Upstream terms: [LICENSE](LICENSE).
+
+
+Consolidated source record: [SOURCES.md](SOURCES.md).

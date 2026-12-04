@@ -842,3 +842,6 @@ fig.show()
 Adapted from [jaechang-hits/SciAgent-Skills](https://github.com/jaechang-hits/SciAgent-Skills/blob/65d6ceb875e20b751ffb3a6d8ee19516558789e1/skills/data-visualization/plotly-interactive-plots/SKILL.md) at `65d6ceb875e20b751ffb3a6d8ee19516558789e1`. Local changes cover package paths, required support files, and the selected workflow scope.
 
 Upstream terms: [LICENSE](LICENSE).
+
+
+Consolidated source record: [SOURCES.md](SOURCES.md).

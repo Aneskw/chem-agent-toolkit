@@ -35,14 +35,13 @@ class PolymerHandler:
     
     def is_polymer_smiles(self, smiles: str) -> bool:
         """检查 SMILES 是否为聚合物"""
-        polymer_markers = ['*', '[n]', '[[', ']]']
+        polymer_markers = ['*', '[[', ']]']
         return any(marker in smiles for marker in polymer_markers)
     
     def clean_polymer_smiles(self, smiles: str) -> str:
         """清理聚合物 SMILES 以便 RDKit 处理"""
         clean = re.sub(r'\[\*:\d+\]', '[H]', smiles)
         clean = clean.replace('*', '[H]')
-        clean = re.sub(r'\[n\]', '', clean)
         clean = clean.replace('[[', '').replace(']]', '')
         return clean if clean else smiles
 

@@ -1,6 +1,7 @@
 ---
 name: scipy-compare-intensity-and-lifetime-quenching
-description: Fit Stern–Volmer intensity ratios and optional independently fitted lifetime ratios with SciPy, inspect regression diagnostics, and compare quenching trends from prepared measurements.
+description: Fit Stern–Volmer intensity ratios and optional independently fitted lifetime ratios with SciPy, inspect
+  regression diagnostics, and compare quenching trends from prepared measurements.
 ---
 
 # Fit and compare Stern–Volmer relationships
@@ -113,3 +114,5 @@ The dynamic relation is defined by [IUPAC](https://goldbook.iupac.org/terms/view
 The simple regressions do not include shared-reference uncertainty or correlation between ratios. Their standard errors alone are insufficient for a formal test of equality between the two trends; use an independently justified error model if that inference is required.
 
 For return-field and missing-data details, consult the [SciPy linregress reference](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.linregress.html).
+
+Keep intensity and lifetime Stern-Volmer quantities separate and match their concentration/time units. A fitted slope does not alone distinguish static and dynamic quenching; corrections, lifetimes and the scientific model determine that interpretation. If converting a slope to a bimolecular rate, supply the unquenched lifetime in compatible units and state the assumed dynamic-quenching model.

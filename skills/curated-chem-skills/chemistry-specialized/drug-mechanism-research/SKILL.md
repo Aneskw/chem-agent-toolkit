@@ -48,10 +48,10 @@ The LLM already knows drug pharmacology. This skill teaches HOW TO INVESTIGATE u
 
 ## NOT for (use other skills)
 
-- Drug safety/adverse events profiling -> `tooluniverse-adverse-event-detection`
-- Drug repurposing/new indications -> `tooluniverse-drug-repurposing`
+- Drug safety/adverse events profiling -> `adverse-event-detection`
+- Drug repurposing/new indications -> `drug-repurposing`
 - Target druggability assessment -> `tooluniverse-drug-target-validation`
-- Network pharmacology/polypharmacology -> `tooluniverse-network-pharmacology`
+- Network pharmacology/polypharmacology -> `network-pharmacology`
 - CPIC dosing guidelines specifically -> `tooluniverse-pharmacogenomics`
 
 ---

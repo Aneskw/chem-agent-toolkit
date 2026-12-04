@@ -81,7 +81,7 @@ When a real PPTX has been generated, run `scripts/audit_pptx_quality.py` unless 
 - The static layer is versioned and reviewable. Adding a new paper-type arc is one new fragment plus one manifest line.
 - The dynamic layer keeps each invocation cheap: only the arc for this paper enters context up front; heavy design and QA material loads only when that step runs.
 - The router itself is short on purpose. Update fragments, not this file, when adding scope.
-- This structure mirrors `nature-writing`, `nature-polishing`, and `nature-reader` so shared content lives in `nature-shared/`.
+- This structure mirrors `kdense-scientific-writing`, `nature-polishing`, and `nature-reader` so shared content lives in `nature-shared/`.
 
 
 ## Source

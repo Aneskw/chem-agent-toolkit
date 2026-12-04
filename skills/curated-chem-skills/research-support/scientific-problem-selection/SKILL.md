@@ -24,9 +24,9 @@ Apply when users:
 
 **NOT for** (route elsewhere):
 - Clinical trial feasibility scoring on a specific indication/drug → `tooluniverse-clinical-trial-design`
-- Pure literature synthesis with no strategy decision attached → `tooluniverse-literature-deep-research`
+- Pure literature synthesis with no strategy decision attached → `literature-deep-research`
 - NIH portfolio, funding trend, or PI/institution analysis → `tooluniverse-nih-funding-landscape`
-- Drug target or disease biology deep dives → `tooluniverse-target-research`, `tooluniverse-disease-research`
+- Drug target or disease biology deep dives → `target-research`, `tooluniverse-disease-research`
 
 This skill produces a decision framework and a short written artifact. It does not run wet-lab or computational experiments itself — it decides whether they're worth running.
 

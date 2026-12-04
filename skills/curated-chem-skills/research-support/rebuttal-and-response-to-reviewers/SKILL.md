@@ -1,6 +1,6 @@
 ---
 name: rebuttal-and-response-to-reviewers
-description: Plan and write responses to peer review, including journal "response to reviewers" letters for revise-and-resubmit, conference rebuttals under strict length limits (OpenReview/ICLR, NeurIPS, ICML, ACL ARR, CVPR), author responses to meta-reviews, and appeals. Use when a user receives reviews, must triage reviewer comments, draft point-by-point replies, decide what new experiments to run, disagree respectfully with a reviewer, or track manuscript changes for a revision. For authors answering reviews of their own manuscript; to write a review of someone else's paper, use peer-review instead.
+description: "Prepare evidence-based responses to peer reviewers, including comment triage, revision plans, response letters and editor cover notes. Includes journal-specific LaTeX and marked-revision workflows."
 license: MIT
 compatibility: No runtime dependencies.
 metadata:
@@ -94,8 +94,18 @@ resolve and why, and confirm all co-authors approved the revision.
 `ml-paper-writing`, `scientific-critical-thinking`, `statistical-analysis`.
 
 
+## Additional workflows
+
+Use the primary instructions above for the default workflow. Read only the additional workflow needed for the task. Run its commands from its own directory.
+
+- [Journal Response](modes/journal-response/WORKFLOW.md): Use the journal-oriented response package for its LaTeX and marked-revision delivery requirements.
+
+
 ## Source
 
 Adapted from [KalarisLabs/research-agent-skills](https://github.com/KalarisLabs/research-agent-skills/blob/a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa/skills/rebuttal-and-response-to-reviewers/SKILL.md) at `a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa`. Local changes cover package paths, required support files, and the selected workflow scope.
 
 Upstream terms: [LICENSE](LICENSE).
+
+
+Consolidated source record: [SOURCES.md](SOURCES.md).

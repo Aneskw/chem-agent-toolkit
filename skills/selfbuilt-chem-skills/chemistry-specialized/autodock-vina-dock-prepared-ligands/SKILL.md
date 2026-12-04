@@ -1,60 +1,79 @@
 ---
 name: autodock-vina-dock-prepared-ligands
-description: Dock chemically checked ligand PDBQT files into a rigid receptor with AutoDock Vina, configure the search box, and interpret ranked poses and affinity scores.
+description: Prepare a curated receptor and explicit-hydrogen 3D ligand SDFs, dock into a supplied protein binding
+  box with AutoDock Vina, and export ranked poses with Meeko for structural inspection.
 ---
 
-# Dock prepared ligands with AutoDock Vina
+# Prepare, dock and export ligand poses
 
-## Setup and input handoff
+Use AutoDock Vina 1.2.7 with Meeko 0.8.0 for rigid-receptor, noncovalent docking with Vina scoring. The result is a ranked set of predicted ligand poses and scores, with SDF structures that retain the ligand's bond orders.
 
-Use **AutoDock Vina 1.2.7** with Vina scoring. Obtain the executable matching your OS and architecture from the [official release assets](https://github.com/forlilab/AutoDock-Vina/releases/tag/v1.2.7). Assets include `vina_1.2.7_win.exe` and Linux/macOS x86_64 and aarch64 binaries. On Unix, grant execute permission to the downloaded binary. The commands below assume it is available on PATH as `vina`; otherwise use its full path. In PowerShell, invoke a quoted executable path with `&`.
+## Environment and starting inputs
 
-Require these external inputs in a working directory:
+Obtain the platform-specific **Vina executable** from the [v1.2.7 release](https://github.com/forlilab/AutoDock-Vina/releases/tag/v1.2.7). Put it on PATH as `vina` or substitute its full executable path in the commands. Installing the Python `vina` package alone does not install this CLI.
 
-| Input | Contract |
-| --- | --- |
-| `receptor.pdbqt` | Chemically checked, prepared rigid receptor, with appropriate protonation and atom types. |
-| `ligand.pdbqt` | One prepared 3D ligand, with checked protonation, atom types and rotatable-bond definition. |
-| `box.txt` | Justified binding-site box in the receptor's coordinate frame: center coordinates and full side lengths in angstroms. |
+Use Meeko **0.8.0** in a Python **3.10 or later** environment; Python 3.11 or 3.12 is suitable for its ProDy reader. Follow the official [Meeko setup instructions](https://github.com/forlilab/Meeko/blob/v0.8.0/docs/source/installation.rst) and [release page](https://github.com/forlilab/Meeko/releases/tag/v0.8.0). Required dependencies include NumPy, SciPy, RDKit, Gemmi and tqdm; **ProDy is also needed for the `-i` receptor command below**. Meeko's pip package does not resolve these dependencies automatically. After preparing those dependencies, install the pinned package with `python -m pip install meeko==0.8.0`. Its installed console commands are `mk_prepare_receptor.py`, `mk_prepare_ligand.py` and `mk_export.py`; use the active environment's executables.
 
-Preparation is a handoff. If you only have PDB/SDF structures, obtain checked PDBQT files first; the [official preparation tutorial](https://github.com/forlilab/AutoDock-Vina/blob/v1.2.7/docs/source/docking_basic.rst) describes Meeko preparation. Renaming a structure file does not prepare it. This workflow keeps the receptor rigid and uses no `--flex` input. Vina computes its affinity maps internally; AutoGrid maps are unnecessary here.
+| Supplied input | Contract |
+|---|---|
+| `receptorH.pdb` | Curated protein coordinates, with intended hydrogens/protonation, residue identities, alternate locations and retained components already decided. |
+| `ligand.sdf` | One ligand with correct bonds, stereochemistry, chosen protonation/tautomer state, **all hydrogens present as atoms**, and 3D coordinates. |
+| Binding box | Center `(CX, CY, CZ)` in the receptor coordinate frame and full dimensions `(X, Y, Z)`, all in **angstroms**, not grid-point counts. |
 
-## Configure and dock
+Receptor repair, ligand state selection and generating missing ligand 3D coordinates are external preparation. This workflow performs PDB/SDF-to-PDBQT preparation itself. Flexible or covalent docking, simultaneous ligand docking, specialized metal parameterization and crystal-reference RMSD validation need other protocols.
 
-Create `box.txt` with the following six keys. These numbers are the official **1IEP tutorial example**, usable only with the corresponding coordinates. Replace all six values with the justified box for your target:
+## Prepare one receptor and one ligand
 
-```text
-center_x = 15.190
-center_y = 53.903
-center_z = 16.917
-size_x = 20.0
-size_y = 20.0
-size_z = 20.0
-```
-
-Sizes are angstroms, not AutoDock4 grid-point counts. Cover the binding region and room for the ligand; enlarging the box makes the search harder.
-
-From the directory containing the three inputs, run:
+Work in a calculation directory containing the supplied files; all relative paths below resolve there. Use distinct directories or basenames for separate calculations. The following box values illustrate the upstream 1IEP example: replace them with the supplied site's dimensions and center. `32` is an adaptable search-effort example, not a universal convergence criterion.
 
 ```sh
-vina --receptor receptor.pdbqt --ligand ligand.pdbqt --config box.txt --scoring vina --exhaustiveness 32 --seed 12345 --out poses.pdbqt > docking.log 2>&1
+mk_prepare_receptor.py -i receptorH.pdb -o receptor -p -v --box_size 20 20 20 --box_center 15.190 53.903 16.917
+mk_prepare_ligand.py -i ligand.sdf -o ligand.pdbqt
 ```
 
-Relative paths resolve from this working directory. Choose fresh output names for each run and ligand. Read `docking.log` after completion; it captures terminal output and errors. The receptor and ligand files remain inputs; `poses.pdbqt` contains predicted ligand poses.
+The first command writes `receptor.pdbqt`, `receptor.box.txt` (Vina configuration) and `receptor.box.pdb` (box visualization). Check that the box covers the intended binding site in the receptor frame. For a PDB input without ProDy, replace `-i receptorH.pdb` with `--read_pdb receptorH.pdb`.
 
-| Control | Meaning |
-| --- | --- |
-| `--exhaustiveness 32` | Example search effort from the tutorial; default is 8. Increase effort for harder searches without treating this as a guarantee of accuracy. |
-| `--seed 12345` | Illustrative explicit random seed. Preserve the seed together with all inputs, version and parameters for repeat comparisons. |
-| `--num_modes` | Maximum output modes; default 9, not a promise of nine poses. |
-| `--energy_range` | Output window above the best score; default 3 kcal/mol. |
+Keep biologically required waters, cofactors and ions according to the supplied receptor model. If curated residue exclusions still need applying during preparation, use the [residue-selection reference](references/residue-selection.md); do not discard unrecognized residues merely to make preparation succeed. Resolve residue-template or missing-atom errors against the curated model before docking.
 
-For several ligands, repeat this single-ligand invocation with distinct output/log paths. Keep receptor, box, scoring function and search settings consistent across comparisons; preserve the actual command and inputs with each result.
+The second command writes `ligand.pdbqt`. Preserve its `REMARK SMILES` and associated index-mapping remarks through docking: Meeko uses them later to recover chemistry. Small-molecule PDB input and generic PDBQT-to-SDF conversion cannot reliably supply that bond-order information.
 
-## Read and report the results
+## Dock, export and inspect
 
-Read the `mode | affinity | dist from best mode` table in `docking.log` alongside the models in `poses.pdbqt`. Report the ligand identity, mode number, affinity in **kcal/mol**, scoring function, box and search settings. More negative Vina scores rank as more favorable within this scoring model; they are predictions, not measured binding affinities or proof of inhibition. AutoDock4 and Vina scores are not directly comparable.
+```sh
+vina --receptor receptor.pdbqt --ligand ligand.pdbqt --config receptor.box.txt --scoring vina --exhaustiveness 32 --out poses.pdbqt
+mk_export.py poses.pdbqt -s poses.sdf
+```
 
-The `rmsd l.b.` and `rmsd u.b.` columns give lower and upper RMSD bounds relative to Vina's best mode. The best mode's zero distance is expected and does not establish redocking accuracy. Validation against a crystallographic ligand needs a separate, explicitly supplied experimental-pose comparison; do not substitute the terminal RMSD columns for it. Input protonation matters even though output hydrogen coordinates are arbitrary under Vina's united-atom scoring.
+Vina computes its grids internally for this scoring function; AutoGrid/AD4 map generation is unnecessary. Save the terminal output, including the actual random seed and score table, alongside the commands, tool versions, inputs and box. For a planned repeated run, `--seed INTEGER` sets an explicit seed; record the chosen integer and search settings.
 
-Fewer modes can be normal because the search finds fewer distinct poses or the energy window filters them. The warning `Could not find any poses. No poses were written.` indicates no pose output was produced. A missing or empty pose output is not evidence of nonbinding. Inspect the log and process exit status: configuration/PDBQT parse errors, missing parameters, and file-open errors require correction before interpreting results. If a search completes but poses are implausible, revisit the prepared structures and box, then consider increased exhaustiveness or a recorded alternative seed. Docking and scoring remain approximate.
+`poses.pdbqt` contains ranked docking models. Meeko writes one SDF record per exported Vina pose, in pose order, and stores available score data under the SDF `meeko` property as JSON (`free_energy` is the docking score). Retain the original PDBQT and terminal table as the rank/score record. Open `poses.sdf` with the original curated receptor in a molecular viewer, preserving the coordinate frame, to inspect placement and chemical contacts. Export restores bond orders but calculates omitted carbon-bound hydrogen positions with RDKit; those positions are not all optimized docking coordinates.
+## Several independent ligands
+
+Reuse the same receptor and box. For separate one-ligand SDFs, repeat the ligand preparation, docking and export commands with unique ligand/output names. For a multi-record SDF, prepare individual PDBQTs first:
+
+```sh
+mk_prepare_ligand.py -i library.sdf --multimol_outdir ligands
+```
+
+Inspect preparation messages and map the generated filenames back to the input records; failed preparations must remain recorded as failures. Create an output directory `poses` before docking. Use actual generated names in place of `ligA` and `ligB` in this two-ligand example; explicit filenames avoid shell-dependent wildcard expansion:
+
+```sh
+vina --receptor receptor.pdbqt --batch ligands/ligA.pdbqt --batch ligands/ligB.pdbqt --config receptor.box.txt --scoring vina --exhaustiveness 32 --dir poses
+mk_export.py poses/ligA_out.pdbqt -s poses/ligA_out.sdf
+mk_export.py poses/ligB_out.pdbqt -s poses/ligB_out.sdf
+```
+
+`--batch` docks ligands sequentially, independently. Passing several files to `--ligand` instead requests simultaneous docking and changes the scientific problem. Batch output is `<ligand_basename>_out.pdbqt`; duplicate names receive an index. Export each actual output filename and keep its ligand identity attached to scores and poses.
+
+## Read the results and handle failures
+
+- The terminal `affinity` is a scoring-function prediction in kcal/mol. More negative scores rank better under the same scoring setup; they do not measure experimental affinity, inhibition or selectivity. Do not compare Vina and AD4 scores as one scale.
+- `rmsd l.b.` and `rmsd u.b.` are distances from the best predicted mode for this invocation. They are not RMSDs against a crystal reference and do not validate accuracy.
+- The default maximum is nine output modes (`--num_modes 9`), with a default score window of 3 kcal/mol (`--energy_range 3`). Filtering and pose diversity can yield fewer modes. The returned set is not an exhaustive inventory of binding configurations. Increased exhaustiveness improves search effort without certifying the answer.
+- Treat preparation errors, a missing/no-pose docking output or an empty SDF as an incomplete calculation, not evidence of nonbinding. Check command status and messages before using each downstream file; prevent an older output from being mistaken for a new result.
+- Meeko export warnings such as `molecule ... not converted to RDKit/SD File` indicate missing structures even if some records were written. Missing SMILES/mapping remarks require re-preparation and re-docking from the original ligand; guessing bonds cannot repair a chemically faithful export.
+
+Deliver the prepared receptor and box, each ligand PDBQT, raw docking PDBQT, exported SDF, terminal output and a compact ligand/pose/score inventory. Report failed ligands separately so a partial batch is not presented as complete coverage. Review poses in their receptor context; scoring and finite stochastic search remain approximate.
+## Already prepared PDBQT inputs
+
+When chemically checked receptor/ligand PDBQT files are already supplied, skip SDF/Meeko preparation and use [direct docking](references/prepared-pdbqt.md). Keep the same pocket, receptor-state and scoring assumptions. Preparation performed twice is not an improvement, and a docking score is not a measured affinity.

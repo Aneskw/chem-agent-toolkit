@@ -47,9 +47,9 @@ Apply when users:
 - Want to identify hub genes in disease networks as therapeutic targets
 
 **NOT for** (use other skills instead):
-- Simple drug repurposing without network analysis -> `tooluniverse-drug-repurposing`
+- Simple drug repurposing without network analysis -> `drug-repurposing`
 - Single target validation -> `tooluniverse-drug-target-validation`
-- Adverse event detection only -> `tooluniverse-adverse-event-detection`
+- Adverse event detection only -> `adverse-event-detection`
 
 ---
 
@@ -210,3 +210,6 @@ When a tool fails, try the next in chain before reporting "no data":
 Adapted from [mims-harvard/ToolUniverse](https://github.com/mims-harvard/ToolUniverse/blob/23168a559128900f743be48f4094e4b99596f672/skills/tooluniverse-network-pharmacology/SKILL.md) at `23168a559128900f743be48f4094e4b99596f672`. Local changes cover package paths, required support files, and the selected workflow scope.
 
 Upstream terms: [LICENSE](LICENSE).
+
+
+Consolidated source record: [SOURCES.md](SOURCES.md).

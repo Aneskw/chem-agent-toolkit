@@ -1,6 +1,6 @@
 ---
 name: bioskills-bio-entrez-search
-description: Search NCBI databases using Biopython Bio.Entrez (ESearch, EInfo, EGQuery, ESpell). Use when finding records by keyword, building reproducible field-qualified queries, navigating the Entrez Query Translator, exploiting the history server for large result sets, handling retmax caps, or interpreting weekly index lag. Covers PubMed, Nucleotide, Protein, Gene, SRA, GEO, Assembly, Taxonomy, ClinVar, dbSNP.
+description: Search NCBI databases using Biopython Bio.Entrez (ESearch, EInfo, ESpell). Use when finding records by keyword, building reproducible field-qualified queries, navigating the Entrez Query Translator, exploiting the history server for large result sets, handling retmax caps, or interpreting weekly index lag. Covers PubMed, Nucleotide, Protein, Gene, SRA, GEO, Assembly, Taxonomy, ClinVar, dbSNP.
 tool_type: python
 primary_tool: Bio.Entrez
 ---
@@ -18,7 +18,7 @@ package and adapt the example to match the actual API rather than retrying.
 
 # Entrez Search
 
-**"Find NCBI records matching a query"** -> ESearch returns matching record UIDs (not full records) from one NCBI database; EGQuery returns counts across all databases; EInfo describes a database's searchable fields and update timestamp.
+**"Find NCBI records matching a query"** -> ESearch returns matching record UIDs (not full records) from one NCBI database; ESearch with retmax=0 returns a count for each selected database; EInfo describes a database's searchable fields and update timestamp.
 
 The single most important fact: ESearch returns *UIDs* (PMIDs, GI numbers, gene IDs, etc.), not records. To get content the agent must call EFetch or ESummary. Forgetting this is the most common Entrez mistake.
 
@@ -59,12 +59,12 @@ The translator may expand `human` to the full taxonomy subtree, or coerce a gene
 | "Give me 20 matching UIDs" | ESearch | UIDs | 1 call |
 | "Give me ALL matching UIDs (>10K)" | ESearch + `usehistory='y'` | WebEnv/QueryKey | 1 call (then EFetch chunks server-side) |
 | "Does record X exist in db Y?" | ESearch with `term='X[Accn]'` | UIDs | 1 call |
-| "Which NCBI databases mention X at all?" | EGQuery | Counts across every db | 1 call |
+| "Which NCBI databases mention X at all?" | ESearch loop | Counts across selected databases | 1 call per db |
 | "What searchable fields does db Y have?" | EInfo with `db=Y` | FieldList | 1 call |
 | "Last update timestamp for db Y?" | EInfo with `db=Y` | `LastUpdate` | 1 call |
 | "Did the user misspell X?" | ESpell | Spelling suggestion | 1 call |
 
-EGQuery has been semi-deprecated since the 2022 site refactor — it still works but counts can lag the per-database indexes by 1-2 days. For authoritative cross-database counts, loop ESearch over a curated db list instead.
+Use ESearch over a selected database list for cross-database counts; the former EGQuery endpoint is retired.
 
 ## retmax silent caps
 
@@ -305,3 +305,6 @@ NCBI's terms of use ask that heavy automated queries run outside US weekday busi
 Adapted from [GPTomics/bioSkills](https://github.com/GPTomics/bioSkills/blob/d91ed3d563019e649dc854c56ccd62551359488a/database-access/entrez-search/SKILL.md) at `d91ed3d563019e649dc854c56ccd62551359488a`. Local changes cover package paths, required support files, and the selected workflow scope.
 
 Upstream terms: [LICENSE](LICENSE).
+
+
+Consolidated source record: [SOURCES.md](SOURCES.md).

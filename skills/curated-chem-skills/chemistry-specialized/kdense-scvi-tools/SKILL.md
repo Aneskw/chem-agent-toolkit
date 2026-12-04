@@ -1,6 +1,6 @@
 ---
 name: kdense-scvi-tools
-description: Fits probabilistic models for single-cell omics, including scVI batch integration, scANVI annotation, totalVI CITE-seq, MultiVI RNA/ATAC integration, and posterior differential expression. Use for generative modeling, reference mapping, multimodal analysis, or model-based uncertainty; use scanpy for standard preprocessing and exploratory analysis.
+description: "Select and use scvi-tools models for single-cell and multimodal data, preserving count and covariate contracts. Includes scVI/scANVI workflows for latent embeddings, label transfer and differential-expression output."
 license: BSD-3-Clause license
 compatibility: Requires Python 3.12+ and scvi-tools with model-specific dependencies. CPU supported; accelerator requirements depend on PyTorch and hardware. Network access is needed for installation or optional dataset/genome downloads, not local model fitting.
 metadata:
@@ -194,8 +194,18 @@ the author list, year, and version from that record. If the record lists a journ
 or publisher DOI, cite the published version instead.
 
 
+## Additional workflows
+
+Use the primary instructions above for the default workflow. Read only the additional workflow needed for the task. Run its commands from its own directory.
+
+- [Scvi Workflow](modes/scvi-workflow/WORKFLOW.md): Use the portable scVI/scANVI workflow and saved output contract; use the primary guide for model selection across modalities.
+
+
 ## Source
 
 Adapted from [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills/blob/c21d13b3cc2894680229ba9959a53281acb9200e/skills/scvi-tools/SKILL.md) at `c21d13b3cc2894680229ba9959a53281acb9200e`. Local changes cover package paths, required support files, and the selected workflow scope.
 
 Upstream terms: [LICENSE.md](LICENSE.md).
+
+
+Consolidated source record: [SOURCES.md](SOURCES.md).

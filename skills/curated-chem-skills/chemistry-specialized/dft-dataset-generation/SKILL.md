@@ -384,7 +384,7 @@ def prepare_vasp_batch(
             user_kpoints_settings={
                 "reciprocal_density": int(1 / KPOINT_DENSITY_REC**3),
             },
-            potcar_functional=potcar_functional,
+            user_potcar_functional=potcar_functional,
         )
         vis.write_input(str(calc_dir))
 

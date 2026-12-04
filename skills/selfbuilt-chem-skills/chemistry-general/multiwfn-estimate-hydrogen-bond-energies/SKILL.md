@@ -1,86 +1,69 @@
 ---
 name: multiwfn-estimate-hydrogen-bond-energies
-description: Use Multiwfn to identify hydrogen-bond critical points in a prepared wavefunction, extract electron density, and estimate individual or summed hydrogen-bond energies for neutral complexes.
+description: Use Multiwfn to identify hydrogen-bond critical points in a prepared wavefunction and estimate contact-specific
+  binding energies from electron density with justified neutral or charged regressions.
 ---
 
-# Estimate hydrogen-bond energies from Multiwfn topology
+# Estimate hydrogen-bond binding energies from QTAIM density
 
-## Prepare the analysis
+Use this workflow for identified donor–H/acceptor contacts in a prepared molecular wavefunction. It connects each hydrogen-bond BCP to its atoms before applying the density correlation. Outputs are QTAIM descriptors and empirical contact estimates; they do not give solution reaction free energies or energies from NCI surface colors.
 
-Use **Multiwfn 2026.11.3, Windows 64-bit**, with its graphical interface for checking bond paths. Obtain the binary archive from the [official download page](http://sobereva.com/multiwfn/download.html), selecting `Multiwfn_2026.11.3_bin_Win64.7z`, and extract it with its supporting files. No compilation is required. Obtain the matching [2026.11.3 manual](http://sobereva.com/multiwfn/misc/Multiwfn_manual_2026.11.3.pdf); sections 2.1.1, 2.2, 2.5 and 4.2.1 document this path.
+## Prepare the inputs and software
+
+Use **Multiwfn 2026.11.29**, Windows 64-bit full binary package, from the official [download page](http://sobereva.com/multiwfn/download.html). Obtain the [matching manual](http://sobereva.com/multiwfn/misc/Multiwfn_manual_2026.11.29.pdf). Unpack the binary archive intact, retaining its DLLs and settings.ini; no compilation is required. Manual section 2.1.1 describes Windows setup. Set nthreads in settings.ini to the machine's physical CPU core count. This walkthrough uses the graphical CP inspection available in the full package.
 
 Required inputs:
 
-| Input | Requirement |
-|---|---|
-| Wavefunction | A prepared `.fch`/`.fchk`, `.wfn` or `.wfx` carrying the electron wavefunction, not just coordinates or a Gaussian text log. |
-| Candidate bonds | Donor, hydrogen and acceptor atom identities mapped to the loaded structure's atom indices. |
-| Calculation provenance | Geometry identity, total charge, electronic method, basis and relevant calculation settings. Confirm eligibility for the neutral-complex relation before calculating energies. |
+- A prepared .wfn or .fchk file containing the electronic wavefunction for the geometry being analyzed. Geometry calculation and wavefunction export are external preparation. An XYZ or a geometry-only quantum-chemistry output cannot replace this input.
+- Intended contacts, each identified by donor, hydrogen and acceptor atom indices in that file. Include geometry/state and electronic method/basis/ECP provenance.
+- A justified **neutral** or **charged hydrogen-bond model** for each contact and a reason the correlation applies. This is a scientific input, not inferred from a BCP number or the net charge of an entire metal complex. If classification/applicability is unresolved, extract descriptors and leave the energy unassigned.
 
-The quantitative application in [Braire et al., J. Org. Chem. 2023](https://doi.org/10.1021/acs.joc.2c02476), p.1476, uses **B3LYP-D3(BJ)/ma-TZVPP single-point densities** on the studied transition states. Preserve that density-generation level when reproducing the analysis. Generating the wavefunction is an upstream handoff; this workflow starts after it exists. A formatted checkpoint avoids requiring Gaussian's `formchk` at analysis time.
+For ECP wavefunctions, preserve the default automatic EDF supply from Multiwfn's built-in library; record its use. Electron-density topology includes this core-density contribution (manual section 2.5). Do not silently compare EDF-enabled and EDF-disabled analyses. The density correlation is not established here as universally calibrated for every intramolecular or organometallic contact.
 
-The neutral relation below does not cover charged complexes. For those, report the topology/density and leave this energy estimate uncomputed; do not substitute the manual's charged relation or a potential-energy-density correlation.
+## Find and identify the contact BCPs
 
-## Locate and map each BCP
-
-For example, after extracting Multiwfn to `C:\Tools\Multiwfn_2026.11.3`, launch it from PowerShell with your external wavefunction:
+Example Windows PowerShell launch; replace both paths with the installed executable and prepared input:
 
 ```powershell
-Set-Location 'C:\Tools\Multiwfn_2026.11.3'
-& .\Multiwfn.exe 'D:\analysis\complex.fchk'
+Set-Location 'D:\analysis\hbonds'
+& 'C:\Tools\Multiwfn_2026.11.29_bin_Win64\Multiwfn.exe' 'D:\analysis\hbonds\complex.fchk' -set 'C:\Tools\Multiwfn_2026.11.29_bin_Win64\settings.ini'
 ```
 
-The working directory determines where Multiwfn writes files. This example uses the extracted program directory. In the interactive console, enter the following options one at a time; annotations are explanations, not input:
+Use an existing analysis directory. It is the current working directory for relative paths and any exports. The explicit -set selects the supplied settings file even when the executable is elsewhere. Keep the console output for the analysis record.
 
-| Menu/input | Action |
-|---|---|
-| Main menu `2` | Enter topology analysis. Retain the default real-space function, electron density. |
-| Topology `2` | Search from nuclear positions for nuclear CPs. |
-| Topology `3` | Search from atomic-pair midpoints, principally for bond CPs. |
-| Topology `0` | Print CP positions, types and counts and open the visualization. |
+In the interactive menus:
 
-Close the visualization with **RETURN**, enter topology option `8` to generate bond paths, then `0` to view again. The console now identifies atoms connected to each BCP. Enable **CP labels** in the GUI if necessary.
+1. Select main function **2**, topology analysis. Retain its default function, **electron density**. Changing the analyzed function through -11 clears previous topology results and would change the meaning of the BCPs.
+2. Select **2** to search from nuclear positions, then **3** to search from atom-pair midpoints.
+3. Select **0** to inspect the CP list and distribution. Record the counts and Poincaré–Hopf result. For an isolated molecule, n(NCP) − n(BCP) + n(RCP) − n(CCP) should equal 1. Failure means CPs are missing; satisfaction alone does not establish completeness.
+4. Click **RETURN** in the graphics window, then select **8** to generate topology paths and **0** again to inspect them. The console now gives the two atoms connected to each BCP. Enable **CP labels** in the graphics window if needed.
+5. For each supplied donor–H···acceptor contact, select the **(3,-1)** CP whose path connects the intended **H and acceptor**. Distinguish it from the covalent donor–H BCP. Record the connected atom indices, CP index and position. CP indices depend on this search; never copy an example's index.
+6. Return from the graphics window to the topology menu. Select **7**, then the selected CP index. Confirm **CP type: (3,-1)**. Copy **Density of all electrons** as rho, in atomic units (electron/bohr³), rather than alpha density, spin density or potential energy density. Preserve the full value for arithmetic; retain the printed Laplacian and other descriptors if requested.
 
-For each candidate D-H···A, identify the **H···A** path and its `(3,-1)` BCP using both endpoints and the visualization. Do not select the covalent D-H BCP or reuse CP indices from a tutorial or another wavefunction. Record D, H, A atom indices and the BCP index together.
+Repeat steps 5–6 for all intended contacts in this wavefunction. Start a fresh Multiwfn instance for another input.
 
-## Extract density and calculate the estimate
+If a target BCP is missing, inspect the contact and search distribution before calculating an energy. Manual sections 3.14.2 and 4.2.1 (pp. 463–464) describe further searches: options 4–5 provide additional starting points; after options 2–5, option **6**, suboption **-1**, searches from many points around atoms. For a missed BCP, the manual also suggests reducing the search step-size scale factor to **0.5** through option **-1** and searching again. Record changes, regenerate paths, and repeat atom identification. If still unresolved, report the contact as **BCP not located** with the attempts made. This is not zero binding energy.
 
-Close the visualization, choose topology option `7`, and enter the mapped BCP index when prompted. Confirm `CP type: (3,-1)` and copy the **Density of all electrons** value, including its exponent. This is rho in atomic units (electrons per bohr cubed). Do not use alpha density, spin density, the Laplacian or `V(r)`.
+## Select the regression and report results
 
-For an eligible neutral complex, calculate each bond separately:
+Apply only the equation justified for that contact. Both use total BCP density in a.u. and return signed BE in kcal/mol:
 
-```text
-E_kcal_mol = -223.08 * rho_au + 0.7423
-E_kJ_mol   = E_kcal_mol * 4.184
-```
+| Contact model | Equation |
+| --- | --- |
+| Neutral hydrogen bond | BE ≈ −223.08 × rho + 0.7423 |
+| Charged hydrogen bond | BE ≈ −332.34 × rho − 1.0661 |
 
-For example, this PowerShell calculation accepts one measured density from the console and prints both energy units; it does not invoke a new quantum calculation:
+For example, the manual's neutral N–H···O example prints total density 0.3129478049E-01, i.e. 0.03129478049 a.u. Substitution in the neutral equation gives approximately **−6.2 kcal/mol**. This is a source example, not a predicted result for the supplied input. For a justified charged contact, substitute its own extracted rho in the charged equation through the same workflow.
 
-```powershell
-$rho = [double]::Parse((Read-Host 'Density of all electrons (a.u.)'),
-                      [Globalization.CultureInfo]::InvariantCulture)
-$energyKcal = -223.08 * $rho + 0.7423
-[pscustomobject]@{
-    rho_au = $rho
-    E_kcal_mol = $energyKcal
-    E_kJ_mol = 4.184 * $energyKcal
-}
-```
+Report one row per intended contact:
 
-Repeat option `7` for each mapped bond. Preserve full density precision for arithmetic and round only the reported energies. If a sum is requested, sum the individual signed energies for the explicitly listed bonds; apply the intercept once per bond, rather than applying the equation to a summed density.
+| Input/state | Donor–H···acceptor atom indices | CP index / type / position | rho (a.u.) | Model and justification | Equation | Signed BE (kcal/mol) | Topology status |
+| --- | --- | --- | --- | --- | --- | --- | --- |
 
-## Save and interpret results
+Identify coordinate units from the console when recording CP positions. Attach or save the console property output, CP/path atom assignments, search settings and software version alongside the table. Keep unresolved contacts visible with no assigned BE.
 
-Copy each BCP property block and the atom/path mapping from the console to an analysis text file. The manual's section 5.4 describes console copying; on Windows 11, hold Alt while dragging a rectangular selection, then press Enter to copy it. Save a table with:
+The sign is part of the regression: a negative value represents favorable binding under this convention; more negative estimates indicate stronger binding within applicable, comparable cases. If reporting a positive strength magnitude, label it separately and retain signed BE. Do not force an unexpected sign to be attractive by taking its absolute value.
 
-```text
-structure_id, wavefunction_file, charge, density_method, basis,
-donor_atom, hydrogen_atom, acceptor_atom, BCP_index,
-rho_au, E_kcal_mol, E_kJ_mol, status
-```
+These are empirical estimates, not measured dissociation energies or calculated solution free energies. The package supplies no universal error bar. Do not sum contact estimates into a total interaction energy without independent justification. The alternative V(rBCP)/2 model uses a different descriptor and is not this workflow.
 
-Record Multiwfn version with the table and retain individual rows beside any requested sum. These are empirical hydrogen-bond energy estimates; negative values retain the stabilizing sign of the relation. They are not total interaction energies, transition-state energies or independently calculated reaction barriers. The study explicitly notes that other interactions affect relative transition-state energies.
-
-A missing or ambiguous H···A path is an unresolved assignment, not a zero energy. The initial searches can miss CPs: for an isolated system, failure of `N(3,-3) - N(3,-1) + N(3,+1) - N(3,+3) = 1` signals incompleteness, while satisfying it alone does not prove completeness. If needed, topology search option `1` accepts a pair of atom indices as a midpoint starting guess; retry with the requested H and A indices and recheck the resulting path. For missing curved or long paths, consult manual section 3.14.3 for path step size and maximum-point controls. If the mapping remains unresolved, retain that status and omit its estimate; label any remaining sum as partial.
-
-For research reporting, cite the [density-based correlation](https://doi.org/10.1002/jcc.26068) and the required Multiwfn method papers: [2012](https://doi.org/10.1002/jcc.22885) and [2024](https://doi.org/10.1063/5.0216272).
+For the correlation and its applicability, consult [Emamian et al., J. Comput. Chem. 40, 2868 (2019)](https://doi.org/10.1002/jcc.26068) and manual section 4.2.1. When publishing Multiwfn results, follow the download page's citation requirements and the binary package's “How to cite Multiwfn.pdf”.

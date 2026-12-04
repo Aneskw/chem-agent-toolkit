@@ -164,10 +164,10 @@ These tools are especially useful when you have external IDs (Entrez Gene, UniPr
 
 ## Integration with Other Skills
 
-- **Pathway details**: Use `tooluniverse-systems-biology` for Reactome/WikiPathways cross-ref
+- **Pathway details**: Use `systems-biology` for Reactome/WikiPathways cross-ref
 - **Drug mechanisms**: Use `tooluniverse-drug-mechanism-research` for ChEMBL/DailyMed MOA
 - **Clinical variants**: Use `tooluniverse-cancer-variant-interpretation` for CIViC/ClinVar
-- **Drug safety**: Use `tooluniverse-adverse-event-detection` for FAERS data
+- **Drug safety**: Use `adverse-event-detection` for FAERS data
 
 ## Reasoning Framework for Result Interpretation
 

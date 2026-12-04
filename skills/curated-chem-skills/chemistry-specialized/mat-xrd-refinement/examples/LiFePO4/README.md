@@ -12,13 +12,12 @@ This example demonstrates how to run a full Rietveld refinement using DARA (BGMN
 Run the refinement script passing the experimental curve and the initial structural models:
 
 ```bash
-python ../../scripts/run_refinement.py \
-    --data LiFePO4_xrd.xy \
-    --cif_dir cifs \
-    --output_dir refinement_results
+python ../../scripts/refine.py \
+    --xrd_data LiFePO4_xrd.xy \
+    --cifs cifs/*.cif
 ```
 
 The resulting `LiFePO4_refinement.png` plots the raw data against the computed Rietveld fit, mapping the residuals at the bottom of the graph.
 
-### Visual Validation
-![XRD Refinement Fit](https://github.com/learningmatter-mit/AtomisticSkills/blob/0aee5ec716616344a5420af74a6c43cf92fdc9ce/skills/mat-xrd-refinement/examples/LiFePO4/refinement_results/LiFePO4/LiFePO4_refinement.png)
+
+Run from this example directory with DARA and BGMN installed. The script writes its refinement document and `<pattern>_refinement.png` under `refinement_results/` beside the input pattern.

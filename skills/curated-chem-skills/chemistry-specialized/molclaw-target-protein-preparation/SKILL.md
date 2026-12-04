@@ -1,8 +1,6 @@
 ---
 name: molclaw-target-protein-preparation
-description: 'Obtain and prepare a clean protein structure from any input form (PDB ID, gene name, UniProt ID, amino acid sequence, FASTA file, or PDB file) for downstream computation. Almost every protein-related workflow begins with this skill.
-
-  '
+description: "Remote service preparation and predicted-structure handling; the local preparation runner remains separate."
 license: MIT license
 metadata:
   skill-author: PJLab

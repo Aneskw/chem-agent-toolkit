@@ -58,8 +58,13 @@ python ../scripts/parameterize_gaff2.py --structure ligand.pdb \
 python ../scripts/run_amber.py --prmtop run/ligand.prmtop \
     --rst run/ligand.rst7 --protocol standard --output-dir run/
 
-python scripts/analyze_traj.py --trajectory run/prod.nc \
-    --topology run/ligand.prmtop ...
+# Export coordinates and cell with AmberTools, then use the ASE trajectory reader.
+cpptraj -p run/ligand.prmtop <<'EOF'
+trajin run/prod.nc
+trajout run/prod.pdb pdb
+run
+EOF
+python ../scripts/analyze_traj.py --trajectory run/prod.pdb --output-dir analysis/
 ```
 
 `parameterize_gaff2.py` is idempotent; `run_amber.py` is not — use a

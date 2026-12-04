@@ -208,3 +208,6 @@ ready to send to the skill's author. Set `CHEM_SKILLS_DEBUG=1` to log successful
 Adapted from [Lancifonins/chem-skills](https://github.com/Lancifonins/chem-skills/blob/a3c34ac64d38f7196ec3b6dcc71844c48dd65729/chem-suite/SKILL.md) at `a3c34ac64d38f7196ec3b6dcc71844c48dd65729`. Local changes cover package paths, required support files, and the selected workflow scope.
 
 Upstream terms: [UPSTREAM_LICENSE](UPSTREAM_LICENSE).
+
+
+Consolidated source record: [SOURCES.md](SOURCES.md).

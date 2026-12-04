@@ -32,6 +32,7 @@ Requirements:
 
 
 
+from pathlib import Path
 import sys as _skill_sys
 
 from pathlib import Path as _SkillPath
@@ -672,7 +673,7 @@ if __name__ == "__main__":
 
 
 
-            adaptor = BabelMolAdaptor.from_string(args.adsorbate, "smi")
+            adaptor = BabelMolAdaptor.from_str(args.adsorbate, "smi")
 
             adsorbate = adaptor.pymatgen_mol
 

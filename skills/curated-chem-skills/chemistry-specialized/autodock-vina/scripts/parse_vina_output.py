@@ -1,32 +1,11 @@
 #!/usr/bin/env python3
-"""Read Vina output PDBQT files into a table, with the sanity checks.
-
-A Vina result is a stack of poses, each with an "affinity" in kcal/mol. Three
-things are worth checking every time and are easy to skip:
-
-* **Is the best pose against a wall?** If any pose atom sits within ~1 A of the
-  box boundary, the search was clipped: the true minimum may be outside the box
-  and the reported score is an artefact of where you drew it. Pass `--config`
-  and this is checked for you.
-* **Did the search converge?** If the top poses span a wide energy range, or
-  the best is barely better than the second, the run is under-sampled. Raise
-  exhaustiveness rather than believing the ranking.
-* **Is the score just size?** Vina's function scales with heavy-atom count, so
-  bigger molecules score better almost regardless of fit. Ligand efficiency
-  (affinity per heavy atom) is the comparable quantity across a library, and
-  is reported here.
-
-Examples:
-
-    python parse_vina_output.py out.pdbqt
-    python parse_vina_output.py out.pdbqt --config box.txt --top 5
-    python parse_vina_output.py results/*.pdbqt --summary --out scores.tsv
-"""
+"""Extract Vina pose scores, geometry and box-edge inspection flags."""
 
 from __future__ import annotations
 
 import argparse
 import csv
+import glob
 import math
 import re
 import sys
@@ -117,8 +96,10 @@ def read_config(path: Path) -> dict[str, float]:
 def box_bounds(config: dict[str, float]) -> tuple[tuple[float, float], ...] | None:
     try:
         return tuple(
-            (config[f"center_{axis}"] - config[f"size_{axis}"] / 2,
-             config[f"center_{axis}"] + config[f"size_{axis}"] / 2)
+            (
+                config[f"center_{axis}"] - config[f"size_{axis}"] / 2,
+                config[f"center_{axis}"] + config[f"size_{axis}"] / 2,
+            )
             for axis in ("x", "y", "z")
         )
     except KeyError:
@@ -193,15 +174,25 @@ def main(argv: list[str] | None = None) -> int:
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     parser.add_argument("paths", nargs="+", help="Vina output PDBQT file(s)")
-    parser.add_argument("--config", help="the docking config, to check for box-edge clipping")
-    parser.add_argument("--top", type=int, default=None, help="keep only the N best poses per file")
     parser.add_argument(
-        "--summary", action="store_true", help="one row per ligand instead of one per pose"
+        "--config", help="the docking config, to check for box-edge clipping"
+    )
+    parser.add_argument(
+        "--top", type=int, default=None, help="keep only the N best poses per file"
+    )
+    parser.add_argument(
+        "--summary",
+        action="store_true",
+        help="one row per ligand instead of one per pose",
     )
     parser.add_argument("--out", help="write TSV here instead of stdout")
-    parser.add_argument("--format", dest="output_format", choices=("tsv", "csv"), default="tsv")
+    parser.add_argument(
+        "--format", dest="output_format", choices=("tsv", "csv"), default="tsv"
+    )
     args = parser.parse_args(argv)
 
+    if args.top is not None and args.top <= 0:
+        parser.error("--top must be positive")
     bounds = None
     if args.config:
         config_path = Path(args.config)
@@ -220,7 +211,15 @@ def main(argv: list[str] | None = None) -> int:
     summaries: list[dict] = []
     warnings: list[str] = []
 
-    for raw in args.paths:
+    expanded = [
+        p
+        for raw in args.paths
+        for p in (glob.glob(raw) if glob.has_magic(raw) else [raw])
+    ]
+    if not expanded:
+        print("error: no matching pose files", file=sys.stderr)
+        return 1
+    for raw in expanded:
         path = Path(raw)
         if not path.is_file():
             warnings.append(f"{raw}: no such file")
@@ -243,13 +242,17 @@ def main(argv: list[str] | None = None) -> int:
         best = poses[0]
         gap = poses[1].affinity - best.affinity if len(poses) > 1 else None
         spread = poses[-1].affinity - best.affinity if len(poses) > 1 else 0.0
-        edges = sorted({edge for row in file_rows for edge in row["atEdge"].split(",") if edge})
+        edges = sorted(
+            {edge for row in file_rows for edge in row["atEdge"].split(",") if edge}
+        )
         summaries.append(
             {
                 "ligand": path.stem,
                 "bestAffinity": best.affinity,
                 "ligandEfficiency": (
-                    round(best.affinity / best.heavy_atoms, 4) if best.heavy_atoms else None
+                    round(best.affinity / best.heavy_atoms, 4)
+                    if best.heavy_atoms
+                    else None
                 ),
                 "heavyAtoms": best.heavy_atoms or None,
                 "poses": len(poses),
@@ -266,13 +269,13 @@ def main(argv: list[str] | None = None) -> int:
         if edges:
             warnings.append(
                 f"{path.name}: pose atoms within {EDGE_TOLERANCE:.0f} A of the box wall "
-                f"({', '.join(edges)}) -- the search was clipped, so this score is not "
-                "trustworthy. Enlarge or recentre the box and re-dock."
+                f"({', '.join(edges)}) -- inspect whether the search box constrained the pose; "
+                "enlarge or recentre and re-dock when needed."
             )
         if gap is not None and gap < CLOSE_POSE_GAP and len(poses) > 1:
             warnings.append(
                 f"{path.name}: best and second pose differ by only {gap:.2f} kcal/mol -- "
-                "the top-ranked pose is not meaningfully distinguished from the runner-up"
+                "inspect both competing poses"
             )
 
     output = summaries if args.summary else rows
@@ -281,12 +284,19 @@ def main(argv: list[str] | None = None) -> int:
         output.sort(key=lambda row: row["bestAffinity"])
 
     delimiter = "," if args.output_format == "csv" else "\t"
-    stream = open(args.out, "w", encoding="utf-8", newline="") if args.out else sys.stdout
+    stream = (
+        open(args.out, "w", encoding="utf-8", newline="") if args.out else sys.stdout
+    )
     try:
         writer = csv.writer(stream, delimiter=delimiter, lineterminator="\n")
         writer.writerow(columns)
         for row in output:
-            writer.writerow(["" if row.get(column) is None else row.get(column) for column in columns])
+            writer.writerow(
+                [
+                    "" if row.get(column) is None else row.get(column)
+                    for column in columns
+                ]
+            )
     finally:
         if args.out:
             stream.close()
@@ -296,12 +306,10 @@ def main(argv: list[str] | None = None) -> int:
         print(f"# warning: {warning}", file=sys.stderr)
     if output:
         print(
-            "# reminder: Vina affinity is a scoring-function estimate with roughly "
-            "2-3 kcal/mol error, not a measured binding free energy. Rank with it; "
-            "do not quote it as a Kd.",
+            "# affinity is an empirical docking score; interpret it within the chosen protocol.",
             file=sys.stderr,
         )
-    return 0
+    return 0 if output else 1
 
 
 if __name__ == "__main__":

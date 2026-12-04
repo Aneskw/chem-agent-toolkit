@@ -14,7 +14,17 @@
         "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
         "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
         "path": "skills/bioskills/bio-chemoinformatics-molecular-standardization"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/GPTomics/bioSkills",
+          "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
+          "path": "chemoinformatics/molecular-standardization"
+        }
+      ],
+      "replaces": [
+        "molecular-standardization"
+      ]
     },
     {
       "path": "bioskills-bio-molecular-descriptors",
@@ -22,7 +32,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "chemoinformatics/molecular-descriptors"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-chemoinformatics-molecular-descriptors"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-molecular-descriptors"
+      ]
     },
     {
       "path": "bioskills-bio-molecular-io",
@@ -30,7 +50,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "chemoinformatics/molecular-io"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-chemoinformatics-molecular-io"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-molecular-io"
+      ]
     },
     {
       "path": "bioskills-bio-scaffold-analysis",
@@ -38,7 +68,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "chemoinformatics/scaffold-analysis"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-chemoinformatics-scaffold-analysis"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-scaffold-analysis"
+      ]
     },
     {
       "path": "bioskills-bio-similarity-searching",
@@ -46,7 +86,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "chemoinformatics/similarity-searching"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-chemoinformatics-similarity-searching"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-similarity-searching"
+      ]
     },
     {
       "path": "bioskills-bio-substructure-search",
@@ -54,15 +104,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "chemoinformatics/substructure-search"
-      }
-    },
-    {
-      "path": "cdx-tools",
-      "source": {
-        "repository": "https://github.com/Lancifonins/chem-skills",
-        "commit": "a3c34ac64d38f7196ec3b6dcc71844c48dd65729",
-        "path": "cdx-tools"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-chemoinformatics-substructure-search"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-substructure-search"
+      ]
     },
     {
       "path": "chem-conformer-search",
@@ -102,23 +154,23 @@
         "repository": "https://github.com/Lancifonins/chem-skills",
         "commit": "a3c34ac64d38f7196ec3b6dcc71844c48dd65729",
         "path": "chem-suite"
-      }
-    },
-    {
-      "path": "chem-tools",
-      "source": {
-        "repository": "https://github.com/Lancifonins/chem-skills",
-        "commit": "a3c34ac64d38f7196ec3b6dcc71844c48dd65729",
-        "path": "chem-tools"
-      }
-    },
-    {
-      "path": "chemical-compound-retrieval",
-      "source": {
-        "repository": "https://github.com/mims-harvard/ToolUniverse",
-        "commit": "23168a559128900f743be48f4094e4b99596f672",
-        "path": "skills/tooluniverse-chemical-compound-retrieval"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/Lancifonins/chem-skills",
+          "commit": "a3c34ac64d38f7196ec3b6dcc71844c48dd65729",
+          "path": "cdx-tools"
+        },
+        {
+          "repository": "https://github.com/Lancifonins/chem-skills",
+          "commit": "a3c34ac64d38f7196ec3b6dcc71844c48dd65729",
+          "path": "chem-tools"
+        }
+      ],
+      "replaces": [
+        "cdx-tools",
+        "chem-tools"
+      ]
     },
     {
       "path": "chemical-file-converter",
@@ -134,7 +186,17 @@
         "repository": "https://github.com/mims-harvard/ToolUniverse",
         "commit": "23168a559128900f743be48f4094e4b99596f672",
         "path": "skills/tooluniverse-chemical-safety"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/wu-yc/LabClaw",
+          "commit": "df378022e8b0764e5ee07df3e3a03e2fa7c7dd65",
+          "path": "skills/pharma/tooluniverse-chemical-safety"
+        }
+      ],
+      "replaces": [
+        "tooluniverse-chemical-safety"
+      ]
     },
     {
       "path": "chemical-space",
@@ -145,20 +207,35 @@
       }
     },
     {
-      "path": "datamol-cheminformatics",
+      "path": "datamol",
       "source": {
-        "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
-        "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
-        "path": "skills/structural-biology-drug-discovery/datamol-cheminformatics"
-      }
-    },
-    {
-      "path": "drug-db-pubchem",
-      "source": {
-        "repository": "https://github.com/learningmatter-mit/AtomisticSkills",
-        "commit": "0aee5ec716616344a5420af74a6c43cf92fdc9ce",
-        "path": "skills/drug-db-pubchem"
-      }
+        "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
+        "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
+        "path": "skills/datamol"
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
+          "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
+          "path": "skills/structural-biology-drug-discovery/datamol-cheminformatics"
+        },
+        {
+          "repository": "https://github.com/K-Dense-AI/drug-discovery-agent-skills",
+          "commit": "d6b040531874bd9cfae5571ef7216246582a560c",
+          "path": "skills/datamol"
+        },
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/datamol"
+        }
+      ],
+      "replaces": [
+        "datamol-cheminformatics",
+        "drugdiscovery-datamol",
+        "kalaris-datamol",
+        "kdense-datamol"
+      ]
     },
     {
       "path": "drug-molecular-fingerprints",
@@ -166,30 +243,6 @@
         "repository": "https://github.com/learningmatter-mit/AtomisticSkills",
         "commit": "0aee5ec716616344a5420af74a6c43cf92fdc9ce",
         "path": "skills/drug-molecular-fingerprints"
-      }
-    },
-    {
-      "path": "drugdiscovery-datamol",
-      "source": {
-        "repository": "https://github.com/K-Dense-AI/drug-discovery-agent-skills",
-        "commit": "d6b040531874bd9cfae5571ef7216246582a560c",
-        "path": "skills/datamol"
-      }
-    },
-    {
-      "path": "drugdiscovery-molfeat",
-      "source": {
-        "repository": "https://github.com/K-Dense-AI/drug-discovery-agent-skills",
-        "commit": "d6b040531874bd9cfae5571ef7216246582a560c",
-        "path": "skills/molfeat"
-      }
-    },
-    {
-      "path": "drugdiscovery-rdkit",
-      "source": {
-        "repository": "https://github.com/K-Dense-AI/drug-discovery-agent-skills",
-        "commit": "d6b040531874bd9cfae5571ef7216246582a560c",
-        "path": "skills/rdkit"
       }
     },
     {
@@ -201,60 +254,34 @@
       }
     },
     {
-      "path": "kalaris-datamol",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/datamol"
-      }
-    },
-    {
-      "path": "kalaris-molfeat",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/molfeat"
-      }
-    },
-    {
-      "path": "kalaris-rdkit",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/rdkit"
-      }
-    },
-    {
-      "path": "kdense-datamol",
-      "source": {
-        "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
-        "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
-        "path": "skills/datamol"
-      }
-    },
-    {
       "path": "kdense-molfeat",
       "source": {
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/molfeat"
-      }
-    },
-    {
-      "path": "kdense-rdkit",
-      "source": {
-        "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
-        "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
-        "path": "skills/rdkit"
-      }
-    },
-    {
-      "path": "labclaw-rdkit",
-      "source": {
-        "repository": "https://github.com/wu-yc/LabClaw",
-        "commit": "df378022e8b0764e5ee07df3e3a03e2fa7c7dd65",
-        "path": "skills/pharma/rdkit"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/K-Dense-AI/drug-discovery-agent-skills",
+          "commit": "d6b040531874bd9cfae5571ef7216246582a560c",
+          "path": "skills/molfeat"
+        },
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/molfeat"
+        },
+        {
+          "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
+          "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
+          "path": "skills/structural-biology-drug-discovery/molfeat-molecular-featurization"
+        }
+      ],
+      "replaces": [
+        "drugdiscovery-molfeat",
+        "kalaris-molfeat",
+        "molfeat-molecular-featurization"
+      ]
     },
     {
       "path": "mol-2d-viewer",
@@ -302,15 +329,17 @@
         "repository": "https://github.com/SFETNI/Deep-Matter-Chem-Skills",
         "commit": "0a3ad100a791b8e34facb423e4514a1ba4bd027f",
         "path": "skills/cheminformatics/molecular-featurization"
-      }
-    },
-    {
-      "path": "molecular-standardization",
-      "source": {
-        "repository": "https://github.com/GPTomics/bioSkills",
-        "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
-        "path": "chemoinformatics/molecular-standardization"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/jinzhezenggroup/computational-chemistry-agent-skills",
+          "commit": "8ab83a96292bb4d13ba7e4a2b015015f0332e8cc",
+          "path": "molecular-representation/rdkit-repr"
+        }
+      ],
+      "replaces": [
+        "rdkit-repr"
+      ]
     },
     {
       "path": "molecular-visualization-3dmol",
@@ -318,14 +347,6 @@
         "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
         "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
         "path": "skills/data-visualization/molecular-visualization-3dmol"
-      }
-    },
-    {
-      "path": "molfeat-molecular-featurization",
-      "source": {
-        "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
-        "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
-        "path": "skills/structural-biology-drug-discovery/molfeat-molecular-featurization"
       }
     },
     {
@@ -337,46 +358,6 @@
       }
     },
     {
-      "path": "openai4s-bio-molecular-descriptors",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-chemoinformatics-molecular-descriptors"
-      }
-    },
-    {
-      "path": "openai4s-bio-molecular-io",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-chemoinformatics-molecular-io"
-      }
-    },
-    {
-      "path": "openai4s-bio-scaffold-analysis",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-chemoinformatics-scaffold-analysis"
-      }
-    },
-    {
-      "path": "openai4s-bio-similarity-searching",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-chemoinformatics-similarity-searching"
-      }
-    },
-    {
-      "path": "openai4s-bio-substructure-search",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-chemoinformatics-substructure-search"
-      }
-    },
-    {
       "path": "openbabel",
       "source": {
         "repository": "https://github.com/jinzhezenggroup/computational-chemistry-agent-skills",
@@ -385,20 +366,66 @@
       }
     },
     {
-      "path": "pubchem-compound-search",
+      "path": "pubchem",
       "source": {
-        "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
-        "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
-        "path": "skills/structural-biology-drug-discovery/pubchem-compound-search"
-      }
+        "repository": "https://github.com/learningmatter-mit/AtomisticSkills",
+        "commit": "0aee5ec716616344a5420af74a6c43cf92fdc9ce",
+        "path": "skills/drug-db-pubchem"
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
+          "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
+          "path": "skills/structural-biology-drug-discovery/pubchem-compound-search"
+        },
+        {
+          "repository": "https://github.com/google-deepmind/science-skills",
+          "commit": "370f8f33e5bb27dffe8289ea9bdec436686613ce",
+          "path": "skills/pubchem_database"
+        }
+      ],
+      "replaces": [
+        "drug-db-pubchem",
+        "pubchem-compound-search",
+        "pubchem-database"
+      ]
     },
     {
-      "path": "pubchem-database",
+      "path": "rdkit",
       "source": {
-        "repository": "https://github.com/google-deepmind/science-skills",
-        "commit": "370f8f33e5bb27dffe8289ea9bdec436686613ce",
-        "path": "skills/pubchem_database"
-      }
+        "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
+        "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
+        "path": "skills/rdkit"
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/K-Dense-AI/drug-discovery-agent-skills",
+          "commit": "d6b040531874bd9cfae5571ef7216246582a560c",
+          "path": "skills/rdkit"
+        },
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/rdkit"
+        },
+        {
+          "repository": "https://github.com/wu-yc/LabClaw",
+          "commit": "df378022e8b0764e5ee07df3e3a03e2fa7c7dd65",
+          "path": "skills/pharma/rdkit"
+        },
+        {
+          "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
+          "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
+          "path": "skills/structural-biology-drug-discovery/rdkit-cheminformatics"
+        }
+      ],
+      "replaces": [
+        "drugdiscovery-rdkit",
+        "kalaris-rdkit",
+        "kdense-rdkit",
+        "labclaw-rdkit",
+        "rdkit-cheminformatics"
+      ]
     },
     {
       "path": "rdkit-chemdraw-cdxml",
@@ -409,27 +436,11 @@
       }
     },
     {
-      "path": "rdkit-cheminformatics",
-      "source": {
-        "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
-        "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
-        "path": "skills/structural-biology-drug-discovery/rdkit-cheminformatics"
-      }
-    },
-    {
       "path": "rdkit-conf",
       "source": {
         "repository": "https://github.com/jinzhezenggroup/computational-chemistry-agent-skills",
         "commit": "8ab83a96292bb4d13ba7e4a2b015015f0332e8cc",
         "path": "molecular-conformer/rdkit-conf"
-      }
-    },
-    {
-      "path": "rdkit-repr",
-      "source": {
-        "repository": "https://github.com/jinzhezenggroup/computational-chemistry-agent-skills",
-        "commit": "8ab83a96292bb4d13ba7e4a2b015015f0332e8cc",
-        "path": "molecular-representation/rdkit-repr"
       }
     },
     {
@@ -454,7 +465,17 @@
         "repository": "https://github.com/wu-yc/LabClaw",
         "commit": "df378022e8b0764e5ee07df3e3a03e2fa7c7dd65",
         "path": "skills/pharma/tooluniverse-chemical-compound-retrieval"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/mims-harvard/ToolUniverse",
+          "commit": "23168a559128900f743be48f4094e4b99596f672",
+          "path": "skills/tooluniverse-chemical-compound-retrieval"
+        }
+      ],
+      "replaces": [
+        "chemical-compound-retrieval"
+      ]
     },
     {
       "path": "unichem-database",

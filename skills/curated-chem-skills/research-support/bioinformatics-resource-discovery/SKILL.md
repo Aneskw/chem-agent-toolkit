@@ -18,7 +18,7 @@ Answers "what already exists for this task" — software, APIs, R packages, or t
 - "What R package does [analysis] in Bioconductor?" -> Bioconductor
 - "What does CRAN package X do / what version / what does it depend on?" -> CRAN
 
-**NOT for**: actually running an nf-core pipeline once you've picked one (-> `tooluniverse-nfcore-pipelines`); resolving IDs between databases (-> `tooluniverse-sequence-retrieval`'s Bioregistry/Identifiers.org/TogoID section); retrieving biological data itself (sequences, structures, expression) rather than software/APIs about it.
+**NOT for**: actually running an nf-core pipeline once you've picked one (-> `tooluniverse-nfcore-pipelines`); resolving IDs between databases (-> `sequence-retrieval`'s Bioregistry/Identifiers.org/TogoID section); retrieving biological data itself (sequences, structures, expression) rather than software/APIs about it.
 
 ## 1. bio.tools — Bioinformatics Software & Database Registry
 

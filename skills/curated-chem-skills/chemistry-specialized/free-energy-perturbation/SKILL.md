@@ -1,6 +1,6 @@
 ---
 name: free-energy-perturbation
-description: Compute relative and absolute binding free energies with the Open Free Energy toolkit — the rigorous alchemical alternative to docking scores when a congeneric series needs reliable potency ranking. Use this skill to plan a perturbation network over a ligand set, choose atom mappings, run hybrid-topology or separated-topology protocols, and analyse the result — per-edge ΔΔG with uncertainty, cycle-closure error, and mean unsigned error against measured affinities. Also trigger on OpenFE, alchemical transformation, thermodynamic cycle, RBFE, ABFE, SepTop, lambda window, MBAR, cycle closure, or perturbation map.
+description: "Plan and assess alchemical binding free-energy calculations: ligand perturbation networks, OpenFE RBFE setup, ABFE protocol selection, MBAR analysis and cycle closure. Includes network/report helpers and an additional OpenFE/GROMACS analysis workflow."
 license: MIT
 allowed-tools: Read Write Edit Bash
 compatibility: Requires Python 3.10+. The bundled scripts plan networks and parse result JSON with the standard library only. Running a calculation needs openfe 1.12+ installed from conda-forge, docker, or singularity — note that `pip install openfe` fetches an unrelated 0.0.12 placeholder. An NVIDIA GPU is effectively mandatory — a single edge is hours of MD.
@@ -162,8 +162,18 @@ charge. And frame precision truthfully: "0.8 kcal/mol more potent, roughly fourf
 method RMSE near 1 kcal/mol" is honest; "4-fold more potent" is not.
 
 
+## Additional workflows
+
+Use the primary instructions above for the default workflow. Read only the additional workflow needed for the task. Run its commands from its own directory.
+
+- [Alchemical Analysis](modes/alchemical-analysis/WORKFLOW.md): Prepare paired OpenFE transformations, analyze GROMACS energy files with MBAR, or review ABFE and alternative simulation protocols.
+
+
 ## Source
 
 Adapted from [K-Dense-AI/drug-discovery-agent-skills](https://github.com/K-Dense-AI/drug-discovery-agent-skills/blob/d6b040531874bd9cfae5571ef7216246582a560c/skills/free-energy-perturbation/SKILL.md) at `d6b040531874bd9cfae5571ef7216246582a560c`. Local changes cover package paths, required support files, and the selected workflow scope.
 
 Upstream terms: [LICENSE.md](LICENSE.md).
+
+
+Consolidated source record: [SOURCES.md](SOURCES.md).

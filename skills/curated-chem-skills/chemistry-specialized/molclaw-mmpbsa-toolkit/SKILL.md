@@ -32,3 +32,6 @@ Check each call's `status`, preserve returned directories exactly, and do not tr
 Adapted from [InternScience/MolClaw](https://github.com/InternScience/MolClaw/blob/c16be3a70deef4228f19930b4495ec2748fafa38/skills/L1_tools/molclaw-mmpbsa-toolkit/SKILL.md) at `c16be3a70deef4228f19930b4495ec2748fafa38`. Local changes cover package paths, required support files, and the selected workflow scope.
 
 Upstream terms: [LICENSE](LICENSE).
+
+
+Consolidated source record: [SOURCES.md](SOURCES.md).

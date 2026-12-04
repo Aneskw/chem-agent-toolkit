@@ -64,7 +64,7 @@ with MPRester() as mpr:  # reads MP_API_KEY from the environment
 
 ## Commands
 
-All commands run from the repository root.
+All commands run from this skill package directory.
 
 ### 1. Retrieve the library energies
 
@@ -113,18 +113,10 @@ takes seconds to a few minutes on CPU.
 
 1. Relax the MP structures of Li2O (mp-1960) and Fe2O3 (mp-19770, the GGA+U entry structure) with the
    same `mace relax_structure` call.
-2. Apply the MP2020 correction with
-   [mat-dft-mixing-functionals](https://github.com/learningmatter-mit/AtomisticSkills/blob/0aee5ec716616344a5420af74a6c43cf92fdc9ce/skills/mat-dft-mixing-functionals/SKILL.md). `check_compatibility.py`
-   reports that MACE-MP-medium requires it.
-
-```bash
-scripts/_vendor/venv/run cpu python skills/mat-dft-mixing-functionals/scripts/apply_correction.py \
-    examples/li_fe_cu_o_si_vs_mp/Li2O_MACE-MP-medium_relaxed.cif --energy -14.235254287719727
-# -> correction -0.687 eV (oxide); corrected -14.9223 eV
-scripts/_vendor/venv/run cpu python skills/mat-dft-mixing-functionals/scripts/apply_correction.py \
-    examples/li_fe_cu_o_si_vs_mp/Fe2O3_MACE-MP-medium_relaxed.cif --energy -66.2035903930664
-# -> correction -13.146 eV (oxide -4.122, Fe GGA/GGA+U mixing -9.024); corrected -79.3496 eV
-```
+2. The bundled `formation_energies.csv` retains the upstream MP2020-corrected
+   comparison. For a new calculation, obtain MP2020 corrections for the
+   compound's calculation settings with pymatgen and record the inputs and
+   correction separately. This package provides elemental reference energies.
 
 $$\Delta H_f = \frac{E^{\mathrm{MLIP}}_{\mathrm{compound}} + E^{\mathrm{MP2020}}_{\mathrm{corr}} - \sum_i n_i\,\mu_i^{\mathrm{MLIP}}}{\sum_i n_i}$$
 

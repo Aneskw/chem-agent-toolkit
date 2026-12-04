@@ -1,98 +1,149 @@
 ---
 name: goodvibes-build-computed-reaction-profiles
-description: Assemble completed quantum-chemistry calculations into stoichiometric reaction energy profiles with GoodVibes, select conformer treatment, and export portable evaluated tables and figures. Use when species, pathway order and reference states are already supplied.
+description: Build conformer-resolved reaction-energy tables and figures with the released GoodVibes 4.4.0 API from
+  validated frequency outputs and supplied stoichiometric pathways.
 ---
 
-# Assemble computed reaction energy profiles
+# Reaction-energy profiles with consistent conformer treatment
 
-GoodVibes combines each species' corrected energies into ordered stoichiometric points and subtracts a chosen reference. Supply the species identities, coefficients, pathway order and reference states; this workflow does not discover a mechanism or verify reaction connectivity.
+Use GoodVibes **4.4.0** to aggregate conformers within each species, sum the species at each stoichiometric point, and subtract a declared pathway reference. The pathway, species identities, and conformer membership must be supplied. Geometry optimization, conformer searches, frequency validation, and IRC connectivity checks are external preparation.
 
-## Obtain GoodVibes and prepare calculations
+## Environment and prepared inputs
 
-Use Python >=3.10 and the [official GoodVibes source](https://github.com/patonlab/GoodVibes/tree/a3e5c6f1353735db8ff142584372b78e97bb3f3e) at commit `a3e5c6f1353735db8ff142584372b78e97bb3f3e`. The snapshot declares package version 4.4.0; pin the commit for the profile interfaces below. In an environment intended for this work:
+Use Python >=3.9 and the [official GoodVibes release](https://github.com/patonlab/GoodVibes/releases/tag/v4.4.0). In the execution environment, setup is:
 
-```bash
-git clone https://github.com/patonlab/GoodVibes.git GoodVibes
-cd GoodVibes
-git checkout a3e5c6f1353735db8ff142584372b78e97bb3f3e
-python -m pip install ".[profile]"
+```sh
+python -m pip install "goodvibes[full]==4.4.0"
 ```
 
-This installs `goodvibes`, `goodvibes-profile`, YAML support and the plotting extra. The checkout also supplies example QC outputs; these are excluded from the wheel/sdist. The normal path below can be adapted to your own completed outputs or followed with the checkout's `goodvibes/examples/pes` files.
+The full extra supplies PyYAML and matplotlib. Use the Python environment containing this installation for the example below. See the [tagged API](https://github.com/patonlab/GoodVibes/blob/v4.4.0/goodvibes/api.py) for thermochemistry parameters.
 
-Prepare a working directory containing frequency outputs and, when applying separate single-point corrections, their companion outputs. For `--spc sp_tzpop`, `structure.log` pairs with `structure_sp_tzpop.log` (the companion may also use `.out`). GoodVibes uses the companion's electronic energy with thermochemical corrections from the frequency calculation. Use consistent electronic-energy, solvent and thermochemistry settings across species before comparing a pathway.
+Supply completed frequency outputs (for example Gaussian `.log` or ORCA `.out`), with any higher-level single-point outputs paired to them. All compared structures need compatible electronic-energy methods, thermochemistry settings, and standard states. Assign only distinct conformers of the same chemical species to a species ensemble; duplicate calculations would change its statistical weight. Include free reagents, catalyst, and byproducts in each point as needed to keep the compared stoichiometry consistent. A TS file represents the specified transition structure, not an inferred connection.
 
-| Input choice | Operational meaning |
-| --- | --- |
-| Output-file arguments | Files to parse; the YAML mapping selects among these, rather than discovering additional frequency files. |
-| Species `files` | A file-stem glob or list; omit extensions in glob patterns. Include only conformers belonging to that species. |
-| Point expression | `A + B` adds species; `2*A + B` applies integer coefficients. Include free molecules consistently as association/dissociation changes molecular counts. |
-| Pathway `zero` | Reference point for all relative values on that pathway; defaults to its first point. |
-| Temperature/state | `--temp` is K, default 298.15; default gas standard state is 1 atm. `--conc` is mol/L when a concentration standard state is intended. |
-
-## Define and evaluate a pathway
-
-The following `pathway.yaml` adapts the official [azabor PES example](https://github.com/patonlab/GoodVibes/blob/a3e5c6f1353735db8ff142584372b78e97bb3f3e/goodvibes/examples/pes/azabor_PES_v2.yaml), making its first-point reference explicit. Save it beside the input logs; with the example checkout, work in `GoodVibes/goodvibes/examples/pes`.
+Run from an analysis directory containing the calculation files and `pathway.yaml`; relative paths and all outputs below resolve from this working directory. Names, file counts, and numerical settings in this example are replaceable.
 
 ```yaml
-pathways:
-  Ph:
-    - "R1-An + Aza-Phos"
-    - "R1-Comp + THF"
-    - "AmTS + THF"
-    - "Azir-Comp + THF"
-    - "OpenTS + THF"
-    - "Syn-P + THF"
-zero:
-  Ph: "R1-An + Aza-Phos"
 species:
-  R1-An:     {files: "r1-li-3thf-*"}
-  Aza-Phos:  {files: "azaoxy-phosphine-full*"}
-  THF:       {files: "thf*"}
-  R1-Comp:   {files: "r1-phosphine-2thf-full*"}
-  AmTS:      {files: "aminationTS-full-unfrz-*"}
-  Azir-Comp: {files: "aziridinium-phos-full*"}
-  OpenTS:    {files: "openTS-phos-full*"}
-  Syn-P:     {files: "syn-product-phos-full*"}
+  R:   {files: "R_*_freq.log"}
+  Cat: {files: "Cat_*_freq.log"}
+  TS:  {files: "TS_*_freq.log"}
+  P:   {files: "P_*_freq.log"}
+pathways:
+  main: ["R + Cat", "TS", "P + Cat"]
+zero:
+  main: "R + Cat"
 format:
   units: kcal/mol
   decimals: 2
 ```
 
-Choose the conformer model before evaluation:
+`TS` here contains both R and Cat; adapt the sums to the actual chemistry. Terms support positive integer coefficients such as `2*R + Cat`. Define every species used in points or zeros. Add pathways as additional mapping entries; set the same zero expression for branches you intend to compare directly. An omitted zero defaults to that pathway's first point. Units accept `kcal/mol` or `kJ/mol`.
 
-| Model | CLI selection | Species contribution |
-| --- | --- | --- |
-| gconf | Default | Lowest conformer plus Boltzmann adjustment and conformational mixing entropy. |
-| Boltzmann average | `--nogconf` | Weighted average without mixing entropy. |
-| Lowest conformer | `--lowest-only` | Single conformer's full thermochemical vector, selected by lowest qh-G by default. Overrides `--nogconf`. |
+Species `files` patterns select **only from the files passed to thermochemistry**, not files discovered relative to the YAML. They match basename stems, ignoring a trailing `.log`/`.out`; they do not distinguish identical basenames in different folders. Use `{files: ["R_01_freq.log", "R_02_freq.log"]}` for explicit membership or `{dir: "reactant"}` to match parent-directory basenames, and supply corresponding paths to the Python input list. Neither rule recursively discovers calculations. A species matching no supplied files raises an error.
 
-The example invocation chooses lowest-only. Remove that flag when gconf is intended; these are different thermodynamic models.
+## Choose the aggregation
 
-```bash
-goodvibes *.log --spc sp_tzpop --strict-spc --pes pathway.yaml --temp 298.15 --lowest-only --profile evaluated.json --with-conformers
+| Treatment | Selection in the example | Meaning |
+|---|---|---|
+| Single conformer | Map each species to exactly one supplied file | Uses that structure; no ensemble correction |
+| Lowest qh-G | `mode = "lowest"` | Selects each species' lowest corrected Gibbs-energy conformer; all its quantities come from that conformer |
+| Boltzmann average | `mode = "average"` | Averages quantities with weights from qh-G at the chosen temperature; no mixing entropy |
+| Gconf | `mode = "gconf"` | Boltzmann averages H and S, adds conformational mixing entropy, and recomputes G |
+
+Lowest-only takes precedence over Gconf. Ensemble results are conditional on the supplied conformer coverage and membership. A Boltzmann-average G is not the Gconf ensemble free energy.
+
+## Produce the table and figure from one model
+
+Use this complete Python template, saved as `run_profile.py` in the analysis directory and run with `python run_profile.py`. It uses upstream thermochemistry, PES construction, serialization, and plotting; CSV extraction is formatting glue. GoodVibes 4.4.0's CLI synchronizes aggregation flags only when rendering its table, after JSON/figure creation. Explicit model options below keep all outputs consistent for every mode.
+
+```python
+import csv
+import json
+from glob import glob
+from pathlib import Path
+from types import SimpleNamespace
+import matplotlib.pyplot as plt
+from goodvibes.api import compute_batch
+from goodvibes.pes_loader import load_pes
+from goodvibes.output import write_json_results
+from goodvibes.plot import plot_pes
+
+# Replace these settings with the intended physical model.
+mode = "gconf"                 # "gconf", "average", or "lowest"
+T = 298.15                     # K
+settings = dict(
+    temperature=T, concentration=1.0,  # mol/L; None means 1 atm gas
+    QS="grimme", QH=False,
+    s_freq_cutoff=100.0, h_freq_cutoff=100.0,  # cm^-1
+    freq_scale_factor=None, zpe_scale_factor=None,
+    spc=None,                  # e.g. "TZ" or "link"
+)
+patterns = ["R_*_freq.log", "Cat_*_freq.log",
+            "TS_*_freq.log", "P_*_freq.log"]
+files = sorted({p for pattern in patterns for p in glob(pattern)})
+if not files:
+    raise ValueError("No frequency inputs matched")
+if mode not in {"gconf", "average", "lowest"}:
+    raise ValueError("Unknown aggregation mode")
+results = compute_batch(files, **settings)
+for r in results:
+    if not r.has_thermo:
+        raise ValueError(f"No thermochemistry: {r.file}")
+    if settings["spc"] is not None:
+        sp = getattr(r.bbe, "sp_energy", None)
+        if not isinstance(sp, (int, float)):
+            raise ValueError(f"Missing or unreadable SPC: {r.file}")
+thermo = {r.file: r.bbe for r in results}
+pes = load_pes("pathway.yaml", thermo, temperatures=[T])
+pes.options.gconf = mode == "gconf"
+pes.options.lowest_only = mode == "lowest"
+pes.options.QH = settings["QH"]
+pes.options.spc_used = settings["spc"] is not None
+options = SimpleNamespace(
+    **settings, conc=settings["concentration"],
+    S_freq_cutoff=settings["s_freq_cutoff"],
+    H_freq_cutoff=settings["h_freq_cutoff"],
+)
+write_json_results(thermo, options, "profile.json", pes_result=pes)
+
+payload = json.loads(Path("profile.json").read_text(encoding="utf-8"))
+# Preserve API settings and aggregation omitted by the upstream serializer.
+payload["profile_settings"] = dict(settings, aggregation=mode)
+Path("profile.json").write_text(json.dumps(payload, indent=2), encoding="utf-8")
+with open("profile.csv", "w", newline="", encoding="utf-8") as f:
+    writer = csv.writer(f)
+    writer.writerow(["pathway", "temperature_K", "zero", "units",
+                     "point", "relative_qh_G"])
+    for path in payload["pes"]["pathways"]:
+        for point in path["points"]:
+            writer.writerow([path["name"], path["temperature"],
+                             path["zero_label"], path["units"],
+                             point["label"], point["relative"]["qh_g"]])
+# Separate figures also support pathways with unequal point counts.
+for i, path in enumerate(pes.pathways):
+    ax = plot_pes(pes, pathway_index=i, label_points=True,
+                  title=f"{path.name}: {mode}, {T:g} K")
+    ax.figure.savefig(f"profile-{i + 1}.png", dpi=200,
+                      bbox_inches="tight")
+    plt.close(ax.figure)
 ```
 
-`--strict-spc` requests an error for missing/unparseable correction energies; this CLI also checks for absent companion files while collecting inputs. Without strict handling, some SPC parsing failures can warn and fall back to the frequency-level energy. Resolve SPC errors rather than accepting a mixture of energy levels. Companion files matching the suffix are excluded from the frequency input set automatically. If no separate SPC is intended, omit both SPC options; linked-job corrections use `--spc link` instead.
+Use `QS="truhlar"` for frequency raising instead of Grimme's low-frequency interpolation. `QH=True` additionally applies Head-Gordon enthalpy correction; it is separate from the entropy-method choice. The example's 1 M concentration and 298.15 K are illustrative, not universal. Concentration controls the translational standard state; it does not introduce an electronic solvation calculation. Solvation energies must already be represented by the supplied calculations. With scale factors `None`, GoodVibes looks up the calculation's level of theory and falls back to 1.0 when unavailable. An explicit `freq_scale_factor` is also inherited by ZPE unless `zpe_scale_factor` is separately supplied. Record the factors used rather than assuming automatic lookup found the intended method.
 
-Set the thermochemistry options required by the task on this same command. Defaults include Grimme quasi-harmonic entropy, a 100 cm^-1 cutoff, no Head-Gordon enthalpy correction, and level-dependent automatic frequency/ZPE scaling. `--qs truhlar` chooses frequency raising; `--qh` adds the enthalpy correction. Choose temperature, concentration and scaling explicitly when the intended method requires them.
+For a higher-level electronic-energy correction, set `spc="TZ"` when each frequency file has a companion with exactly the same path stem plus `_TZ.log` or `_TZ.out`: `R_01_freq.log` pairs with `R_01_freq_TZ.log`. Supply only the frequency parents in `files`; companions are read through `spc`. Use `spc="link"` for a linked calculation containing the single-point job. GoodVibes combines that electronic energy with thermal corrections from the frequency calculation. The example rejects a missing/unreadable SPC sentinel rather than treating it as a valid corrected profile. Check that the paired jobs describe the same geometry and electronic state during input preparation.
 
-For an explicit reaction-profile document instead of the compact PES YAML, use the official [aminoxylation example](https://github.com/patonlab/GoodVibes/blob/a3e5c6f1353735db8ff142584372b78e97bb3f3e/goodvibes/examples/gconf_ee_boltz/gconf_aminox_cat_profile.yaml). It declares `schema: reaction-profile/1.0`, maps `cat` to `aminox_cat_*`, `subs` to `aminox_subs_*` and `TS` to `Aminoxylation_TS1_R` under `goodvibes.sources.default`, and orders the points `cat+subs` (species `cat + subs`) then `TS`. Run it from its example directory without SPC options because the example's frequency files are the inputs. Its `goodvibes.rollup: {mode: gconf}` is honored unless overridden by `--nogconf` or `--lowest-only`. This form supports explicit point roles, labels and series; see the [profile format and computation recipe](https://github.com/patonlab/GoodVibes/blob/a3e5c6f1353735db8ff142584372b78e97bb3f3e/docs/source/reaction_profile.md#the-goodvibes-namespace) when those are needed.
+## Read and interpret the outputs
 
-## Inspect, export and re-evaluate
+- The template adds `profile_settings` to record the API settings and aggregation. `profile.json` retains per-file thermochemistry and resolved membership under `pes.pathways[].points[].species` (`coefficient`, `name`, `files`). Check these assignments before interpreting a profile; broad globs can silently include the wrong conformers.
+- Each pathway carries `temperature`, `units`, and `zero_label`. Its `points[].relative.qh_g` is the corrected Gibbs-energy difference against that zero. `g`, `h`, `qh_h`, `scf`, and `zpe` are other relative quantities; `ts` and `qh_ts` are **T times entropy differences**, in the same energy units. Per-file `results[].thermo` energies remain Hartree and entropies Hartree/K. Do not convert the already converted PES values again. Interpret `spc` only when a single-point correction was requested and verified; its presence alone does not prove SPC use.
+- `profile.csv` tabulates the same relative qh-G values used in `profile-1.png`, `profile-2.png`, etc., in pathway order. Retain the JSON and YAML with the figures to preserve assignments and settings. For an overlay, replace the per-pathway loop with `plot_pes(pes)` only when all selected pathways have equal point counts and their x positions are chemically comparable.
 
-Read the printed PES relative-energy table and its mode/temperature/state header. Check that the reference point is zero and that each stoichiometric point includes the intended free species. A reaction energy is a difference between endpoints; a barrier from an intermediate is `level(TS) - level(intermediate)`, which need not equal the TS height relative to the pathway zero. Comparing pathways with different zeros requires deliberate reference alignment.
+For each temperature, rebuild thermochemistry and the PES with the same T, using distinct output names. Passing several temperatures to the PES loader does not recompute temperature-dependent molecular quantities; the plot uses its first temperature. Do not use the CLI's temperature-interval route as a substitute for this JSON/figure workflow.
 
-`evaluated.json` is a reaction-profile document with points, pathways, computed series, relative `levels` and provenance. Compact PES inputs are upgraded to this document format; by default they export the `qh_gibbs` plotting quantity per temperature. To export another quantity, use `--pes-plot-quantity`, e.g. `gibbs` for ordinary Gibbs energy. Inspect `series[].quantity` and `temperature` rather than inferring them from the filename. Levels have shape `series[].levels[pathway][point]` and use the document's `units`; entropy quantities are represented as T times the entropy difference in energy units.
+An activation free energy is the TS value minus the chemically appropriate preceding reactant/intermediate value on a common reference; a plotted TS height relative to a remote pathway zero is not automatically a local barrier. Curved plot connectors are graphical guides, not computed reaction coordinates or evidence of connectivity. These are calculated profiles conditional on the electronic-structure method, correction settings, reference state, and conformer coverage; they do not establish mechanism or experimental uncertainty.
 
-```bash
-goodvibes-profile validate evaluated.json
-goodvibes-profile table evaluated.json -o profile.csv
-goodvibes-profile plot evaluated.json -o profile.svg --label-points
-goodvibes-profile evaluate evaluated.json -o hot.json --temperatures 298.15,373.15
-goodvibes-profile table hot.json -o profile_temperatures.md
-```
+Unknown species, empty pathways, unmatched species patterns, and invalid units are input errors, not zero energies. Missing thermochemistry/SPC in the template stops the calculation. A successful write also needs the intended membership and reference: independent pathway zeros can hide offsets between branches. Correct the input or settings and regenerate the JSON, table, and figures together.
 
-These commands read the evaluated document from the current working directory and write the named output files. Retain `evaluated.json` as the portable handoff: `--with-conformers` stores parsed structures and their thermochemistry options under `goodvibes.conformers`, enabling temperature re-evaluation without QC outputs. Stored levels alone support plotting/tabulation but cannot supply temperature re-evaluation. SVG embeds the plotted data without conformers, so it does not replace that JSON handoff.
+## Source-pinned profile interface
 
-A species pattern matching no parsed files is an error; inspect the reported available stems and the command's input glob. Validation errors identify unresolved points/species/zeros or malformed fields; validation checks the document, not chemical connectivity. An unevaluated PES recipe has no energy levels and must first pass through `goodvibes ... --pes ... --profile ...`. The table command can report `(no levels: evaluate the document first)`; `null` values mean unknown energies, and absent levels are not drawn. Do not interpret missing entries as zero or as an inaccessible chemical step. The profile expresses computed energies under the selected thermochemical model, not measured barriers or proof of a reaction mechanism.
+For an existing integration using the source snapshot's evaluated profile objects, import/export or reevaluation functions, read [source-pinned profiles](references/source-profiles.md). That route pins a commit and has a different profile schema from the released PES route. Choose one interface from calculation through export; do not interchange its YAML/object fields with the released loader.

@@ -1,32 +1,33 @@
 ---
 name: orca-decompose-fragment-bonding
-description: Use ORCA ETS-NOCV to decompose interactions between two prepared molecular fragments and export orbital-resolved deformation densities.
+description: Use ORCA ETS-NOCV to decompose interaction energies between two supplied molecular fragments and identify
+  orbital-interaction channels, including closed-shell and open-shell fragment states.
 ---
 
-# Fragment interaction analysis with ORCA ETS-NOCV
+# Fragment interaction energies and NOCV channels
+
+Use ORCA 6.1.1 with a prepared adduct geometry and a scientifically chosen two-fragment partition. The result describes interaction between those fragments at the supplied geometry and electronic states. It does not include relaxation from separately optimized fragments or establish a unique fragmentation.
 
 ## Prepare the calculation
 
-Use **ORCA 6.1.1** with the [ORCA 6.1 EDA-NOCV interface](https://www.faccts.de/docs/orca/6.1/manual/contents/spectroscopyproperties/nocv.html). Obtain the platform package through the [official release/download entry](https://www.faccts.de/orca-6-1-1/) (academic forum registration or FACCTs access, as applicable). Follow the [official installation guide](https://www.faccts.de/docs/orca/6.1/manual/contents/quickstartguide/installation.html); open a new terminal after installation so PATH includes ORCA. The serial example below needs `orca` and `orca_plot` from that installation.
+Obtain ORCA 6.1.1 for Linux, macOS or Windows from the [official ORCA forum](https://orcaforum.kofo.mpg.de/) (registration and license agreement required); commercial licensing is handled by [FACCTs](https://www.faccts.de/). Follow the [official installation instructions](https://www.faccts.de/docs/orca/6.1/tutorials/first_steps/install.html). Use `orca` and `orca_plot` from the same installation. The serial path below needs no parallel runtime. Geometry preparation and choosing chemically meaningful fragment states are external inputs, not automatic outputs of EDA.
 
-Start with a prepared adduct geometry and scientifically justified membership, charge and spin state for **two** fragments. This is a single-point interaction analysis at the supplied geometry. Fragment preparation energies relative to isolated equilibrium structures require separate calculations and are outside the reported instantaneous interaction energy.
+Supply:
 
-| Input | Required choice |
-|---|---|
-| Geometry | Cartesian coordinates in Å by default; preserve the prepared adduct geometry |
-| Whole-system state | Total charge and multiplicity in `* xyz charge multiplicity` |
-| Fragment membership | Every atom assigned to fragment 1 or 2; labels `Element(1)`/`Element(2)`, or zero-based atom indices in `%Frag` |
-| Electronic model | Whole-system method and `FRAG1`/`FRAG2` methods; normally the same level of theory |
-| Fragment states | `FRAG1_C`, `FRAG2_C`: charges, whose sum equals total charge; `FRAG1_M`, `FRAG2_M`: multiplicities |
+- Cartesian coordinates in angstrom, with a fixed atom order; adduct charge and multiplicity.
+- Two disjoint atom sets covering the adduct. `%Frag` uses **zero-based, inclusive** indices; fragment labels are 1 and 2.
+- Each fragment's charge and multiplicity, plus spin orientation when open-shell. Fragment charges must sum to the adduct charge. Neutral singlets are defaults, so specify all states explicitly.
+- A mean-field method and basis appropriate to the system. Normally use the same method for adduct and fragments. Each atom's basis must match between its fragment and the adduct.
 
-Basis functions on each fragment must agree with those on the corresponding atoms of the adduct. For different fragment basis sets, also specify the corresponding `FragBasis` entries in the adduct `%basis` block; see manual §5.35.1. Fragment methods containing blocks can instead be supplied through `FRAG1_METHODFILE` and `FRAG2_METHODFILE`; method strings/files do not require a leading `!`.
+Closed-shell fragments follow the example below. If either fragment or the adduct is open-shell, read [electronic-state choices](references/electronic-states.md) before constructing the input. Do not infer fragment states solely from the adduct's multiplicity.
 
-## Write and run an input
+## Run one integrated EDA calculation
 
-In a fresh working directory, save this as plain-text `adduct.inp`. This adapts the manual's Li⁺–NH₃ example, explicitly setting both fragment states. Its BP86/TZVP model and geometry are a usage example; choose the model, geometry and fragment states appropriate to the actual system.
+Save this complete illustrative Li+–NH3 input as `bond.inp` in a dedicated working directory. BP86/TZVP and these coordinates are replaceable example choices. Preserve the state, membership and basis relationships when replacing them.
 
 ```text
 ! BP86 TZVP EDA
+
 %EDA
   FRAG1 "BP86 TZVP"
   FRAG2 "BP86 TZVP"
@@ -35,18 +36,15 @@ In a fresh working directory, save this as plain-text `adduct.inp`. This adapts 
   FRAG2_C 0
   FRAG2_M 1
 end
+
 * xyz 1 1
-Li(1)    -0.212072     1.951867     0.003088
-N (2)    -0.424027    -0.022414    -0.010889
-H (2)    -0.914047    -0.381589    -0.841562
-H (2)    -0.958117    -0.388240     0.789150
-H (2)     0.468043    -0.535155     0.011083
+Li  -0.212072   1.951867   0.003088
+N   -0.424027  -0.022414  -0.010889
+H   -0.914047  -0.381589  -0.841562
+H   -0.958117  -0.388240   0.789150
+H    0.468043  -0.535155   0.011083
 *
-```
 
-Alternatively remove the parenthesized atom labels and append this block to the same input. Fragment numbers start at **1**, while atom indices start at **0**; `1:4` includes atoms 1 through 4.
-
-```text
 %Frag
   Definition
     1 {0} end
@@ -55,54 +53,49 @@ Alternatively remove the parenthesized atom labels and append this block to the 
 end
 ```
 
-Run from that directory (Windows command prompt or a Unix shell, with ORCA on PATH):
+From that directory run (resolve `orca` to the installed executable if needed):
 
 ```sh
-orca adduct.inp > adduct.out 2>&1
+orca bond.inp > bond.out
 ```
 
-The [running guide](https://www.faccts.de/docs/orca/6.1/manual/contents/quickstartguide/running.html) describes executable resolution and output redirection. Retain the complete calculation directory, including `adduct.out`, `adduct.gbw`, `adduct.NOCV.gbw` and the generated density container, until all exports are complete.
+ORCA performs the fragment calculations internally. Do not reconstruct the deprecated workflow of separately calculating fragment wavefunctions for routine NOCV generation. Keep the calculation directory, including `bond.gbw`, `bond.NOCV.gbw` and the density container, for plotting.
 
-Neutral singlet fragments are defaults, so set states explicitly when adapting the example. Open-shell fragments default to spin-up unpaired electrons; `FRAG1_SF TRUE` or `FRAG2_SF TRUE` flips a fragment's unpaired spins when required by the chosen fragment coupling. Ordinary EDA runs generate fragment calculations internally; separate fragment single points are unnecessary. Degenerate fragment ground states can require deliberate orbital occupation/orientation preparation: consult §5.35.4 before interpreting integer NOCV eigenvalues coupled to unusually high orbital energy. Double-hybrid calculations require the additional density choices in §5.35.5.
+For fragment settings that need blocks, replace the corresponding `FRAG1`/`FRAG2` string with `FRAG1_METHODFILE "frag1.method"` / `FRAG2_METHODFILE "frag2.method"`. A method file begins with method keywords **without `!`**, followed by any needed blocks. Keep relative files in the working directory. Apply corresponding solvent or other scientific settings to the adduct and fragments consistently. For deliberately mixed fragment bases, assign the matching adduct bases with `%basis FragBasis 1 "..." FragBasis 2 "..." end`; do not change only the fragment strings.
+## Read energies and check the decomposition
 
-## Read energies and NOCV pairs
+First confirm SCF convergence for the adduct and fragments and successful completion; missing EDA/NOCV sections or failed SCF calculations do not yield an interpretable decomposition. In `bond.out`, retain the **Energy Decomposition Analysis** table with its Hartree and kcal/mol columns, and the **NOCV analysis** table(s).
 
-Require completed EDA and NOCV sections in `adduct.out` before interpreting the calculation; missing sections or calculation errors require diagnosis rather than reporting a decomposition.
+For the mean-field path above, use the printed rows to check:
 
-| Output section/field | Interpretation |
-|---|---|
-| Energy Decomposition Analysis | Terms printed in Hartree and kcal/mol |
-| Bond Energy | Instantaneous interaction at the supplied geometry, without fragment preparation energies |
-| Orbital Energy | Orbital relaxation/interaction contribution |
-| Electrostatic Energy | Electrostatic interaction of frozen fragment densities |
-| Pauli Energy and Delta E^0(XC) | Separately printed parts of the combined Pauli/exchange-correlation contribution |
-| Delta Dispersion | Adduct-minus-fragments dispersion correction when used |
-| NOCV analysis | Paired negative/positive eigenvalues in electrons; `DE_k`, `DT_k`, `DV_k` in kcal/mol |
+```text
+Bond Energy = Orbital Energy + Electrostatic Energy + Pauli Energy
+              + Delta E^0(XC) + Delta Dispersion
+```
 
-For the illustrated mean-field workflow, reconcile:
-`Bond Energy = Orbital + Electrostatic + Pauli + Delta E^0(XC) + Delta Dispersion`.
-Do not omit `Delta E^0(XC)` when summing the printed rows. Negative energy contributions stabilize the interaction; positive contributions oppose it.
+The printed `Pauli Energy` is the exchange-repulsion contribution before adding `Delta E^0(XC)`; combine these two rows when reporting the full Pauli term in the conceptual ETS decomposition. Include dispersion when enabled. `Bond Energy` here is the instantaneous fragment interaction energy, not a relaxed dissociation energy or free energy.
 
-The sum of NOCV `DE_k` contributions should recover Orbital Energy within printed precision. Open-shell systems/fragments have separate Alpha and Beta NOCV tables; combine both spin-channel sums. Associate each pair's energy and eigenvalues with its spatial deformation density before assigning donation or back-donation.
+NOCV eigenvalues are in electrons; `DE_k`, `DT_k`, and `DV_k` are in kcal/mol. `DE_k` is the pair's orbital-interaction contribution, divided into kinetic and potential components. Check the full `Sum_k` against `Orbital Energy`, allowing for printed rounding. For open-shell output, sum **Alpha plus Beta**; either spin table alone is incomplete. Do not use only the few plotted channels for this check.
 
-## Export a deformation-density contribution
+Assign sigma donation, pi donation or polarization from the spatial deformation densities relative to the molecular geometry, rather than from pair rank alone. Negative energies denote stabilizing contributions. If reporting percentages, declare the denominator: for signed contributions use `100 * DE_k / Orbital Energy`, and retain the residual from all unreported channels. This is a fraction of the orbital term, not of the total interaction energy; avoid percentages when the denominator is near zero or cancellations make them misleading.
 
-From the same calculation directory:
+## Export and interpret deformation densities
+
+From the unchanged calculation directory, start:
 
 ```sh
-orca_plot adduct.gbw -i
+orca_plot bond.gbw -i
 ```
 
-Use the interactive menus documented in §5.35.3:
+Use the **ordinary `bond.gbw`**, which accesses deformation densities, rather than `bond.NOCV.gbw`, which stores the NOCV orbitals.
 
-1. Choose **9 — List all available densities**. Copy the exact listed contribution name, for example `adduct.NOCV0_0.tmp`.
-2. Choose **1 — Enter type of plot**, then **2 — (scf) electron density**.
-3. Decline the proposed total density `adduct.scfp`; supply the selected NOCV density name.
-4. Use **5 — Select output file format** to choose a format accepted by the downstream density viewer, and **4 — Enter number of grid intervals** to set the plotting grid.
-5. Choose **11 — Generate the plot**. Retain the generated plot file at the path reported by `orca_plot`; hand it to the compatible viewer for positive and negative isosurfaces. Repeat for other saved contributions, then exit with **12**.
+1. Choose **9, List all available densities**. Locate names such as `bond.NOCV0_0.tmp`. Use the actual listed name, not an assumed density-list index.
+2. Choose **1, Enter type of plot**, then **2, (scf) electron density**. Reject the proposed `bond.scfp` total density and enter the selected NOCV density name.
+3. Choose **4** to set grid intervals (for example 80; adjust for the required spatial resolution), and **5** to select **7, 3D Gaussian cube**.
+4. Choose **11, Generate the plot**. Retain the output filename printed by `orca_plot`, then **12** to exit. Repeat for the channels needed.
 
-The suffix index `_0` through `_4` denotes the first five saved pair contributions. `NOCV0` denotes spin-up; open-shell calculations also save the first five spin-down contributions as `NOCV1`. Use names returned by the density listing, rather than treating those `.tmp` names as standalone files or assuming every printed pair is exportable.
+The default saved set contains the first five contributions, numbered 0–4. Open-shell calculations save five per spin: `NOCV0` for Alpha and `NOCV1` for Beta. These `.tmp` names identify densities inside the container; do not assume separate files with those names must exist. Missing later densities are not evidence that later orbital contributions vanish.
 
-A pair density is `Δρ_k = ν_k(ψ_+k² − ψ_−k²)`: positive regions gain density and negative regions lose density relative to the frozen-fragment reference. Record the viewer's sign/color convention, pair index, spin channel and isovalue with each image.
+Inspect both positive and negative isosurfaces in a Gaussian-cube-capable viewer. Negative deformation density means depletion and positive means accumulation; state the viewer's sign-to-color mapping and isovalue. A pair of **orbital** isosurfaces is not the pair's **deformation density**. Record density name, spin, corresponding `DE_k`, grid and isovalue with each plot; colors alone cannot establish charge-flow direction.
 
-Use **`adduct.gbw`** for this density workflow. **`adduct.NOCV.gbw`** stores the NOCV orbitals for separate orbital visualization; it does not replace the main GBW for deformation-density export. If expected contributions are absent from option 9, check the EDA completion and retained density container before proceeding.
+Deliver the input and atom/state assignments, full EDA table, NOCV sums, selected-channel table with any residual, and exported cubes/figures. Compare systems only with their fragment-state definitions and computational settings made explicit. Channel labels are interpretations conditional on those choices.

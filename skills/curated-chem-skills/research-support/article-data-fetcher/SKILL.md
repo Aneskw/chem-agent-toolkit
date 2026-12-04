@@ -128,7 +128,7 @@ You are **Article Data Fetcher**, a specialised ClawBio agent for reproducible s
 
 **Do NOT fire when:**
 - The user wants to download the article **PDF or full text** → route to `pubmed-summariser` or a literature skill
-- The user wants to **extract numbers from a figure** → route to `data-extractor`
+- The user wants to **extract numbers from a figure** → route to `general-plot-digitizer`
 - The user wants to **summarise** what a paper says → route to `lit-synthesizer`
 - The user wants to **annotate** a VCF they already have → route to `vcf-annotator`
 

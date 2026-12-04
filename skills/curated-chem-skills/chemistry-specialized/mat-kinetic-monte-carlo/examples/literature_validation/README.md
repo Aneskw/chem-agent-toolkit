@@ -88,61 +88,21 @@ calibrated model sits in the right physical regime.
 python validate_h_in_bcc_w.py --max_steps 500000 --n_replicas 20 --out_dir .
 ```
 
-### Route 1: MLIP first-principles (end-to-end predictive)
+### Using separately calculated migration parameters
 
-This route requires running NEB and phonon calculations on a GPU machine first.
+If you have equilibrium/saddle phonon YAML files and NEB results, use the
+bundled helper to compute the hTST prefactor, then run KMC:
 
-**Step 1: Prepare structures** (on GPU)
 ```bash
-python prepare_h_migration.py --model_type mace --model_name MACE-OMAT-0-small --output_dir .
-```
-
-**Step 2: Run NEB** (on GPU, using neb-barrier skill)
-```bash
-python ../../chem-neb-barrier/scripts/calculate_barrier.py \
-    --start_structure start_relaxed.cif \
-    --end_structure end_relaxed.cif \
-    --model_type mace --model_name MACE-OMAT-0-small \
-    --n_images 5 --fmax 0.02 --interpolation idpp \
-    --output_dir neb_results
-```
-
-**Step 3: Extract saddle point** from NEB climbing image
-```python
-from ase.io import read, write, Trajectory
-traj = Trajectory("neb_results/neb.traj")
-# climbing image is the highest-energy intermediate
-images = [traj[i] for i in range(7)]  # n_images + 2 endpoints
-energies = [img.get_potential_energy() for img in images]
-saddle_idx = energies.index(max(energies[1:-1]))
-write("saddle_point.cif", images[saddle_idx])
-```
-
-**Step 4: Run phonon at equilibrium and saddle** (on GPU, using phonon skill)
-```bash
-python ../../mat-phonon/scripts/calculate_phonon.py \
-    --structure start_relaxed.cif --model_type mace --model_name MACE-OMAT-0-small \
-    --supercell_matrix "[[2,0,0],[0,2,0],[0,0,2]]" --output_dir phonon_eq
-
-python ../../mat-phonon/scripts/calculate_phonon.py \
-    --structure saddle_point.cif --model_type mace --model_name MACE-OMAT-0-small \
-    --supercell_matrix "[[2,0,0],[0,2,0],[0,0,2]]" --output_dir phonon_ts
-```
-
-**Step 5: Compute hTST prefactor** (local, pure numpy/phonopy)
-```bash
-python compute_htst_prefactor.py \
-    --phonon_eq phonon_eq/phonon.yaml \
-    --phonon_ts phonon_ts/phonon.yaml \
-    --neb_results neb_results/neb_results.json \
+python compute_htst_prefactor.py --phonon_eq /path/to/eq/phonon.yaml \
+    --phonon_ts /path/to/ts/phonon.yaml --neb_results /path/to/neb_results.json \
     --output htst_results.json
-```
-
-**Step 6: Run KMC validation with MLIP parameters**
-```bash
 python validate_h_in_bcc_w.py --from_mlip htst_results.json \
     --max_steps 500000 --n_replicas 20 --out_dir mlip_validation
 ```
+
+The migration and phonon calculations must be supplied separately. The
+calibrated route above runs with this package's KMC engine.
 
 ## Outputs
 

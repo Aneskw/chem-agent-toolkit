@@ -1,9 +1,16 @@
 {
   "skills": [
     {
-      "path": "prism-compare-treatments-with-control",
+      "path": "imagej-measure-calibrated-roi-geometry",
       "papers": [
-        "10.1021/acs.jmedchem.5c00520"
+        "10.1039/d3bm00075c"
+      ]
+    },
+    {
+      "path": "prism-compare-independent-group-means",
+      "papers": [
+        "10.1021/acs.jmedchem.5c00520",
+        "10.3390/molecules29050936"
       ]
     },
     {

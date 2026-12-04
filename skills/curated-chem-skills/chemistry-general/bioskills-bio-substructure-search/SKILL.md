@@ -54,7 +54,7 @@ For SMARTS-based reactions (transforming matched substructures), see `chemoinfor
 | Aliphatic OH only | `[OX2H][CX4]` | OH attached to sp3 C |
 | Carboxylic acid | `[CX3](=O)[OX2H1]` | C(=O)OH |
 | Carboxylate | `[CX3](=O)[O-]` | C(=O)O- (deprotonated) |
-| Ester | `[CX3](=O)[OX2][!H]` | C(=O)O-R |
+| Ester | `[CX3](=O)[OX2][#6]` | C(=O)O-R |
 | Amide | `[CX3](=[OX1])[NX3]` | C(=O)N-R |
 | Primary amine attached to carbon (excluding common amide-like N) | `[NX3;H2;$(N-[#6]);!$(N-[C,S,P]=[O,S,N])]` | Carbon-substituted -NH2; extend the exclusions for a project-specific amine definition |
 | Secondary amine attached to two carbons | `[NX3;H1;$(N(-[#6])-[#6]);!$(N-[C,S,P]=[O,S,N])]` | Carbon-substituted -NH- excluding common amide-like N |
@@ -229,7 +229,7 @@ def filter_library(mols, include=None, exclude=None):
 
 ## Atom Map Indices in SMARTS
 
-Atom maps `[C:1]` track atoms through transformations. Used in reactions (`reaction-enumeration` skill) but also for substructure-based extraction:
+Atom maps `[C:1]` track atoms through transformations. Used in reactions (`bio-reaction-enumeration` skill) but also for substructure-based extraction:
 
 ```python
 # Find amide N with attached aryl
@@ -338,3 +338,6 @@ amide_C, amide_N, aryl_C = match
 Adapted from [GPTomics/bioSkills](https://github.com/GPTomics/bioSkills/blob/d91ed3d563019e649dc854c56ccd62551359488a/chemoinformatics/substructure-search/SKILL.md) at `d91ed3d563019e649dc854c56ccd62551359488a`. Local changes cover package paths, required support files, and the selected workflow scope.
 
 Upstream terms: [LICENSE](LICENSE).
+
+
+Consolidated source record: [SOURCES.md](SOURCES.md).

@@ -290,16 +290,12 @@ def path_expression(tu, ids):
     versioned_id = ids.get('ensembl_versioned')
 
     # Try unversioned first
-    gtex_result = tu.tools.GTEx_get_median_gene_expression(
-        gencode_id=ensembl_id
-    )
+    gtex_result = tu.tools.GTEx_get_median_gene_expression(gencode_id=ensembl_id, operation='get_median_gene_expression')
 
     # Fallback to versioned if empty
     if not gtex_result or gtex_result.get('data') == []:
         if versioned_id:
-            gtex_result = tu.tools.GTEx_get_median_gene_expression(
-                gencode_id=versioned_id
-            )
+            gtex_result = tu.tools.GTEx_get_median_gene_expression(gencode_id=versioned_id, operation='get_median_gene_expression')
             if gtex_result and gtex_result.get('data'):
                 results['gtex'] = gtex_result
                 results['gtex_note'] = f"Used versioned ID: {versioned_id}"
@@ -461,7 +457,7 @@ def interpret_tdl(tdl):
 
 def search_disease_targets(tu, disease_name):
     """Find targets associated with a disease via Pharos."""
-    result = tu.tools.Pharos_get_disease_targets(disease=disease_name, top=50)
+    result = tu.tools.Pharos_get_disease_targets(disease=disease_name, top=10)
     if result.get('status') == 'success':
         targets = result['data'].get('targets', [])
         by_tdl = {'Tclin': [], 'Tchem': [], 'Tbio': [], 'Tdark': []}

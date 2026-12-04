@@ -22,7 +22,17 @@
         "repository": "https://github.com/mims-harvard/ToolUniverse",
         "commit": "23168a559128900f743be48f4094e4b99596f672",
         "path": "skills/tooluniverse-adverse-event-detection"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/wu-yc/LabClaw",
+          "commit": "df378022e8b0764e5ee07df3e3a03e2fa7c7dd65",
+          "path": "skills/pharma/tooluniverse-adverse-event-detection"
+        }
+      ],
+      "replaces": [
+        "tooluniverse-adverse-event-detection"
+      ]
     },
     {
       "path": "adverse-outcome-pathway",
@@ -46,15 +56,17 @@
         "repository": "https://github.com/aimat-lab/agent-skills",
         "commit": "255436690891676f755d26e9f50cea368ea664fb",
         "path": "xtb"
-      }
-    },
-    {
-      "path": "aizynthfinder-retrosynthesis",
-      "source": {
-        "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
-        "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
-        "path": "skills/structural-biology-drug-discovery/aizynthfinder-retrosynthesis"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/jinzhezenggroup/computational-chemistry-agent-skills",
+          "commit": "8ab83a96292bb4d13ba7e4a2b015015f0332e8cc",
+          "path": "quantum-chemistry/xtb"
+        }
+      ],
+      "replaces": [
+        "compchem-xtb"
+      ]
     },
     {
       "path": "alphafold-database-access",
@@ -110,15 +122,24 @@
         "repository": "https://github.com/K-Dense-AI/drug-discovery-agent-skills",
         "commit": "d6b040531874bd9cfae5571ef7216246582a560c",
         "path": "skills/autodock-vina"
-      }
-    },
-    {
-      "path": "autodock-vina-docking",
-      "source": {
-        "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
-        "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
-        "path": "skills/structural-biology-drug-discovery/autodock-vina-docking"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
+          "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
+          "path": "skills/structural-biology-drug-discovery/autodock-vina-docking"
+        },
+        {
+          "repository": "https://github.com/learningmatter-mit/AtomisticSkills",
+          "commit": "0aee5ec716616344a5420af74a6c43cf92fdc9ce",
+          "path": "skills/drug-docking-vina"
+        }
+      ],
+      "replaces": [
+        "autodock-vina",
+        "autodock-vina-docking",
+        "drug-docking-vina"
+      ]
     },
     {
       "path": "binder-discovery",
@@ -134,7 +155,17 @@
         "repository": "https://github.com/K-Dense-AI/drug-discovery-agent-skills",
         "commit": "d6b040531874bd9cfae5571ef7216246582a560c",
         "path": "skills/binding-site-analysis"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/learningmatter-mit/AtomisticSkills",
+          "commit": "0aee5ec716616344a5420af74a6c43cf92fdc9ce",
+          "path": "skills/drug-pocket-detection"
+        }
+      ],
+      "replaces": [
+        "drug-pocket-detection"
+      ]
     },
     {
       "path": "bio-qsar-modeling",
@@ -142,7 +173,17 @@
         "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
         "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
         "path": "skills/bioskills/bio-chemoinformatics-qsar-modeling"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/GPTomics/bioSkills",
+          "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
+          "path": "chemoinformatics/qsar-modeling"
+        }
+      ],
+      "replaces": [
+        "qsar-modeling"
+      ]
     },
     {
       "path": "bio-reaction-enumeration",
@@ -150,31 +191,17 @@
         "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
         "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
         "path": "skills/bioskills/bio-chemoinformatics-reaction-enumeration"
-      }
-    },
-    {
-      "path": "bio-retrosynthesis",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-chemoinformatics-retrosynthesis"
-      }
-    },
-    {
-      "path": "biopython-molecular-biology",
-      "source": {
-        "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
-        "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
-        "path": "skills/genomics-bioinformatics/biopython-molecular-biology"
-      }
-    },
-    {
-      "path": "bioservices-multi-database",
-      "source": {
-        "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
-        "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
-        "path": "skills/genomics-bioinformatics/databases/bioservices-multi-database"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/GPTomics/bioSkills",
+          "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
+          "path": "chemoinformatics/reaction-enumeration"
+        }
+      ],
+      "replaces": [
+        "reaction-enumeration"
+      ]
     },
     {
       "path": "bioskills-bio-admet-prediction",
@@ -182,7 +209,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "chemoinformatics/admet-prediction"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-chemoinformatics-admet-prediction"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-admet-prediction"
+      ]
     },
     {
       "path": "bioskills-bio-alignment-io",
@@ -190,7 +227,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "alignment/alignment-io"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-alignment-alignment-io"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-alignment-io"
+      ]
     },
     {
       "path": "bioskills-bio-alignment-msa-parsing",
@@ -198,7 +245,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "alignment/msa-parsing"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-alignment-msa-parsing"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-alignment-msa-parsing"
+      ]
     },
     {
       "path": "bioskills-bio-alignment-msa-statistics",
@@ -206,7 +263,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "alignment/msa-statistics"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-alignment-msa-statistics"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-alignment-msa-statistics"
+      ]
     },
     {
       "path": "bioskills-bio-alignment-multiple",
@@ -214,7 +281,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "alignment/multiple-alignment"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-alignment-multiple-alignment"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-alignment-multiple"
+      ]
     },
     {
       "path": "bioskills-bio-alignment-pairwise",
@@ -222,7 +299,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "alignment/pairwise-alignment"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-alignment-pairwise-alignment"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-alignment-pairwise"
+      ]
     },
     {
       "path": "bioskills-bio-alignment-structural",
@@ -230,7 +317,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "alignment/structural-alignment"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-alignment-structural-alignment"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-alignment-structural"
+      ]
     },
     {
       "path": "bioskills-bio-alignment-trimming",
@@ -238,7 +335,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "alignment/alignment-trimming"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-alignment-alignment-trimming"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-alignment-trimming"
+      ]
     },
     {
       "path": "bioskills-bio-batch-processing",
@@ -246,7 +353,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "sequence-io/batch-processing"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-sequence-io-batch-processing"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-batch-processing"
+      ]
     },
     {
       "path": "bioskills-bio-blast-searches",
@@ -254,7 +371,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "database-access/blast-searches"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-database-access-blast-searches"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-blast-searches"
+      ]
     },
     {
       "path": "bioskills-bio-causal-genomics-proteome-mr-drug-target",
@@ -262,7 +389,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "causal-genomics/proteome-mr-drug-target"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-causal-genomics-proteome-mr-drug-target"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-causal-genomics-proteome-mr-drug-target"
+      ]
     },
     {
       "path": "bioskills-bio-codon-usage",
@@ -270,7 +407,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "sequence-manipulation/codon-usage"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-sequence-manipulation-codon-usage"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-codon-usage"
+      ]
     },
     {
       "path": "bioskills-bio-compressed-files",
@@ -278,7 +425,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "sequence-io/compressed-files"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-sequence-io-compressed-files"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-compressed-files"
+      ]
     },
     {
       "path": "bioskills-bio-conformer-generation",
@@ -286,7 +443,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "chemoinformatics/conformer-generation"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-chemoinformatics-conformer-generation"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-conformer-generation"
+      ]
     },
     {
       "path": "bioskills-bio-covalent-design",
@@ -294,7 +461,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "chemoinformatics/covalent-design"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-chemoinformatics-covalent-design"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-covalent-design"
+      ]
     },
     {
       "path": "bioskills-bio-crispr-screens-drugz-chemogenomic",
@@ -302,7 +479,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "crispr-screens/drugz-chemogenomic"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-crispr-screens-drugz-chemogenomic"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-crispr-screens-drugz-chemogenomic"
+      ]
     },
     {
       "path": "bioskills-bio-crispr-screens-hit-calling",
@@ -310,7 +497,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "crispr-screens/hit-calling"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-crispr-screens-hit-calling"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-crispr-screens-hit-calling"
+      ]
     },
     {
       "path": "bioskills-bio-crispr-screens-library-design",
@@ -318,7 +515,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "crispr-screens/library-design"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-crispr-screens-library-design"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-crispr-screens-library-design"
+      ]
     },
     {
       "path": "bioskills-bio-crispr-screens-screen-qc",
@@ -326,7 +533,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "crispr-screens/screen-qc"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-crispr-screens-screen-qc"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-crispr-screens-screen-qc"
+      ]
     },
     {
       "path": "bioskills-bio-data-visualization-lollipop-protein-maps",
@@ -334,7 +551,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "data-visualization/lollipop-protein-maps"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-data-visualization-lollipop-protein-maps"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-data-visualization-lollipop-protein-maps"
+      ]
     },
     {
       "path": "bioskills-bio-data-visualization-sequence-logos",
@@ -342,7 +569,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "data-visualization/sequence-logos"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-data-visualization-sequence-logos"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-data-visualization-sequence-logos"
+      ]
     },
     {
       "path": "bioskills-bio-fastq-quality",
@@ -350,7 +587,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "sequence-io/fastq-quality"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-sequence-io-fastq-quality"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-fastq-quality"
+      ]
     },
     {
       "path": "bioskills-bio-filter-sequences",
@@ -358,7 +605,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "sequence-io/filter-sequences"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-sequence-io-filter-sequences"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-filter-sequences"
+      ]
     },
     {
       "path": "bioskills-bio-flow-cytometry-bead-normalization",
@@ -366,7 +623,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "flow-cytometry/bead-normalization"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-flow-cytometry-bead-normalization"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-flow-cytometry-bead-normalization"
+      ]
     },
     {
       "path": "bioskills-bio-flow-cytometry-clustering-phenotyping",
@@ -374,7 +641,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "flow-cytometry/clustering-phenotyping"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-flow-cytometry-clustering-phenotyping"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-flow-cytometry-clustering-phenotyping"
+      ]
     },
     {
       "path": "bioskills-bio-flow-cytometry-compensation-transformation",
@@ -382,7 +659,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "flow-cytometry/compensation-transformation"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-flow-cytometry-compensation-transformation"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-flow-cytometry-compensation-transformation"
+      ]
     },
     {
       "path": "bioskills-bio-flow-cytometry-cytometry-qc",
@@ -390,7 +677,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "flow-cytometry/cytometry-qc"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-flow-cytometry-cytometry-qc"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-flow-cytometry-cytometry-qc"
+      ]
     },
     {
       "path": "bioskills-bio-flow-cytometry-differential-analysis",
@@ -398,7 +695,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "flow-cytometry/differential-analysis"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-flow-cytometry-differential-analysis"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-flow-cytometry-differential-analysis"
+      ]
     },
     {
       "path": "bioskills-bio-flow-cytometry-doublet-detection",
@@ -406,7 +713,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "flow-cytometry/doublet-detection"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-flow-cytometry-doublet-detection"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-flow-cytometry-doublet-detection"
+      ]
     },
     {
       "path": "bioskills-bio-flow-cytometry-fcs-handling",
@@ -414,7 +731,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "flow-cytometry/fcs-handling"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-flow-cytometry-fcs-handling"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-flow-cytometry-fcs-handling"
+      ]
     },
     {
       "path": "bioskills-bio-flow-cytometry-gating-analysis",
@@ -422,7 +749,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "flow-cytometry/gating-analysis"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-flow-cytometry-gating-analysis"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-flow-cytometry-gating-analysis"
+      ]
     },
     {
       "path": "bioskills-bio-format-conversion",
@@ -430,23 +767,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "sequence-io/format-conversion"
-      }
-    },
-    {
-      "path": "bioskills-bio-free-energy-calculations",
-      "source": {
-        "repository": "https://github.com/GPTomics/bioSkills",
-        "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
-        "path": "chemoinformatics/free-energy-calculations"
-      }
-    },
-    {
-      "path": "bioskills-bio-generative-design",
-      "source": {
-        "repository": "https://github.com/GPTomics/bioSkills",
-        "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
-        "path": "chemoinformatics/generative-design"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-sequence-io-format-conversion"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-format-conversion"
+      ]
     },
     {
       "path": "bioskills-bio-imaging-mass-cytometry-cell-segmentation",
@@ -454,7 +785,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "imaging-mass-cytometry/cell-segmentation"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-imaging-mass-cytometry-cell-segmentation"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-imaging-mass-cytometry-cell-segmentation"
+      ]
     },
     {
       "path": "bioskills-bio-imaging-mass-cytometry-data-preprocessing",
@@ -462,7 +803,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "imaging-mass-cytometry/data-preprocessing"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-imaging-mass-cytometry-data-preprocessing"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-imaging-mass-cytometry-data-preprocessing"
+      ]
     },
     {
       "path": "bioskills-bio-imaging-mass-cytometry-differential-analysis",
@@ -470,7 +821,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "imaging-mass-cytometry/differential-analysis"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-imaging-mass-cytometry-differential-analysis"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-imaging-mass-cytometry-differential-analysis"
+      ]
     },
     {
       "path": "bioskills-bio-imaging-mass-cytometry-interactive-annotation",
@@ -478,7 +839,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "imaging-mass-cytometry/interactive-annotation"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-imaging-mass-cytometry-interactive-annotation"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-imaging-mass-cytometry-interactive-annotation"
+      ]
     },
     {
       "path": "bioskills-bio-imaging-mass-cytometry-phenotyping",
@@ -486,7 +857,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "imaging-mass-cytometry/phenotyping"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-imaging-mass-cytometry-phenotyping"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-imaging-mass-cytometry-phenotyping"
+      ]
     },
     {
       "path": "bioskills-bio-imaging-mass-cytometry-quality-metrics",
@@ -494,7 +875,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "imaging-mass-cytometry/quality-metrics"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-imaging-mass-cytometry-quality-metrics"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-imaging-mass-cytometry-quality-metrics"
+      ]
     },
     {
       "path": "bioskills-bio-imaging-mass-cytometry-spatial-analysis",
@@ -502,7 +893,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "imaging-mass-cytometry/spatial-analysis"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-imaging-mass-cytometry-spatial-analysis"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-imaging-mass-cytometry-spatial-analysis"
+      ]
     },
     {
       "path": "bioskills-bio-immunoinformatics-mhc-class-ii-prediction",
@@ -510,7 +911,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "immunoinformatics/mhc-class-ii-prediction"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-immunoinformatics-mhc-class-ii-prediction"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-immunoinformatics-mhc-class-ii-prediction"
+      ]
     },
     {
       "path": "bioskills-bio-immunoinformatics-tcr-epitope-binding",
@@ -518,7 +929,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "immunoinformatics/tcr-epitope-binding"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-immunoinformatics-tcr-epitope-binding"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-immunoinformatics-tcr-epitope-binding"
+      ]
     },
     {
       "path": "bioskills-bio-interaction-databases",
@@ -526,7 +947,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "database-access/interaction-databases"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-database-access-interaction-databases"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-interaction-databases"
+      ]
     },
     {
       "path": "bioskills-bio-local-blast",
@@ -534,7 +965,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "database-access/local-blast"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-database-access-local-blast"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-local-blast"
+      ]
     },
     {
       "path": "bioskills-bio-metabolomics-lipidomics",
@@ -542,7 +983,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "metabolomics/lipidomics"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-metabolomics-lipidomics"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-metabolomics-lipidomics"
+      ]
     },
     {
       "path": "bioskills-bio-metabolomics-metabolite-annotation",
@@ -550,7 +1001,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "metabolomics/metabolite-annotation"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-metabolomics-metabolite-annotation"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-metabolomics-metabolite-annotation"
+      ]
     },
     {
       "path": "bioskills-bio-metabolomics-msdial-preprocessing",
@@ -558,7 +1019,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "metabolomics/msdial-preprocessing"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-metabolomics-msdial-preprocessing"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-metabolomics-msdial-preprocessing"
+      ]
     },
     {
       "path": "bioskills-bio-metabolomics-normalization-qc",
@@ -566,7 +1037,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "metabolomics/normalization-qc"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-metabolomics-normalization-qc"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-metabolomics-normalization-qc"
+      ]
     },
     {
       "path": "bioskills-bio-metabolomics-pathway-mapping",
@@ -574,7 +1055,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "metabolomics/pathway-mapping"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-metabolomics-pathway-mapping"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-metabolomics-pathway-mapping"
+      ]
     },
     {
       "path": "bioskills-bio-metabolomics-statistical-analysis",
@@ -582,7 +1073,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "metabolomics/statistical-analysis"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-metabolomics-statistical-analysis"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-metabolomics-statistical-analysis"
+      ]
     },
     {
       "path": "bioskills-bio-metabolomics-targeted-analysis",
@@ -590,7 +1091,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "metabolomics/targeted-analysis"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-metabolomics-targeted-analysis"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-metabolomics-targeted-analysis"
+      ]
     },
     {
       "path": "bioskills-bio-metabolomics-xcms-preprocessing",
@@ -598,7 +1109,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "metabolomics/xcms-preprocessing"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-metabolomics-xcms-preprocessing"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-metabolomics-xcms-preprocessing"
+      ]
     },
     {
       "path": "bioskills-bio-ml-docking-rescoring",
@@ -606,7 +1127,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "chemoinformatics/ml-docking-rescoring"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-chemoinformatics-ml-docking-rescoring"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-ml-docking-rescoring"
+      ]
     },
     {
       "path": "bioskills-bio-motif-search",
@@ -614,7 +1145,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "sequence-manipulation/motif-search"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-sequence-manipulation-motif-search"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-motif-search"
+      ]
     },
     {
       "path": "bioskills-bio-multi-omics-data-harmonization",
@@ -622,7 +1163,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "multi-omics-integration/data-harmonization"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-multi-omics-integration-data-harmonization"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-multi-omics-data-harmonization"
+      ]
     },
     {
       "path": "bioskills-bio-multi-omics-integration-design",
@@ -630,7 +1181,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "multi-omics-integration/integration-design"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-multi-omics-integration-integration-design"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-multi-omics-integration-design"
+      ]
     },
     {
       "path": "bioskills-bio-multi-omics-mixomics-analysis",
@@ -638,7 +1199,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "multi-omics-integration/mixomics-analysis"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-multi-omics-integration-mixomics-analysis"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-multi-omics-mixomics-analysis"
+      ]
     },
     {
       "path": "bioskills-bio-multi-omics-mofa-integration",
@@ -646,7 +1217,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "multi-omics-integration/mofa-integration"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-multi-omics-integration-mofa-integration"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-multi-omics-mofa-integration"
+      ]
     },
     {
       "path": "bioskills-bio-multi-omics-similarity-network",
@@ -654,7 +1235,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "multi-omics-integration/similarity-network"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-multi-omics-integration-similarity-network"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-multi-omics-similarity-network"
+      ]
     },
     {
       "path": "bioskills-bio-paired-end-fastq",
@@ -662,7 +1253,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "sequence-io/paired-end-fastq"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-sequence-io-paired-end-fastq"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-paired-end-fastq"
+      ]
     },
     {
       "path": "bioskills-bio-pathway-enrichment-visualization",
@@ -670,7 +1271,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "pathway-analysis/enrichment-visualization"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-pathway-analysis-enrichment-visualization"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-pathway-enrichment-visualization"
+      ]
     },
     {
       "path": "bioskills-bio-pathway-go-enrichment",
@@ -678,7 +1289,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "pathway-analysis/go-enrichment"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-pathway-analysis-go-enrichment"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-pathway-go-enrichment"
+      ]
     },
     {
       "path": "bioskills-bio-pathway-gsea",
@@ -686,7 +1307,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "pathway-analysis/gsea"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-pathway-analysis-gsea"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-pathway-gsea"
+      ]
     },
     {
       "path": "bioskills-bio-pathway-kegg-pathways",
@@ -694,7 +1325,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "pathway-analysis/kegg-pathways"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-pathway-analysis-kegg-pathways"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-pathway-kegg-pathways"
+      ]
     },
     {
       "path": "bioskills-bio-pathway-reactome",
@@ -702,7 +1343,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "pathway-analysis/reactome-pathways"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-pathway-analysis-reactome-pathways"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-pathway-reactome"
+      ]
     },
     {
       "path": "bioskills-bio-pathway-wikipathways",
@@ -710,7 +1361,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "pathway-analysis/wikipathways"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-pathway-analysis-wikipathways"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-pathway-wikipathways"
+      ]
     },
     {
       "path": "bioskills-bio-pharmacophore-modeling",
@@ -718,7 +1379,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "chemoinformatics/pharmacophore-modeling"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-chemoinformatics-pharmacophore-modeling"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-pharmacophore-modeling"
+      ]
     },
     {
       "path": "bioskills-bio-pose-validation",
@@ -726,7 +1397,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "chemoinformatics/pose-validation"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-chemoinformatics-pose-validation"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-pose-validation"
+      ]
     },
     {
       "path": "bioskills-bio-primer-design-primer-basics",
@@ -734,7 +1415,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "primer-design/primer-basics"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-primer-design-primer-basics"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-primer-design-primer-basics"
+      ]
     },
     {
       "path": "bioskills-bio-primer-design-primer-specificity",
@@ -742,7 +1433,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "primer-design/primer-specificity"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-primer-design-primer-specificity"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-primer-design-primer-specificity"
+      ]
     },
     {
       "path": "bioskills-bio-primer-design-primer-validation",
@@ -750,7 +1451,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "primer-design/primer-validation"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-primer-design-primer-validation"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-primer-design-primer-validation"
+      ]
     },
     {
       "path": "bioskills-bio-primer-design-qpcr-primers",
@@ -758,7 +1469,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "primer-design/qpcr-primers"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-primer-design-qpcr-primers"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-primer-design-qpcr-primers"
+      ]
     },
     {
       "path": "bioskills-bio-protac-degraders",
@@ -766,7 +1487,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "chemoinformatics/protac-degraders"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-chemoinformatics-protac-degraders"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-protac-degraders"
+      ]
     },
     {
       "path": "bioskills-bio-proteomics-data-import",
@@ -774,7 +1505,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "proteomics/data-import"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-proteomics-data-import"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-proteomics-data-import"
+      ]
     },
     {
       "path": "bioskills-bio-proteomics-dia-analysis",
@@ -782,7 +1523,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "proteomics/dia-analysis"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-proteomics-dia-analysis"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-proteomics-dia-analysis"
+      ]
     },
     {
       "path": "bioskills-bio-proteomics-differential-abundance",
@@ -790,7 +1541,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "proteomics/differential-abundance"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-proteomics-differential-abundance"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-proteomics-differential-abundance"
+      ]
     },
     {
       "path": "bioskills-bio-proteomics-peptide-identification",
@@ -798,7 +1559,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "proteomics/peptide-identification"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-proteomics-peptide-identification"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-proteomics-peptide-identification"
+      ]
     },
     {
       "path": "bioskills-bio-proteomics-proteomics-qc",
@@ -806,7 +1577,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "proteomics/proteomics-qc"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-proteomics-proteomics-qc"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-proteomics-proteomics-qc"
+      ]
     },
     {
       "path": "bioskills-bio-proteomics-ptm-analysis",
@@ -814,7 +1595,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "proteomics/ptm-analysis"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-proteomics-ptm-analysis"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-proteomics-ptm-analysis"
+      ]
     },
     {
       "path": "bioskills-bio-proteomics-quantification",
@@ -822,7 +1613,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "proteomics/quantification"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-proteomics-quantification"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-proteomics-quantification"
+      ]
     },
     {
       "path": "bioskills-bio-proteomics-spectral-libraries",
@@ -830,7 +1631,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "proteomics/spectral-libraries"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-proteomics-spectral-libraries"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-proteomics-spectral-libraries"
+      ]
     },
     {
       "path": "bioskills-bio-read-sequences",
@@ -838,7 +1649,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "sequence-io/read-sequences"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-sequence-io-read-sequences"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-read-sequences"
+      ]
     },
     {
       "path": "bioskills-bio-remote-homology",
@@ -846,7 +1667,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "database-access/remote-homology"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-database-access-remote-homology"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-remote-homology"
+      ]
     },
     {
       "path": "bioskills-bio-restriction-enzyme-selection",
@@ -854,7 +1685,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "restriction-analysis/enzyme-selection"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-restriction-analysis-enzyme-selection"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-restriction-enzyme-selection"
+      ]
     },
     {
       "path": "bioskills-bio-restriction-fragment-analysis",
@@ -862,7 +1703,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "restriction-analysis/fragment-analysis"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-restriction-analysis-fragment-analysis"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-restriction-fragment-analysis"
+      ]
     },
     {
       "path": "bioskills-bio-restriction-golden-gate-assembly",
@@ -870,7 +1721,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "restriction-analysis/golden-gate-assembly"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-restriction-analysis-golden-gate-assembly"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-restriction-golden-gate-assembly"
+      ]
     },
     {
       "path": "bioskills-bio-restriction-mapping",
@@ -878,7 +1739,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "restriction-analysis/restriction-mapping"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-restriction-analysis-restriction-mapping"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-restriction-mapping"
+      ]
     },
     {
       "path": "bioskills-bio-restriction-sites",
@@ -886,7 +1757,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "restriction-analysis/restriction-sites"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-restriction-analysis-restriction-sites"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-restriction-sites"
+      ]
     },
     {
       "path": "bioskills-bio-reverse-complement",
@@ -894,7 +1775,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "sequence-manipulation/reverse-complement"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-sequence-manipulation-reverse-complement"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-reverse-complement"
+      ]
     },
     {
       "path": "bioskills-bio-rna-structure-covariation-analysis",
@@ -902,7 +1793,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "rna-structure/covariation-analysis"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-rna-structure-covariation-analysis"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-rna-structure-covariation-analysis"
+      ]
     },
     {
       "path": "bioskills-bio-rna-structure-ncrna-search",
@@ -910,7 +1811,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "rna-structure/ncrna-search"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-rna-structure-ncrna-search"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-rna-structure-ncrna-search"
+      ]
     },
     {
       "path": "bioskills-bio-rna-structure-secondary-structure-prediction",
@@ -918,7 +1829,23 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "rna-structure/secondary-structure-prediction"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-rna-structure-secondary-structure-prediction"
+        },
+        {
+          "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
+          "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
+          "path": "skills/molecular-biology/viennarna-structure-prediction"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-rna-structure-secondary-structure-prediction",
+        "viennarna-structure-prediction"
+      ]
     },
     {
       "path": "bioskills-bio-rna-structure-structure-probing",
@@ -926,7 +1853,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "rna-structure/structure-probing"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-rna-structure-structure-probing"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-rna-structure-structure-probing"
+      ]
     },
     {
       "path": "bioskills-bio-seq-objects",
@@ -934,7 +1871,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "sequence-manipulation/seq-objects"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-sequence-manipulation-seq-objects"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-seq-objects"
+      ]
     },
     {
       "path": "bioskills-bio-sequence-properties",
@@ -942,7 +1889,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "sequence-manipulation/sequence-properties"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-sequence-manipulation-sequence-properties"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-sequence-properties"
+      ]
     },
     {
       "path": "bioskills-bio-sequence-slicing",
@@ -950,7 +1907,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "sequence-manipulation/sequence-slicing"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-sequence-manipulation-sequence-slicing"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-sequence-slicing"
+      ]
     },
     {
       "path": "bioskills-bio-sequence-statistics",
@@ -958,7 +1925,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "sequence-io/sequence-statistics"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-sequence-io-sequence-statistics"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-sequence-statistics"
+      ]
     },
     {
       "path": "bioskills-bio-shape-similarity",
@@ -966,7 +1943,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "chemoinformatics/shape-similarity"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-chemoinformatics-shape-similarity"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-shape-similarity"
+      ]
     },
     {
       "path": "bioskills-bio-single-cell-metabolite-communication",
@@ -974,7 +1961,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "single-cell/metabolite-communication"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-single-cell-metabolite-communication"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-single-cell-metabolite-communication"
+      ]
     },
     {
       "path": "bioskills-bio-structural-biology-alphafold-predictions",
@@ -982,7 +1979,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "structural-biology/alphafold-predictions"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-structural-biology-alphafold-predictions"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-structural-biology-alphafold-predictions"
+      ]
     },
     {
       "path": "bioskills-bio-structural-biology-binding-site-detection",
@@ -990,7 +1997,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "structural-biology/binding-site-detection"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-structural-biology-binding-site-detection"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-structural-biology-binding-site-detection"
+      ]
     },
     {
       "path": "bioskills-bio-structural-biology-geometric-analysis",
@@ -998,7 +2015,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "structural-biology/geometric-analysis"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-structural-biology-geometric-analysis"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-structural-biology-geometric-analysis"
+      ]
     },
     {
       "path": "bioskills-bio-structural-biology-interface-analysis",
@@ -1006,7 +2033,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "structural-biology/interface-analysis"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-structural-biology-interface-analysis"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-structural-biology-interface-analysis"
+      ]
     },
     {
       "path": "bioskills-bio-structural-biology-modern-structure-prediction",
@@ -1014,7 +2051,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "structural-biology/modern-structure-prediction"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-structural-biology-modern-structure-prediction"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-structural-biology-modern-structure-prediction"
+      ]
     },
     {
       "path": "bioskills-bio-structural-biology-structure-io",
@@ -1022,7 +2069,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "structural-biology/structure-io"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-structural-biology-structure-io"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-structural-biology-structure-io"
+      ]
     },
     {
       "path": "bioskills-bio-structural-biology-structure-modification",
@@ -1030,7 +2087,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "structural-biology/structure-modification"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-structural-biology-structure-modification"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-structural-biology-structure-modification"
+      ]
     },
     {
       "path": "bioskills-bio-structural-biology-structure-navigation",
@@ -1038,7 +2105,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "structural-biology/structure-navigation"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-structural-biology-structure-navigation"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-structural-biology-structure-navigation"
+      ]
     },
     {
       "path": "bioskills-bio-structural-biology-structure-preparation",
@@ -1046,7 +2123,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "structural-biology/structure-preparation"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-structural-biology-structure-preparation"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-structural-biology-structure-preparation"
+      ]
     },
     {
       "path": "bioskills-bio-structural-biology-structure-validation",
@@ -1054,7 +2141,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "structural-biology/structure-validation"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-structural-biology-structure-validation"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-structural-biology-structure-validation"
+      ]
     },
     {
       "path": "bioskills-bio-systems-biology-community-metabolic-modeling",
@@ -1062,7 +2159,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "systems-biology/community-metabolic-modeling"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-systems-biology-community-metabolic-modeling"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-systems-biology-community-metabolic-modeling"
+      ]
     },
     {
       "path": "bioskills-bio-systems-biology-flux-balance-analysis",
@@ -1070,7 +2177,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "systems-biology/flux-balance-analysis"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-systems-biology-flux-balance-analysis"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-systems-biology-flux-balance-analysis"
+      ]
     },
     {
       "path": "bioskills-bio-systems-biology-gene-essentiality",
@@ -1078,7 +2195,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "systems-biology/gene-essentiality"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-systems-biology-gene-essentiality"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-systems-biology-gene-essentiality"
+      ]
     },
     {
       "path": "bioskills-bio-systems-biology-metabolic-reconstruction",
@@ -1086,7 +2213,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "systems-biology/metabolic-reconstruction"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-systems-biology-metabolic-reconstruction"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-systems-biology-metabolic-reconstruction"
+      ]
     },
     {
       "path": "bioskills-bio-systems-biology-model-curation",
@@ -1094,7 +2231,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "systems-biology/model-curation"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-systems-biology-model-curation"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-systems-biology-model-curation"
+      ]
     },
     {
       "path": "bioskills-bio-systems-biology-strain-design",
@@ -1102,7 +2249,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "systems-biology/strain-design"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-systems-biology-strain-design"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-systems-biology-strain-design"
+      ]
     },
     {
       "path": "bioskills-bio-transcription-translation",
@@ -1110,7 +2267,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "sequence-manipulation/transcription-translation"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-sequence-manipulation-transcription-translation"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-transcription-translation"
+      ]
     },
     {
       "path": "bioskills-bio-uniprot-access",
@@ -1118,7 +2285,23 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "database-access/uniprot-access"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-database-access-uniprot-access"
+        },
+        {
+          "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
+          "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
+          "path": "skills/proteomics-protein-engineering/uniprot-protein-database"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-uniprot-access",
+        "uniprot-protein-database"
+      ]
     },
     {
       "path": "bioskills-bio-virtual-screening",
@@ -1126,7 +2309,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "chemoinformatics/virtual-screening"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-chemoinformatics-virtual-screening"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-virtual-screening"
+      ]
     },
     {
       "path": "bioskills-bio-workflows-biomarker-pipeline",
@@ -1134,7 +2327,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "workflows/biomarker-pipeline"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-workflows-biomarker-pipeline"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-workflows-biomarker-pipeline"
+      ]
     },
     {
       "path": "bioskills-bio-workflows-crispr-screen-pipeline",
@@ -1142,7 +2345,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "workflows/crispr-screen-pipeline"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-workflows-crispr-screen-pipeline"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-workflows-crispr-screen-pipeline"
+      ]
     },
     {
       "path": "bioskills-bio-workflows-cytometry-pipeline",
@@ -1150,7 +2363,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "workflows/cytometry-pipeline"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-workflows-cytometry-pipeline"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-workflows-cytometry-pipeline"
+      ]
     },
     {
       "path": "bioskills-bio-workflows-expression-to-pathways",
@@ -1158,7 +2381,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "workflows/expression-to-pathways"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-workflows-expression-to-pathways"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-workflows-expression-to-pathways"
+      ]
     },
     {
       "path": "bioskills-bio-workflows-imc-pipeline",
@@ -1166,7 +2399,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "workflows/imc-pipeline"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-workflows-imc-pipeline"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-workflows-imc-pipeline"
+      ]
     },
     {
       "path": "bioskills-bio-workflows-metabolic-modeling-pipeline",
@@ -1174,7 +2417,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "workflows/metabolic-modeling-pipeline"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-workflows-metabolic-modeling-pipeline"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-workflows-metabolic-modeling-pipeline"
+      ]
     },
     {
       "path": "bioskills-bio-workflows-metabolomics-pipeline",
@@ -1182,7 +2435,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "workflows/metabolomics-pipeline"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-workflows-metabolomics-pipeline"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-workflows-metabolomics-pipeline"
+      ]
     },
     {
       "path": "bioskills-bio-workflows-multi-omics-pipeline",
@@ -1190,7 +2453,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "workflows/multi-omics-pipeline"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-workflows-multi-omics-pipeline"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-workflows-multi-omics-pipeline"
+      ]
     },
     {
       "path": "bioskills-bio-workflows-proteomics-pipeline",
@@ -1198,7 +2471,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "workflows/proteomics-pipeline"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-workflows-proteomics-pipeline"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-workflows-proteomics-pipeline"
+      ]
     },
     {
       "path": "bioskills-bio-write-sequences",
@@ -1206,15 +2489,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "sequence-io/write-sequences"
-      }
-    },
-    {
-      "path": "bioskills-retrosynthesis",
-      "source": {
-        "repository": "https://github.com/GPTomics/bioSkills",
-        "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
-        "path": "chemoinformatics/retrosynthesis"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-sequence-io-write-sequences"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-write-sequences"
+      ]
     },
     {
       "path": "boltz",
@@ -1470,23 +2755,29 @@
         "repository": "https://github.com/K-Dense-AI/drug-discovery-agent-skills",
         "commit": "d6b040531874bd9cfae5571ef7216246582a560c",
         "path": "skills/chembl"
-      }
-    },
-    {
-      "path": "chembl-database",
-      "source": {
-        "repository": "https://github.com/google-deepmind/science-skills",
-        "commit": "370f8f33e5bb27dffe8289ea9bdec436686613ce",
-        "path": "skills/chembl_database"
-      }
-    },
-    {
-      "path": "chembl-database-bioactivity",
-      "source": {
-        "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
-        "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
-        "path": "skills/structural-biology-drug-discovery/chembl-database-bioactivity"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/google-deepmind/science-skills",
+          "commit": "370f8f33e5bb27dffe8289ea9bdec436686613ce",
+          "path": "skills/chembl_database"
+        },
+        {
+          "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
+          "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
+          "path": "skills/structural-biology-drug-discovery/chembl-database-bioactivity"
+        },
+        {
+          "repository": "https://github.com/learningmatter-mit/AtomisticSkills",
+          "commit": "0aee5ec716616344a5420af74a6c43cf92fdc9ce",
+          "path": "skills/drug-db-chembl"
+        }
+      ],
+      "replaces": [
+        "chembl-database",
+        "chembl-database-bioactivity",
+        "drug-db-chembl"
+      ]
     },
     {
       "path": "clawbio-spatial-transcriptomics",
@@ -1542,14 +2833,6 @@
         "repository": "https://github.com/mims-harvard/ToolUniverse",
         "commit": "23168a559128900f743be48f4094e4b99596f672",
         "path": "skills/tooluniverse-comparative-genomics"
-      }
-    },
-    {
-      "path": "compchem-xtb",
-      "source": {
-        "repository": "https://github.com/jinzhezenggroup/computational-chemistry-agent-skills",
-        "commit": "8ab83a96292bb4d13ba7e4a2b015015f0332e8cc",
-        "path": "quantum-chemistry/xtb"
       }
     },
     {
@@ -1630,15 +2913,17 @@
         "repository": "https://github.com/google-deepmind/science-skills",
         "commit": "370f8f33e5bb27dffe8289ea9bdec436686613ce",
         "path": "skills/interpro_database"
-      }
-    },
-    {
-      "path": "deepmind-opentargets-database",
-      "source": {
-        "repository": "https://github.com/google-deepmind/science-skills",
-        "commit": "370f8f33e5bb27dffe8289ea9bdec436686613ce",
-        "path": "skills/opentargets_database"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
+          "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
+          "path": "skills/proteomics-protein-engineering/interpro-database"
+        }
+      ],
+      "replaces": [
+        "sciagent-interpro-database"
+      ]
     },
     {
       "path": "deepmind-pdb-database",
@@ -1646,7 +2931,23 @@
         "repository": "https://github.com/google-deepmind/science-skills",
         "commit": "370f8f33e5bb27dffe8289ea9bdec436686613ce",
         "path": "skills/pdb_database"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/learningmatter-mit/AtomisticSkills",
+          "commit": "0aee5ec716616344a5420af74a6c43cf92fdc9ce",
+          "path": "skills/drug-db-pdb"
+        },
+        {
+          "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
+          "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
+          "path": "skills/structural-biology-drug-discovery/pdb-database"
+        }
+      ],
+      "replaces": [
+        "drug-db-pdb",
+        "sciagent-pdb-database"
+      ]
     },
     {
       "path": "deepmind-reactome-database",
@@ -1654,7 +2955,17 @@
         "repository": "https://github.com/google-deepmind/science-skills",
         "commit": "370f8f33e5bb27dffe8289ea9bdec436686613ce",
         "path": "skills/reactome_database"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
+          "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
+          "path": "skills/systems-biology-multiomics/reactome-database"
+        }
+      ],
+      "replaces": [
+        "sciagent-reactome-database"
+      ]
     },
     {
       "path": "degraders",
@@ -1710,15 +3021,17 @@
         "repository": "https://github.com/jinzhezenggroup/computational-chemistry-agent-skills",
         "commit": "8ab83a96292bb4d13ba7e4a2b015015f0332e8cc",
         "path": "tools/dpdata-cli"
-      }
-    },
-    {
-      "path": "dpdata-cli-data-processing",
-      "source": {
-        "repository": "https://github.com/jinzhezenggroup/computational-chemistry-agent-skills",
-        "commit": "8ab83a96292bb4d13ba7e4a2b015015f0332e8cc",
-        "path": "data-processing/dpdata-cli"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/jinzhezenggroup/computational-chemistry-agent-skills",
+          "commit": "8ab83a96292bb4d13ba7e4a2b015015f0332e8cc",
+          "path": "data-processing/dpdata-cli"
+        }
+      ],
+      "replaces": [
+        "dpdata-cli-data-processing"
+      ]
     },
     {
       "path": "dpgen-simplify",
@@ -1761,30 +3074,6 @@
       }
     },
     {
-      "path": "drug-db-chembl",
-      "source": {
-        "repository": "https://github.com/learningmatter-mit/AtomisticSkills",
-        "commit": "0aee5ec716616344a5420af74a6c43cf92fdc9ce",
-        "path": "skills/drug-db-chembl"
-      }
-    },
-    {
-      "path": "drug-db-pdb",
-      "source": {
-        "repository": "https://github.com/learningmatter-mit/AtomisticSkills",
-        "commit": "0aee5ec716616344a5420af74a6c43cf92fdc9ce",
-        "path": "skills/drug-db-pdb"
-      }
-    },
-    {
-      "path": "drug-docking-vina",
-      "source": {
-        "repository": "https://github.com/learningmatter-mit/AtomisticSkills",
-        "commit": "0aee5ec716616344a5420af74a6c43cf92fdc9ce",
-        "path": "skills/drug-docking-vina"
-      }
-    },
-    {
       "path": "drug-ligand-prep",
       "source": {
         "repository": "https://github.com/learningmatter-mit/AtomisticSkills",
@@ -1806,15 +3095,9 @@
         "repository": "https://github.com/learningmatter-mit/AtomisticSkills",
         "commit": "0aee5ec716616344a5420af74a6c43cf92fdc9ce",
         "path": "skills/drug-mmpbsa-gbsa"
-      }
-    },
-    {
-      "path": "drug-pocket-detection",
-      "source": {
-        "repository": "https://github.com/learningmatter-mit/AtomisticSkills",
-        "commit": "0aee5ec716616344a5420af74a6c43cf92fdc9ce",
-        "path": "skills/drug-pocket-detection"
-      }
+      },
+      "additional_sources": [],
+      "replaces": []
     },
     {
       "path": "drug-pose-validation",
@@ -1838,7 +3121,9 @@
         "repository": "https://github.com/learningmatter-mit/AtomisticSkills",
         "commit": "0aee5ec716616344a5420af74a6c43cf92fdc9ce",
         "path": "skills/drug-protein-prep"
-      }
+      },
+      "additional_sources": [],
+      "replaces": []
     },
     {
       "path": "drug-redocking-rmsd",
@@ -1862,7 +3147,17 @@
         "repository": "https://github.com/mims-harvard/ToolUniverse",
         "commit": "23168a559128900f743be48f4094e4b99596f672",
         "path": "skills/tooluniverse-drug-repurposing"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/wu-yc/LabClaw",
+          "commit": "df378022e8b0764e5ee07df3e3a03e2fa7c7dd65",
+          "path": "skills/pharma/tooluniverse-drug-repurposing"
+        }
+      ],
+      "replaces": [
+        "tooluniverse-drug-repurposing"
+      ]
     },
     {
       "path": "drug-research",
@@ -1905,100 +3200,34 @@
       }
     },
     {
-      "path": "drugdiscovery-depmap",
-      "source": {
-        "repository": "https://github.com/K-Dense-AI/drug-discovery-agent-skills",
-        "commit": "d6b040531874bd9cfae5571ef7216246582a560c",
-        "path": "skills/depmap"
-      }
-    },
-    {
-      "path": "drugdiscovery-diffdock",
-      "source": {
-        "repository": "https://github.com/K-Dense-AI/drug-discovery-agent-skills",
-        "commit": "d6b040531874bd9cfae5571ef7216246582a560c",
-        "path": "skills/diffdock"
-      }
-    },
-    {
-      "path": "drugdiscovery-esm",
-      "source": {
-        "repository": "https://github.com/K-Dense-AI/drug-discovery-agent-skills",
-        "commit": "d6b040531874bd9cfae5571ef7216246582a560c",
-        "path": "skills/esm"
-      }
-    },
-    {
-      "path": "drugdiscovery-glycoengineering",
-      "source": {
-        "repository": "https://github.com/K-Dense-AI/drug-discovery-agent-skills",
-        "commit": "d6b040531874bd9cfae5571ef7216246582a560c",
-        "path": "skills/glycoengineering"
-      }
-    },
-    {
-      "path": "drugdiscovery-medchem",
-      "source": {
-        "repository": "https://github.com/K-Dense-AI/drug-discovery-agent-skills",
-        "commit": "d6b040531874bd9cfae5571ef7216246582a560c",
-        "path": "skills/medchem"
-      }
-    },
-    {
-      "path": "drugdiscovery-molecular-dynamics",
-      "source": {
-        "repository": "https://github.com/K-Dense-AI/drug-discovery-agent-skills",
-        "commit": "d6b040531874bd9cfae5571ef7216246582a560c",
-        "path": "skills/molecular-dynamics"
-      }
-    },
-    {
-      "path": "drugdiscovery-ncats-arax",
-      "source": {
-        "repository": "https://github.com/K-Dense-AI/drug-discovery-agent-skills",
-        "commit": "d6b040531874bd9cfae5571ef7216246582a560c",
-        "path": "skills/ncats-arax"
-      }
-    },
-    {
-      "path": "drugdiscovery-primekg",
-      "source": {
-        "repository": "https://github.com/K-Dense-AI/drug-discovery-agent-skills",
-        "commit": "d6b040531874bd9cfae5571ef7216246582a560c",
-        "path": "skills/primekg"
-      }
-    },
-    {
-      "path": "drugdiscovery-pytdc",
-      "source": {
-        "repository": "https://github.com/K-Dense-AI/drug-discovery-agent-skills",
-        "commit": "d6b040531874bd9cfae5571ef7216246582a560c",
-        "path": "skills/pytdc"
-      }
-    },
-    {
       "path": "drugdiscovery-retrosynthesis",
       "source": {
         "repository": "https://github.com/K-Dense-AI/drug-discovery-agent-skills",
         "commit": "d6b040531874bd9cfae5571ef7216246582a560c",
         "path": "skills/retrosynthesis"
-      }
-    },
-    {
-      "path": "drugdiscovery-rowan",
-      "source": {
-        "repository": "https://github.com/K-Dense-AI/drug-discovery-agent-skills",
-        "commit": "d6b040531874bd9cfae5571ef7216246582a560c",
-        "path": "skills/rowan"
-      }
-    },
-    {
-      "path": "drugdiscovery-tamarind",
-      "source": {
-        "repository": "https://github.com/K-Dense-AI/drug-discovery-agent-skills",
-        "commit": "d6b040531874bd9cfae5571ef7216246582a560c",
-        "path": "skills/tamarind"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
+          "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
+          "path": "skills/structural-biology-drug-discovery/aizynthfinder-retrosynthesis"
+        },
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-chemoinformatics-retrosynthesis"
+        },
+        {
+          "repository": "https://github.com/GPTomics/bioSkills",
+          "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
+          "path": "chemoinformatics/retrosynthesis"
+        }
+      ],
+      "replaces": [
+        "aizynthfinder-retrosynthesis",
+        "bio-retrosynthesis",
+        "bioskills-retrosynthesis"
+      ]
     },
     {
       "path": "electron-microscopy",
@@ -2070,7 +3299,17 @@
         "repository": "https://github.com/mims-harvard/ToolUniverse",
         "commit": "23168a559128900f743be48f4094e4b99596f672",
         "path": "skills/tooluniverse-expression-data-retrieval"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/wu-yc/LabClaw",
+          "commit": "df378022e8b0764e5ee07df3e3a03e2fa7c7dd65",
+          "path": "skills/bio/tooluniverse-expression-data-retrieval"
+        }
+      ],
+      "replaces": [
+        "tooluniverse-expression-data-retrieval"
+      ]
     },
     {
       "path": "fair-esm2",
@@ -2118,7 +3357,23 @@
         "repository": "https://github.com/K-Dense-AI/drug-discovery-agent-skills",
         "commit": "d6b040531874bd9cfae5571ef7216246582a560c",
         "path": "skills/free-energy-perturbation"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/GPTomics/bioSkills",
+          "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
+          "path": "chemoinformatics/free-energy-calculations"
+        },
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-chemoinformatics-free-energy-calculations"
+        }
+      ],
+      "replaces": [
+        "bioskills-bio-free-energy-calculations",
+        "openai4s-bio-free-energy-calculations"
+      ]
     },
     {
       "path": "functional-genomics-screens",
@@ -2142,7 +3397,23 @@
         "repository": "https://github.com/K-Dense-AI/drug-discovery-agent-skills",
         "commit": "d6b040531874bd9cfae5571ef7216246582a560c",
         "path": "skills/generative-design"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/GPTomics/bioSkills",
+          "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
+          "path": "chemoinformatics/generative-design"
+        },
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-chemoinformatics-generative-design"
+        }
+      ],
+      "replaces": [
+        "bioskills-bio-generative-design",
+        "openai4s-bio-generative-design"
+      ]
     },
     {
       "path": "geo-fetch",
@@ -2265,276 +3536,22 @@
       }
     },
     {
-      "path": "kalaris-13c-metabolic-flux",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/13c-metabolic-flux"
-      }
-    },
-    {
-      "path": "kalaris-analytical-method-validation",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/analytical-method-validation"
-      }
-    },
-    {
-      "path": "kalaris-anndata",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/anndata"
-      }
-    },
-    {
-      "path": "kalaris-biopython",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/biopython"
-      }
-    },
-    {
-      "path": "kalaris-bulk-rnaseq",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/bulk-rnaseq"
-      }
-    },
-    {
-      "path": "kalaris-cellxgene-census",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/cellxgene-census"
-      }
-    },
-    {
-      "path": "kalaris-depmap",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/depmap"
-      }
-    },
-    {
-      "path": "kalaris-diffdock",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/diffdock"
-      }
-    },
-    {
-      "path": "kalaris-etetoolkit",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/etetoolkit"
-      }
-    },
-    {
-      "path": "kalaris-flowio",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/flowio"
-      }
-    },
-    {
-      "path": "kalaris-geopandas",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/geopandas"
-      }
-    },
-    {
-      "path": "kalaris-gget",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/gget"
-      }
-    },
-    {
-      "path": "kalaris-ginkgo-cloud-lab",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/ginkgo-cloud-lab"
-      }
-    },
-    {
-      "path": "kalaris-matchms",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/matchms"
-      }
-    },
-    {
-      "path": "kalaris-medchem",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/medchem"
-      }
-    },
-    {
-      "path": "kalaris-molecular-dynamics",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/molecular-dynamics"
-      }
-    },
-    {
-      "path": "kalaris-ncats-arax",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/ncats-arax"
-      }
-    },
-    {
-      "path": "kalaris-omero-integration",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/omero-integration"
-      }
-    },
-    {
-      "path": "kalaris-openpiv",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/openpiv"
-      }
-    },
-    {
-      "path": "kalaris-pathway-enrichment",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/pathway-enrichment"
-      }
-    },
-    {
-      "path": "kalaris-pennylane",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/pennylane"
-      }
-    },
-    {
-      "path": "kalaris-pkpd-modeling",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/pkpd-modeling"
-      }
-    },
-    {
-      "path": "kalaris-pydeseq2",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/pydeseq2"
-      }
-    },
-    {
-      "path": "kalaris-pymatgen",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/pymatgen"
-      }
-    },
-    {
-      "path": "kalaris-pyopenms",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/pyopenms"
-      }
-    },
-    {
-      "path": "kalaris-pytdc",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/pytdc"
-      }
-    },
-    {
-      "path": "kalaris-qutip",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/qutip"
-      }
-    },
-    {
-      "path": "kalaris-rowan",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/rowan"
-      }
-    },
-    {
-      "path": "kalaris-scanpy",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/scanpy"
-      }
-    },
-    {
-      "path": "kalaris-scikit-bio",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/scikit-bio"
-      }
-    },
-    {
-      "path": "kalaris-scvi-tools",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/scvi-tools"
-      }
-    },
-    {
-      "path": "kalaris-tamarind",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/tamarind"
-      }
-    },
-    {
-      "path": "kalaris-torchdrug",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/torchdrug"
-      }
-    },
-    {
       "path": "kdense-13c-metabolic-flux",
       "source": {
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/13c-metabolic-flux"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/13c-metabolic-flux"
+        }
+      ],
+      "replaces": [
+        "kalaris-13c-metabolic-flux"
+      ]
     },
     {
       "path": "kdense-analytical-method-validation",
@@ -2542,7 +3559,17 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/analytical-method-validation"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/analytical-method-validation"
+        }
+      ],
+      "replaces": [
+        "kalaris-analytical-method-validation"
+      ]
     },
     {
       "path": "kdense-anndata",
@@ -2550,7 +3577,17 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/anndata"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/anndata"
+        }
+      ],
+      "replaces": [
+        "kalaris-anndata"
+      ]
     },
     {
       "path": "kdense-biopython",
@@ -2558,7 +3595,23 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/biopython"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
+          "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
+          "path": "skills/genomics-bioinformatics/biopython-molecular-biology"
+        },
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/biopython"
+        }
+      ],
+      "replaces": [
+        "biopython-molecular-biology",
+        "kalaris-biopython"
+      ]
     },
     {
       "path": "kdense-bulk-rnaseq",
@@ -2566,7 +3619,17 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/bulk-rnaseq"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/bulk-rnaseq"
+        }
+      ],
+      "replaces": [
+        "kalaris-bulk-rnaseq"
+      ]
     },
     {
       "path": "kdense-cellxgene-census",
@@ -2574,7 +3637,17 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/cellxgene-census"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/cellxgene-census"
+        }
+      ],
+      "replaces": [
+        "kalaris-cellxgene-census"
+      ]
     },
     {
       "path": "kdense-depmap",
@@ -2582,7 +3655,23 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/depmap"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/K-Dense-AI/drug-discovery-agent-skills",
+          "commit": "d6b040531874bd9cfae5571ef7216246582a560c",
+          "path": "skills/depmap"
+        },
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/depmap"
+        }
+      ],
+      "replaces": [
+        "drugdiscovery-depmap",
+        "kalaris-depmap"
+      ]
     },
     {
       "path": "kdense-diffdock",
@@ -2590,7 +3679,29 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/diffdock"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/K-Dense-AI/drug-discovery-agent-skills",
+          "commit": "d6b040531874bd9cfae5571ef7216246582a560c",
+          "path": "skills/diffdock"
+        },
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/diffdock"
+        },
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/diffdock"
+        }
+      ],
+      "replaces": [
+        "drugdiscovery-diffdock",
+        "kalaris-diffdock",
+        "openai4s-diffdock"
+      ]
     },
     {
       "path": "kdense-esm",
@@ -2598,7 +3709,17 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/esm"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/K-Dense-AI/drug-discovery-agent-skills",
+          "commit": "d6b040531874bd9cfae5571ef7216246582a560c",
+          "path": "skills/esm"
+        }
+      ],
+      "replaces": [
+        "drugdiscovery-esm"
+      ]
     },
     {
       "path": "kdense-etetoolkit",
@@ -2606,7 +3727,17 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/etetoolkit"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/etetoolkit"
+        }
+      ],
+      "replaces": [
+        "kalaris-etetoolkit"
+      ]
     },
     {
       "path": "kdense-flowio",
@@ -2614,7 +3745,17 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/flowio"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/flowio"
+        }
+      ],
+      "replaces": [
+        "kalaris-flowio"
+      ]
     },
     {
       "path": "kdense-geopandas",
@@ -2622,7 +3763,23 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/geopandas"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/geopandas"
+        },
+        {
+          "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
+          "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
+          "path": "skills/scientific-computing/geopandas-geospatial"
+        }
+      ],
+      "replaces": [
+        "geopandas-geospatial",
+        "kalaris-geopandas"
+      ]
     },
     {
       "path": "kdense-gget",
@@ -2630,7 +3787,23 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/gget"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/gget"
+        },
+        {
+          "repository": "https://github.com/wu-yc/LabClaw",
+          "commit": "df378022e8b0764e5ee07df3e3a03e2fa7c7dd65",
+          "path": "skills/bio/gget"
+        }
+      ],
+      "replaces": [
+        "kalaris-gget",
+        "labclaw-gget"
+      ]
     },
     {
       "path": "kdense-ginkgo-cloud-lab",
@@ -2638,7 +3811,17 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/ginkgo-cloud-lab"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/ginkgo-cloud-lab"
+        }
+      ],
+      "replaces": [
+        "kalaris-ginkgo-cloud-lab"
+      ]
     },
     {
       "path": "kdense-glycoengineering",
@@ -2646,7 +3829,17 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/glycoengineering"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/K-Dense-AI/drug-discovery-agent-skills",
+          "commit": "d6b040531874bd9cfae5571ef7216246582a560c",
+          "path": "skills/glycoengineering"
+        }
+      ],
+      "replaces": [
+        "drugdiscovery-glycoengineering"
+      ]
     },
     {
       "path": "kdense-matchms",
@@ -2654,7 +3847,23 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/matchms"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/matchms"
+        },
+        {
+          "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
+          "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
+          "path": "skills/proteomics-protein-engineering/matchms-spectral-matching"
+        }
+      ],
+      "replaces": [
+        "kalaris-matchms",
+        "matchms-spectral-matching"
+      ]
     },
     {
       "path": "kdense-medchem",
@@ -2662,7 +3871,29 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/medchem"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/K-Dense-AI/drug-discovery-agent-skills",
+          "commit": "d6b040531874bd9cfae5571ef7216246582a560c",
+          "path": "skills/medchem"
+        },
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/medchem"
+        },
+        {
+          "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
+          "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
+          "path": "skills/structural-biology-drug-discovery/medchem"
+        }
+      ],
+      "replaces": [
+        "drugdiscovery-medchem",
+        "kalaris-medchem",
+        "sciagent-medchem"
+      ]
     },
     {
       "path": "kdense-molecular-dynamics",
@@ -2670,7 +3901,29 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/molecular-dynamics"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/K-Dense-AI/drug-discovery-agent-skills",
+          "commit": "d6b040531874bd9cfae5571ef7216246582a560c",
+          "path": "skills/molecular-dynamics"
+        },
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/molecular-dynamics"
+        },
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/molecular-dynamics"
+        }
+      ],
+      "replaces": [
+        "drugdiscovery-molecular-dynamics",
+        "kalaris-molecular-dynamics",
+        "openai4s-molecular-dynamics"
+      ]
     },
     {
       "path": "kdense-ncats-arax",
@@ -2678,7 +3931,23 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/ncats-arax"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/K-Dense-AI/drug-discovery-agent-skills",
+          "commit": "d6b040531874bd9cfae5571ef7216246582a560c",
+          "path": "skills/ncats-arax"
+        },
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/ncats-arax"
+        }
+      ],
+      "replaces": [
+        "drugdiscovery-ncats-arax",
+        "kalaris-ncats-arax"
+      ]
     },
     {
       "path": "kdense-omero-integration",
@@ -2686,7 +3955,23 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/omero-integration"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/omero-integration"
+        },
+        {
+          "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
+          "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
+          "path": "skills/medical-imaging/omero-integration"
+        }
+      ],
+      "replaces": [
+        "kalaris-omero-integration",
+        "sciagent-omero-integration"
+      ]
     },
     {
       "path": "kdense-openpiv",
@@ -2694,7 +3979,17 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/openpiv"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/openpiv"
+        }
+      ],
+      "replaces": [
+        "kalaris-openpiv"
+      ]
     },
     {
       "path": "kdense-pathway-enrichment",
@@ -2702,7 +3997,17 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/pathway-enrichment"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/pathway-enrichment"
+        }
+      ],
+      "replaces": [
+        "kalaris-pathway-enrichment"
+      ]
     },
     {
       "path": "kdense-pennylane",
@@ -2710,7 +4015,17 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/pennylane"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/pennylane"
+        }
+      ],
+      "replaces": [
+        "kalaris-pennylane"
+      ]
     },
     {
       "path": "kdense-pkpd-modeling",
@@ -2718,7 +4033,17 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/pkpd-modeling"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/pkpd-modeling"
+        }
+      ],
+      "replaces": [
+        "kalaris-pkpd-modeling"
+      ]
     },
     {
       "path": "kdense-primekg",
@@ -2726,7 +4051,17 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/primekg"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/K-Dense-AI/drug-discovery-agent-skills",
+          "commit": "d6b040531874bd9cfae5571ef7216246582a560c",
+          "path": "skills/primekg"
+        }
+      ],
+      "replaces": [
+        "drugdiscovery-primekg"
+      ]
     },
     {
       "path": "kdense-pydeseq2",
@@ -2734,15 +4069,17 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/pydeseq2"
-      }
-    },
-    {
-      "path": "kdense-pymatgen",
-      "source": {
-        "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
-        "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
-        "path": "skills/pymatgen"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/pydeseq2"
+        }
+      ],
+      "replaces": [
+        "kalaris-pydeseq2"
+      ]
     },
     {
       "path": "kdense-pyopenms",
@@ -2750,7 +4087,23 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/pyopenms"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/pyopenms"
+        },
+        {
+          "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
+          "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
+          "path": "skills/proteomics-protein-engineering/pyopenms-mass-spectrometry"
+        }
+      ],
+      "replaces": [
+        "kalaris-pyopenms",
+        "pyopenms-mass-spectrometry"
+      ]
     },
     {
       "path": "kdense-pytdc",
@@ -2758,7 +4111,23 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/pytdc"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/K-Dense-AI/drug-discovery-agent-skills",
+          "commit": "d6b040531874bd9cfae5571ef7216246582a560c",
+          "path": "skills/pytdc"
+        },
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/pytdc"
+        }
+      ],
+      "replaces": [
+        "drugdiscovery-pytdc",
+        "kalaris-pytdc"
+      ]
     },
     {
       "path": "kdense-qutip",
@@ -2766,7 +4135,17 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/qutip"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/qutip"
+        }
+      ],
+      "replaces": [
+        "kalaris-qutip"
+      ]
     },
     {
       "path": "kdense-rowan",
@@ -2774,7 +4153,23 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/rowan"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/K-Dense-AI/drug-discovery-agent-skills",
+          "commit": "d6b040531874bd9cfae5571ef7216246582a560c",
+          "path": "skills/rowan"
+        },
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/rowan"
+        }
+      ],
+      "replaces": [
+        "drugdiscovery-rowan",
+        "kalaris-rowan"
+      ]
     },
     {
       "path": "kdense-scanpy",
@@ -2782,7 +4177,29 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/scanpy"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/scanpy"
+        },
+        {
+          "repository": "https://github.com/mims-harvard/ToolUniverse",
+          "commit": "23168a559128900f743be48f4094e4b99596f672",
+          "path": "skills/tooluniverse-single-cell"
+        },
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/single-cell-rna-analysis"
+        }
+      ],
+      "replaces": [
+        "kalaris-scanpy",
+        "single-cell",
+        "single-cell-rna-analysis"
+      ]
     },
     {
       "path": "kdense-scikit-bio",
@@ -2790,7 +4207,17 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/scikit-bio"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/scikit-bio"
+        }
+      ],
+      "replaces": [
+        "kalaris-scikit-bio"
+      ]
     },
     {
       "path": "kdense-scvi-tools",
@@ -2798,7 +4225,23 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/scvi-tools"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/scvi-tools"
+        },
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/scvi-tools"
+        }
+      ],
+      "replaces": [
+        "kalaris-scvi-tools",
+        "openai4s-scvi-tools"
+      ]
     },
     {
       "path": "kdense-tamarind",
@@ -2806,7 +4249,23 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/tamarind"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/K-Dense-AI/drug-discovery-agent-skills",
+          "commit": "d6b040531874bd9cfae5571ef7216246582a560c",
+          "path": "skills/tamarind"
+        },
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/tamarind"
+        }
+      ],
+      "replaces": [
+        "drugdiscovery-tamarind",
+        "kalaris-tamarind"
+      ]
     },
     {
       "path": "kdense-torchdrug",
@@ -2814,7 +4273,17 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/torchdrug"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/torchdrug"
+        }
+      ],
+      "replaces": [
+        "kalaris-torchdrug"
+      ]
     },
     {
       "path": "kegg-database",
@@ -2830,22 +4299,6 @@
         "repository": "https://github.com/mims-harvard/ToolUniverse",
         "commit": "23168a559128900f743be48f4094e4b99596f672",
         "path": "skills/tooluniverse-kegg-disease-drug"
-      }
-    },
-    {
-      "path": "labclaw-gget",
-      "source": {
-        "repository": "https://github.com/wu-yc/LabClaw",
-        "commit": "df378022e8b0764e5ee07df3e3a03e2fa7c7dd65",
-        "path": "skills/bio/gget"
-      }
-    },
-    {
-      "path": "labclaw-tooluniverse-spatial-transcriptomics",
-      "source": {
-        "repository": "https://github.com/wu-yc/LabClaw",
-        "commit": "df378022e8b0764e5ee07df3e3a03e2fa7c7dd65",
-        "path": "skills/bio/tooluniverse-spatial-transcriptomics"
       }
     },
     {
@@ -3353,14 +4806,6 @@
       }
     },
     {
-      "path": "matchms-spectral-matching",
-      "source": {
-        "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
-        "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
-        "path": "skills/proteomics-protein-engineering/matchms-spectral-matching"
-      }
-    },
-    {
       "path": "materials-databases-access",
       "source": {
         "repository": "https://github.com/SFETNI/Deep-Matter-Chem-Skills",
@@ -3593,22 +5038,6 @@
       }
     },
     {
-      "path": "mol-gnn",
-      "source": {
-        "repository": "https://github.com/aimat-lab/agent-skills",
-        "commit": "255436690891676f755d26e9f50cea368ea664fb",
-        "path": "mol-gnn"
-      }
-    },
-    {
-      "path": "molclaw-binding-free-energy-calculation",
-      "source": {
-        "repository": "https://github.com/InternScience/MolClaw",
-        "commit": "c16be3a70deef4228f19930b4495ec2748fafa38",
-        "path": "skills/L2_workflows/06-binding-free-energy-calculation.md"
-      }
-    },
-    {
       "path": "molclaw-conformational-sampling-analysis",
       "source": {
         "repository": "https://github.com/InternScience/MolClaw",
@@ -3625,20 +5054,22 @@
       }
     },
     {
-      "path": "molclaw-equiscore-docking",
-      "source": {
-        "repository": "https://github.com/InternScience/MolClaw",
-        "commit": "c16be3a70deef4228f19930b4495ec2748fafa38",
-        "path": "skills/L1_tools/molclaw-equiscore-docking"
-      }
-    },
-    {
       "path": "molclaw-equiscore-tool",
       "source": {
         "repository": "https://github.com/InternScience/MolClaw",
         "commit": "c16be3a70deef4228f19930b4495ec2748fafa38",
         "path": "skills/L1_tools/molclaw-equiscore-tool"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/InternScience/MolClaw",
+          "commit": "c16be3a70deef4228f19930b4495ec2748fafa38",
+          "path": "skills/L1_tools/molclaw-equiscore-docking"
+        }
+      ],
+      "replaces": [
+        "molclaw-equiscore-docking"
+      ]
     },
     {
       "path": "molclaw-foldx-tool",
@@ -3670,7 +5101,29 @@
         "repository": "https://github.com/InternScience/MolClaw",
         "commit": "c16be3a70deef4228f19930b4495ec2748fafa38",
         "path": "skills/L1_tools/molclaw-mmpbsa-toolkit"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/InternScience/MolClaw",
+          "commit": "c16be3a70deef4228f19930b4495ec2748fafa38",
+          "path": "skills/L2_workflows/06-binding-free-energy-calculation.md"
+        },
+        {
+          "repository": "https://github.com/InternScience/MolClaw",
+          "commit": "c16be3a70deef4228f19930b4495ec2748fafa38",
+          "path": "skills/L1_tools/molclaw-protein-ligand-mmpbsa"
+        },
+        {
+          "repository": "https://github.com/InternScience/MolClaw",
+          "commit": "c16be3a70deef4228f19930b4495ec2748fafa38",
+          "path": "skills/L1_tools/molclaw-protein-protein-mmpbsa"
+        }
+      ],
+      "replaces": [
+        "molclaw-binding-free-energy-calculation",
+        "molclaw-protein-ligand-mmpbsa",
+        "molclaw-protein-protein-mmpbsa"
+      ]
     },
     {
       "path": "molclaw-molecular-property-analysis-filtering",
@@ -3705,22 +5158,6 @@
       }
     },
     {
-      "path": "molclaw-protein-ligand-mmpbsa",
-      "source": {
-        "repository": "https://github.com/InternScience/MolClaw",
-        "commit": "c16be3a70deef4228f19930b4495ec2748fafa38",
-        "path": "skills/L1_tools/molclaw-protein-ligand-mmpbsa"
-      }
-    },
-    {
-      "path": "molclaw-protein-protein-mmpbsa",
-      "source": {
-        "repository": "https://github.com/InternScience/MolClaw",
-        "commit": "c16be3a70deef4228f19930b4495ec2748fafa38",
-        "path": "skills/L1_tools/molclaw-protein-protein-mmpbsa"
-      }
-    },
-    {
       "path": "molclaw-protein-sequence-design-validation",
       "source": {
         "repository": "https://github.com/InternScience/MolClaw",
@@ -3750,7 +5187,17 @@
         "repository": "https://github.com/SFETNI/Deep-Matter-Chem-Skills",
         "commit": "0a3ad100a791b8e34facb423e4514a1ba4bd027f",
         "path": "skills/geometric-deep-learning/molecular-property-gnn"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/aimat-lab/agent-skills",
+          "commit": "255436690891676f755d26e9f50cea368ea664fb",
+          "path": "mol-gnn"
+        }
+      ],
+      "replaces": [
+        "mol-gnn"
+      ]
     },
     {
       "path": "ms-spectra-simulation",
@@ -3777,14 +5224,6 @@
       }
     },
     {
-      "path": "ncbi-sequence-fetch",
-      "source": {
-        "repository": "https://github.com/google-deepmind/science-skills",
-        "commit": "370f8f33e5bb27dffe8289ea9bdec436686613ce",
-        "path": "skills/ncbi_sequence_fetch"
-      }
-    },
-    {
       "path": "nequip-training",
       "source": {
         "repository": "https://github.com/SFETNI/Deep-Matter-Chem-Skills",
@@ -3798,7 +5237,17 @@
         "repository": "https://github.com/mims-harvard/ToolUniverse",
         "commit": "23168a559128900f743be48f4094e4b99596f672",
         "path": "skills/tooluniverse-network-pharmacology"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/wu-yc/LabClaw",
+          "commit": "df378022e8b0764e5ee07df3e3a03e2fa7c7dd65",
+          "path": "skills/pharma/tooluniverse-network-pharmacology"
+        }
+      ],
+      "replaces": [
+        "tooluniverse-network-pharmacology"
+      ]
     },
     {
       "path": "neural-microstructure-validation",
@@ -3878,1063 +5327,23 @@
         "repository": "https://github.com/K-Dense-AI/drug-discovery-agent-skills",
         "commit": "d6b040531874bd9cfae5571ef7216246582a560c",
         "path": "skills/open-targets"
-      }
-    },
-    {
-      "path": "openai4s-bio-admet-prediction",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-chemoinformatics-admet-prediction"
-      }
-    },
-    {
-      "path": "openai4s-bio-alignment-io",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-alignment-alignment-io"
-      }
-    },
-    {
-      "path": "openai4s-bio-alignment-msa-parsing",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-alignment-msa-parsing"
-      }
-    },
-    {
-      "path": "openai4s-bio-alignment-msa-statistics",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-alignment-msa-statistics"
-      }
-    },
-    {
-      "path": "openai4s-bio-alignment-multiple",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-alignment-multiple-alignment"
-      }
-    },
-    {
-      "path": "openai4s-bio-alignment-pairwise",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-alignment-pairwise-alignment"
-      }
-    },
-    {
-      "path": "openai4s-bio-alignment-structural",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-alignment-structural-alignment"
-      }
-    },
-    {
-      "path": "openai4s-bio-alignment-trimming",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-alignment-alignment-trimming"
-      }
-    },
-    {
-      "path": "openai4s-bio-batch-processing",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-sequence-io-batch-processing"
-      }
-    },
-    {
-      "path": "openai4s-bio-blast-searches",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-database-access-blast-searches"
-      }
-    },
-    {
-      "path": "openai4s-bio-causal-genomics-proteome-mr-drug-target",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-causal-genomics-proteome-mr-drug-target"
-      }
-    },
-    {
-      "path": "openai4s-bio-codon-usage",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-sequence-manipulation-codon-usage"
-      }
-    },
-    {
-      "path": "openai4s-bio-compressed-files",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-sequence-io-compressed-files"
-      }
-    },
-    {
-      "path": "openai4s-bio-conformer-generation",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-chemoinformatics-conformer-generation"
-      }
-    },
-    {
-      "path": "openai4s-bio-covalent-design",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-chemoinformatics-covalent-design"
-      }
-    },
-    {
-      "path": "openai4s-bio-crispr-screens-drugz-chemogenomic",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-crispr-screens-drugz-chemogenomic"
-      }
-    },
-    {
-      "path": "openai4s-bio-crispr-screens-hit-calling",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-crispr-screens-hit-calling"
-      }
-    },
-    {
-      "path": "openai4s-bio-crispr-screens-library-design",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-crispr-screens-library-design"
-      }
-    },
-    {
-      "path": "openai4s-bio-crispr-screens-screen-qc",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-crispr-screens-screen-qc"
-      }
-    },
-    {
-      "path": "openai4s-bio-data-visualization-lollipop-protein-maps",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-data-visualization-lollipop-protein-maps"
-      }
-    },
-    {
-      "path": "openai4s-bio-data-visualization-sequence-logos",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-data-visualization-sequence-logos"
-      }
-    },
-    {
-      "path": "openai4s-bio-fastq-quality",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-sequence-io-fastq-quality"
-      }
-    },
-    {
-      "path": "openai4s-bio-filter-sequences",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-sequence-io-filter-sequences"
-      }
-    },
-    {
-      "path": "openai4s-bio-flow-cytometry-bead-normalization",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-flow-cytometry-bead-normalization"
-      }
-    },
-    {
-      "path": "openai4s-bio-flow-cytometry-clustering-phenotyping",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-flow-cytometry-clustering-phenotyping"
-      }
-    },
-    {
-      "path": "openai4s-bio-flow-cytometry-compensation-transformation",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-flow-cytometry-compensation-transformation"
-      }
-    },
-    {
-      "path": "openai4s-bio-flow-cytometry-cytometry-qc",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-flow-cytometry-cytometry-qc"
-      }
-    },
-    {
-      "path": "openai4s-bio-flow-cytometry-differential-analysis",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-flow-cytometry-differential-analysis"
-      }
-    },
-    {
-      "path": "openai4s-bio-flow-cytometry-doublet-detection",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-flow-cytometry-doublet-detection"
-      }
-    },
-    {
-      "path": "openai4s-bio-flow-cytometry-fcs-handling",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-flow-cytometry-fcs-handling"
-      }
-    },
-    {
-      "path": "openai4s-bio-flow-cytometry-gating-analysis",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-flow-cytometry-gating-analysis"
-      }
-    },
-    {
-      "path": "openai4s-bio-format-conversion",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-sequence-io-format-conversion"
-      }
-    },
-    {
-      "path": "openai4s-bio-free-energy-calculations",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-chemoinformatics-free-energy-calculations"
-      }
-    },
-    {
-      "path": "openai4s-bio-generative-design",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-chemoinformatics-generative-design"
-      }
-    },
-    {
-      "path": "openai4s-bio-imaging-mass-cytometry-cell-segmentation",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-imaging-mass-cytometry-cell-segmentation"
-      }
-    },
-    {
-      "path": "openai4s-bio-imaging-mass-cytometry-data-preprocessing",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-imaging-mass-cytometry-data-preprocessing"
-      }
-    },
-    {
-      "path": "openai4s-bio-imaging-mass-cytometry-differential-analysis",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-imaging-mass-cytometry-differential-analysis"
-      }
-    },
-    {
-      "path": "openai4s-bio-imaging-mass-cytometry-interactive-annotation",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-imaging-mass-cytometry-interactive-annotation"
-      }
-    },
-    {
-      "path": "openai4s-bio-imaging-mass-cytometry-phenotyping",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-imaging-mass-cytometry-phenotyping"
-      }
-    },
-    {
-      "path": "openai4s-bio-imaging-mass-cytometry-quality-metrics",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-imaging-mass-cytometry-quality-metrics"
-      }
-    },
-    {
-      "path": "openai4s-bio-imaging-mass-cytometry-spatial-analysis",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-imaging-mass-cytometry-spatial-analysis"
-      }
-    },
-    {
-      "path": "openai4s-bio-immunoinformatics-mhc-class-ii-prediction",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-immunoinformatics-mhc-class-ii-prediction"
-      }
-    },
-    {
-      "path": "openai4s-bio-immunoinformatics-tcr-epitope-binding",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-immunoinformatics-tcr-epitope-binding"
-      }
-    },
-    {
-      "path": "openai4s-bio-interaction-databases",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-database-access-interaction-databases"
-      }
-    },
-    {
-      "path": "openai4s-bio-local-blast",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-database-access-local-blast"
-      }
-    },
-    {
-      "path": "openai4s-bio-metabolomics-lipidomics",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-metabolomics-lipidomics"
-      }
-    },
-    {
-      "path": "openai4s-bio-metabolomics-metabolite-annotation",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-metabolomics-metabolite-annotation"
-      }
-    },
-    {
-      "path": "openai4s-bio-metabolomics-msdial-preprocessing",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-metabolomics-msdial-preprocessing"
-      }
-    },
-    {
-      "path": "openai4s-bio-metabolomics-normalization-qc",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-metabolomics-normalization-qc"
-      }
-    },
-    {
-      "path": "openai4s-bio-metabolomics-pathway-mapping",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-metabolomics-pathway-mapping"
-      }
-    },
-    {
-      "path": "openai4s-bio-metabolomics-statistical-analysis",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-metabolomics-statistical-analysis"
-      }
-    },
-    {
-      "path": "openai4s-bio-metabolomics-targeted-analysis",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-metabolomics-targeted-analysis"
-      }
-    },
-    {
-      "path": "openai4s-bio-metabolomics-xcms-preprocessing",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-metabolomics-xcms-preprocessing"
-      }
-    },
-    {
-      "path": "openai4s-bio-ml-docking-rescoring",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-chemoinformatics-ml-docking-rescoring"
-      }
-    },
-    {
-      "path": "openai4s-bio-motif-search",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-sequence-manipulation-motif-search"
-      }
-    },
-    {
-      "path": "openai4s-bio-multi-omics-data-harmonization",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-multi-omics-integration-data-harmonization"
-      }
-    },
-    {
-      "path": "openai4s-bio-multi-omics-integration-design",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-multi-omics-integration-integration-design"
-      }
-    },
-    {
-      "path": "openai4s-bio-multi-omics-mixomics-analysis",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-multi-omics-integration-mixomics-analysis"
-      }
-    },
-    {
-      "path": "openai4s-bio-multi-omics-mofa-integration",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-multi-omics-integration-mofa-integration"
-      }
-    },
-    {
-      "path": "openai4s-bio-multi-omics-similarity-network",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-multi-omics-integration-similarity-network"
-      }
-    },
-    {
-      "path": "openai4s-bio-paired-end-fastq",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-sequence-io-paired-end-fastq"
-      }
-    },
-    {
-      "path": "openai4s-bio-pathway-enrichment-visualization",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-pathway-analysis-enrichment-visualization"
-      }
-    },
-    {
-      "path": "openai4s-bio-pathway-go-enrichment",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-pathway-analysis-go-enrichment"
-      }
-    },
-    {
-      "path": "openai4s-bio-pathway-gsea",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-pathway-analysis-gsea"
-      }
-    },
-    {
-      "path": "openai4s-bio-pathway-kegg-pathways",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-pathway-analysis-kegg-pathways"
-      }
-    },
-    {
-      "path": "openai4s-bio-pathway-reactome",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-pathway-analysis-reactome-pathways"
-      }
-    },
-    {
-      "path": "openai4s-bio-pathway-wikipathways",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-pathway-analysis-wikipathways"
-      }
-    },
-    {
-      "path": "openai4s-bio-pharmacophore-modeling",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-chemoinformatics-pharmacophore-modeling"
-      }
-    },
-    {
-      "path": "openai4s-bio-pose-validation",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-chemoinformatics-pose-validation"
-      }
-    },
-    {
-      "path": "openai4s-bio-primer-design-primer-basics",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-primer-design-primer-basics"
-      }
-    },
-    {
-      "path": "openai4s-bio-primer-design-primer-specificity",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-primer-design-primer-specificity"
-      }
-    },
-    {
-      "path": "openai4s-bio-primer-design-primer-validation",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-primer-design-primer-validation"
-      }
-    },
-    {
-      "path": "openai4s-bio-primer-design-qpcr-primers",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-primer-design-qpcr-primers"
-      }
-    },
-    {
-      "path": "openai4s-bio-protac-degraders",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-chemoinformatics-protac-degraders"
-      }
-    },
-    {
-      "path": "openai4s-bio-proteomics-data-import",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-proteomics-data-import"
-      }
-    },
-    {
-      "path": "openai4s-bio-proteomics-dia-analysis",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-proteomics-dia-analysis"
-      }
-    },
-    {
-      "path": "openai4s-bio-proteomics-differential-abundance",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-proteomics-differential-abundance"
-      }
-    },
-    {
-      "path": "openai4s-bio-proteomics-peptide-identification",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-proteomics-peptide-identification"
-      }
-    },
-    {
-      "path": "openai4s-bio-proteomics-proteomics-qc",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-proteomics-proteomics-qc"
-      }
-    },
-    {
-      "path": "openai4s-bio-proteomics-ptm-analysis",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-proteomics-ptm-analysis"
-      }
-    },
-    {
-      "path": "openai4s-bio-proteomics-quantification",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-proteomics-quantification"
-      }
-    },
-    {
-      "path": "openai4s-bio-proteomics-spectral-libraries",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-proteomics-spectral-libraries"
-      }
-    },
-    {
-      "path": "openai4s-bio-read-sequences",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-sequence-io-read-sequences"
-      }
-    },
-    {
-      "path": "openai4s-bio-remote-homology",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-database-access-remote-homology"
-      }
-    },
-    {
-      "path": "openai4s-bio-restriction-enzyme-selection",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-restriction-analysis-enzyme-selection"
-      }
-    },
-    {
-      "path": "openai4s-bio-restriction-fragment-analysis",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-restriction-analysis-fragment-analysis"
-      }
-    },
-    {
-      "path": "openai4s-bio-restriction-golden-gate-assembly",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-restriction-analysis-golden-gate-assembly"
-      }
-    },
-    {
-      "path": "openai4s-bio-restriction-mapping",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-restriction-analysis-restriction-mapping"
-      }
-    },
-    {
-      "path": "openai4s-bio-restriction-sites",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-restriction-analysis-restriction-sites"
-      }
-    },
-    {
-      "path": "openai4s-bio-reverse-complement",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-sequence-manipulation-reverse-complement"
-      }
-    },
-    {
-      "path": "openai4s-bio-rna-structure-covariation-analysis",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-rna-structure-covariation-analysis"
-      }
-    },
-    {
-      "path": "openai4s-bio-rna-structure-ncrna-search",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-rna-structure-ncrna-search"
-      }
-    },
-    {
-      "path": "openai4s-bio-rna-structure-secondary-structure-prediction",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-rna-structure-secondary-structure-prediction"
-      }
-    },
-    {
-      "path": "openai4s-bio-rna-structure-structure-probing",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-rna-structure-structure-probing"
-      }
-    },
-    {
-      "path": "openai4s-bio-seq-objects",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-sequence-manipulation-seq-objects"
-      }
-    },
-    {
-      "path": "openai4s-bio-sequence-properties",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-sequence-manipulation-sequence-properties"
-      }
-    },
-    {
-      "path": "openai4s-bio-sequence-slicing",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-sequence-manipulation-sequence-slicing"
-      }
-    },
-    {
-      "path": "openai4s-bio-sequence-statistics",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-sequence-io-sequence-statistics"
-      }
-    },
-    {
-      "path": "openai4s-bio-shape-similarity",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-chemoinformatics-shape-similarity"
-      }
-    },
-    {
-      "path": "openai4s-bio-single-cell-metabolite-communication",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-single-cell-metabolite-communication"
-      }
-    },
-    {
-      "path": "openai4s-bio-structural-biology-alphafold-predictions",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-structural-biology-alphafold-predictions"
-      }
-    },
-    {
-      "path": "openai4s-bio-structural-biology-binding-site-detection",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-structural-biology-binding-site-detection"
-      }
-    },
-    {
-      "path": "openai4s-bio-structural-biology-geometric-analysis",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-structural-biology-geometric-analysis"
-      }
-    },
-    {
-      "path": "openai4s-bio-structural-biology-interface-analysis",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-structural-biology-interface-analysis"
-      }
-    },
-    {
-      "path": "openai4s-bio-structural-biology-modern-structure-prediction",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-structural-biology-modern-structure-prediction"
-      }
-    },
-    {
-      "path": "openai4s-bio-structural-biology-structure-io",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-structural-biology-structure-io"
-      }
-    },
-    {
-      "path": "openai4s-bio-structural-biology-structure-modification",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-structural-biology-structure-modification"
-      }
-    },
-    {
-      "path": "openai4s-bio-structural-biology-structure-navigation",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-structural-biology-structure-navigation"
-      }
-    },
-    {
-      "path": "openai4s-bio-structural-biology-structure-preparation",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-structural-biology-structure-preparation"
-      }
-    },
-    {
-      "path": "openai4s-bio-structural-biology-structure-validation",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-structural-biology-structure-validation"
-      }
-    },
-    {
-      "path": "openai4s-bio-systems-biology-community-metabolic-modeling",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-systems-biology-community-metabolic-modeling"
-      }
-    },
-    {
-      "path": "openai4s-bio-systems-biology-flux-balance-analysis",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-systems-biology-flux-balance-analysis"
-      }
-    },
-    {
-      "path": "openai4s-bio-systems-biology-gene-essentiality",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-systems-biology-gene-essentiality"
-      }
-    },
-    {
-      "path": "openai4s-bio-systems-biology-metabolic-reconstruction",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-systems-biology-metabolic-reconstruction"
-      }
-    },
-    {
-      "path": "openai4s-bio-systems-biology-model-curation",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-systems-biology-model-curation"
-      }
-    },
-    {
-      "path": "openai4s-bio-systems-biology-strain-design",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-systems-biology-strain-design"
-      }
-    },
-    {
-      "path": "openai4s-bio-transcription-translation",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-sequence-manipulation-transcription-translation"
-      }
-    },
-    {
-      "path": "openai4s-bio-uniprot-access",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-database-access-uniprot-access"
-      }
-    },
-    {
-      "path": "openai4s-bio-virtual-screening",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-chemoinformatics-virtual-screening"
-      }
-    },
-    {
-      "path": "openai4s-bio-workflows-biomarker-pipeline",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-workflows-biomarker-pipeline"
-      }
-    },
-    {
-      "path": "openai4s-bio-workflows-crispr-screen-pipeline",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-workflows-crispr-screen-pipeline"
-      }
-    },
-    {
-      "path": "openai4s-bio-workflows-cytometry-pipeline",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-workflows-cytometry-pipeline"
-      }
-    },
-    {
-      "path": "openai4s-bio-workflows-expression-to-pathways",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-workflows-expression-to-pathways"
-      }
-    },
-    {
-      "path": "openai4s-bio-workflows-imc-pipeline",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-workflows-imc-pipeline"
-      }
-    },
-    {
-      "path": "openai4s-bio-workflows-metabolic-modeling-pipeline",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-workflows-metabolic-modeling-pipeline"
-      }
-    },
-    {
-      "path": "openai4s-bio-workflows-metabolomics-pipeline",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-workflows-metabolomics-pipeline"
-      }
-    },
-    {
-      "path": "openai4s-bio-workflows-multi-omics-pipeline",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-workflows-multi-omics-pipeline"
-      }
-    },
-    {
-      "path": "openai4s-bio-workflows-proteomics-pipeline",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-workflows-proteomics-pipeline"
-      }
-    },
-    {
-      "path": "openai4s-bio-write-sequences",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-sequence-io-write-sequences"
-      }
-    },
-    {
-      "path": "openai4s-diffdock",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/diffdock"
-      }
-    },
-    {
-      "path": "openai4s-molecular-dynamics",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/molecular-dynamics"
-      }
-    },
-    {
-      "path": "openai4s-scvi-tools",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/scvi-tools"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/google-deepmind/science-skills",
+          "commit": "370f8f33e5bb27dffe8289ea9bdec436686613ce",
+          "path": "skills/opentargets_database"
+        },
+        {
+          "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
+          "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
+          "path": "skills/structural-biology-drug-discovery/opentargets-database"
+        }
+      ],
+      "replaces": [
+        "deepmind-opentargets-database",
+        "sciagent-opentargets-database"
+      ]
     },
     {
       "path": "openfda",
@@ -5161,14 +5570,6 @@
       }
     },
     {
-      "path": "protein-structure-retrieval",
-      "source": {
-        "repository": "https://github.com/mims-harvard/ToolUniverse",
-        "commit": "23168a559128900f743be48f4094e4b99596f672",
-        "path": "skills/tooluniverse-protein-structure-retrieval"
-      }
-    },
-    {
       "path": "protein-therapeutic-design",
       "source": {
         "repository": "https://github.com/mims-harvard/ToolUniverse",
@@ -5209,12 +5610,35 @@
       }
     },
     {
-      "path": "pymatgen-analysis",
+      "path": "pymatgen",
       "source": {
-        "repository": "https://github.com/SFETNI/Deep-Matter-Chem-Skills",
-        "commit": "0a3ad100a791b8e34facb423e4514a1ba4bd027f",
-        "path": "skills/scientific-data/pymatgen-analysis"
-      }
+        "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
+        "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
+        "path": "skills/pymatgen"
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/pymatgen"
+        },
+        {
+          "repository": "https://github.com/SFETNI/Deep-Matter-Chem-Skills",
+          "commit": "0a3ad100a791b8e34facb423e4514a1ba4bd027f",
+          "path": "skills/scientific-data/pymatgen-analysis"
+        },
+        {
+          "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
+          "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
+          "path": "skills/scientific-computing/pymatgen"
+        }
+      ],
+      "replaces": [
+        "kalaris-pymatgen",
+        "kdense-pymatgen",
+        "pymatgen-analysis",
+        "sciagent-pymatgen"
+      ]
     },
     {
       "path": "pymatgen-structure",
@@ -5233,27 +5657,11 @@
       }
     },
     {
-      "path": "pyopenms-mass-spectrometry",
-      "source": {
-        "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
-        "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
-        "path": "skills/proteomics-protein-engineering/pyopenms-mass-spectrometry"
-      }
-    },
-    {
       "path": "qiime2-amplicon",
       "source": {
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/qiime2-amplicon"
-      }
-    },
-    {
-      "path": "qsar-modeling",
-      "source": {
-        "repository": "https://github.com/GPTomics/bioSkills",
-        "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
-        "path": "chemoinformatics/qsar-modeling"
       }
     },
     {
@@ -5294,14 +5702,6 @@
         "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
         "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
         "path": "skills/reaction-condition-recommendation"
-      }
-    },
-    {
-      "path": "reaction-enumeration",
-      "source": {
-        "repository": "https://github.com/GPTomics/bioSkills",
-        "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
-        "path": "chemoinformatics/reaction-enumeration"
       }
     },
     {
@@ -5369,54 +5769,6 @@
       }
     },
     {
-      "path": "sciagent-interpro-database",
-      "source": {
-        "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
-        "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
-        "path": "skills/proteomics-protein-engineering/interpro-database"
-      }
-    },
-    {
-      "path": "sciagent-medchem",
-      "source": {
-        "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
-        "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
-        "path": "skills/structural-biology-drug-discovery/medchem"
-      }
-    },
-    {
-      "path": "sciagent-opentargets-database",
-      "source": {
-        "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
-        "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
-        "path": "skills/structural-biology-drug-discovery/opentargets-database"
-      }
-    },
-    {
-      "path": "sciagent-pdb-database",
-      "source": {
-        "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
-        "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
-        "path": "skills/structural-biology-drug-discovery/pdb-database"
-      }
-    },
-    {
-      "path": "sciagent-pymatgen",
-      "source": {
-        "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
-        "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
-        "path": "skills/scientific-computing/pymatgen"
-      }
-    },
-    {
-      "path": "sciagent-reactome-database",
-      "source": {
-        "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
-        "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
-        "path": "skills/systems-biology-multiomics/reactome-database"
-      }
-    },
-    {
       "path": "scrna-embedding",
       "source": {
         "repository": "https://github.com/ClawBio/ClawBio",
@@ -5446,7 +5798,23 @@
         "repository": "https://github.com/mims-harvard/ToolUniverse",
         "commit": "23168a559128900f743be48f4094e4b99596f672",
         "path": "skills/tooluniverse-sequence-retrieval"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/google-deepmind/science-skills",
+          "commit": "370f8f33e5bb27dffe8289ea9bdec436686613ce",
+          "path": "skills/ncbi_sequence_fetch"
+        },
+        {
+          "repository": "https://github.com/wu-yc/LabClaw",
+          "commit": "df378022e8b0764e5ee07df3e3a03e2fa7c7dd65",
+          "path": "skills/bio/tooluniverse-sequence-retrieval"
+        }
+      ],
+      "replaces": [
+        "ncbi-sequence-fetch",
+        "tooluniverse-sequence-retrieval"
+      ]
     },
     {
       "path": "simulation-failure-triage",
@@ -5454,22 +5822,6 @@
         "repository": "https://github.com/HeshamFS/materials-simulation-skills",
         "commit": "a4bd93c4224fadcb27495eb7b9c9e13bc02b9417",
         "path": "skills/robustness/simulation-failure-triage"
-      }
-    },
-    {
-      "path": "single-cell",
-      "source": {
-        "repository": "https://github.com/mims-harvard/ToolUniverse",
-        "commit": "23168a559128900f743be48f4094e4b99596f672",
-        "path": "skills/tooluniverse-single-cell"
-      }
-    },
-    {
-      "path": "single-cell-rna-analysis",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/single-cell-rna-analysis"
       }
     },
     {
@@ -5542,7 +5894,17 @@
         "repository": "https://github.com/mims-harvard/ToolUniverse",
         "commit": "23168a559128900f743be48f4094e4b99596f672",
         "path": "skills/tooluniverse-systems-biology"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/wu-yc/LabClaw",
+          "commit": "df378022e8b0764e5ee07df3e3a03e2fa7c7dd65",
+          "path": "skills/bio/tooluniverse-systems-biology"
+        }
+      ],
+      "replaces": [
+        "tooluniverse-systems-biology"
+      ]
     },
     {
       "path": "target-druggability-screening",
@@ -5558,7 +5920,17 @@
         "repository": "https://github.com/mims-harvard/ToolUniverse",
         "commit": "23168a559128900f743be48f4094e4b99596f672",
         "path": "skills/tooluniverse-target-research"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/wu-yc/LabClaw",
+          "commit": "df378022e8b0764e5ee07df3e3a03e2fa7c7dd65",
+          "path": "skills/pharma/tooluniverse-target-research"
+        }
+      ],
+      "replaces": [
+        "tooluniverse-target-research"
+      ]
     },
     {
       "path": "tellurium",
@@ -5569,43 +5941,11 @@
       }
     },
     {
-      "path": "tooluniverse-adverse-event-detection",
-      "source": {
-        "repository": "https://github.com/wu-yc/LabClaw",
-        "commit": "df378022e8b0764e5ee07df3e3a03e2fa7c7dd65",
-        "path": "skills/pharma/tooluniverse-adverse-event-detection"
-      }
-    },
-    {
       "path": "tooluniverse-antibody-engineering",
       "source": {
         "repository": "https://github.com/mims-harvard/ToolUniverse",
         "commit": "23168a559128900f743be48f4094e4b99596f672",
         "path": "skills/tooluniverse-antibody-engineering"
-      }
-    },
-    {
-      "path": "tooluniverse-chemical-safety",
-      "source": {
-        "repository": "https://github.com/wu-yc/LabClaw",
-        "commit": "df378022e8b0764e5ee07df3e3a03e2fa7c7dd65",
-        "path": "skills/pharma/tooluniverse-chemical-safety"
-      }
-    },
-    {
-      "path": "tooluniverse-drug-repurposing",
-      "source": {
-        "repository": "https://github.com/wu-yc/LabClaw",
-        "commit": "df378022e8b0764e5ee07df3e3a03e2fa7c7dd65",
-        "path": "skills/pharma/tooluniverse-drug-repurposing"
-      }
-    },
-    {
-      "path": "tooluniverse-expression-data-retrieval",
-      "source": {
-        "repository": "https://github.com/wu-yc/LabClaw",
-        "commit": "df378022e8b0764e5ee07df3e3a03e2fa7c7dd65",
-        "path": "skills/bio/tooluniverse-expression-data-retrieval"
       }
     },
     {
@@ -5641,20 +5981,22 @@
       }
     },
     {
-      "path": "tooluniverse-network-pharmacology",
-      "source": {
-        "repository": "https://github.com/wu-yc/LabClaw",
-        "commit": "df378022e8b0764e5ee07df3e3a03e2fa7c7dd65",
-        "path": "skills/pharma/tooluniverse-network-pharmacology"
-      }
-    },
-    {
       "path": "tooluniverse-protein-structure-retrieval",
       "source": {
         "repository": "https://github.com/wu-yc/LabClaw",
         "commit": "df378022e8b0764e5ee07df3e3a03e2fa7c7dd65",
         "path": "skills/bio/tooluniverse-protein-structure-retrieval"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/mims-harvard/ToolUniverse",
+          "commit": "23168a559128900f743be48f4094e4b99596f672",
+          "path": "skills/tooluniverse-protein-structure-retrieval"
+        }
+      ],
+      "replaces": [
+        "protein-structure-retrieval"
+      ]
     },
     {
       "path": "tooluniverse-scvi-tools",
@@ -5662,14 +6004,6 @@
         "repository": "https://github.com/mims-harvard/ToolUniverse",
         "commit": "23168a559128900f743be48f4094e4b99596f672",
         "path": "skills/tooluniverse-scvi-tools"
-      }
-    },
-    {
-      "path": "tooluniverse-sequence-retrieval",
-      "source": {
-        "repository": "https://github.com/wu-yc/LabClaw",
-        "commit": "df378022e8b0764e5ee07df3e3a03e2fa7c7dd65",
-        "path": "skills/bio/tooluniverse-sequence-retrieval"
       }
     },
     {
@@ -5686,23 +6020,17 @@
         "repository": "https://github.com/mims-harvard/ToolUniverse",
         "commit": "23168a559128900f743be48f4094e4b99596f672",
         "path": "skills/tooluniverse-spatial-transcriptomics"
-      }
-    },
-    {
-      "path": "tooluniverse-systems-biology",
-      "source": {
-        "repository": "https://github.com/wu-yc/LabClaw",
-        "commit": "df378022e8b0764e5ee07df3e3a03e2fa7c7dd65",
-        "path": "skills/bio/tooluniverse-systems-biology"
-      }
-    },
-    {
-      "path": "tooluniverse-target-research",
-      "source": {
-        "repository": "https://github.com/wu-yc/LabClaw",
-        "commit": "df378022e8b0764e5ee07df3e3a03e2fa7c7dd65",
-        "path": "skills/pharma/tooluniverse-target-research"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/wu-yc/LabClaw",
+          "commit": "df378022e8b0764e5ee07df3e3a03e2fa7c7dd65",
+          "path": "skills/bio/tooluniverse-spatial-transcriptomics"
+        }
+      ],
+      "replaces": [
+        "labclaw-tooluniverse-spatial-transcriptomics"
+      ]
     },
     {
       "path": "toxicology",
@@ -5745,14 +6073,6 @@
       }
     },
     {
-      "path": "uniprot-protein-database",
-      "source": {
-        "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
-        "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
-        "path": "skills/proteomics-protein-engineering/uniprot-protein-database"
-      }
-    },
-    {
       "path": "uniprot-rcsb",
       "source": {
         "repository": "https://github.com/K-Dense-AI/drug-discovery-agent-skills",
@@ -5790,14 +6110,6 @@
         "repository": "https://github.com/Hello-QM/catgo-LRG",
         "commit": "70a78cc007c9c3ae681d4742142c159784a98b6f",
         "path": ".claude/skills/vasp-relax"
-      }
-    },
-    {
-      "path": "viennarna-structure-prediction",
-      "source": {
-        "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
-        "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
-        "path": "skills/molecular-biology/viennarna-structure-prediction"
       }
     },
     {

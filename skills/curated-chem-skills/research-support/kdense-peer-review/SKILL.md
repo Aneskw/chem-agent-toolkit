@@ -1,6 +1,6 @@
 ---
 name: kdense-peer-review
-description: Prepares evidence-bounded, constructive peer-review drafts and structured manuscript assessments. Supports authorized review of scientific manuscripts, protocols, preprints, or research proposals; reporting-guideline selection; claim–evidence checks; methods, statistics, reproducibility, ethics, figure/table, and citation critique; or revision-response planning.
+description: "Review research manuscripts or scientific presentations, assessing claims, methods, statistics, reproducibility and supporting evidence. Includes manuscript-review scaffolds and checks, plus a presentation-review workflow."
 license: MIT
 compatibility: Python 3.11+ standard library. Bundled CLIs are deterministic and local-only; they accept bounded JSON, CSV, or Markdown and make no network, model, image, or external-service calls.
 metadata:
@@ -317,8 +317,18 @@ the author list, year, and version from that record. If the record lists a journ
 or publisher DOI, cite the published version instead.
 
 
+## Additional workflows
+
+Use the primary instructions above for the default workflow. Read only the additional workflow needed for the task. Run its commands from its own directory.
+
+- [Presentation Review](modes/presentation-review/WORKFLOW.md): Review scientific presentations as well as manuscripts; use the primary workflow for manuscript methods and evidence review.
+
+
 ## Source
 
 Adapted from [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills/blob/c21d13b3cc2894680229ba9959a53281acb9200e/skills/peer-review/SKILL.md) at `c21d13b3cc2894680229ba9959a53281acb9200e`. Local changes cover package paths, required support files, and the selected workflow scope.
 
 Upstream terms: [LICENSE.md](LICENSE.md).
+
+
+Consolidated source record: [SOURCES.md](SOURCES.md).

@@ -31,6 +31,7 @@ from __future__ import annotations
 import argparse
 import concurrent.futures
 import shutil
+import math
 import subprocess
 import sys
 import time
@@ -49,7 +50,10 @@ OPTIONAL = {
 
 
 def which(name: str) -> str | None:
-    return shutil.which(name)
+    # Meeko releases/platforms expose either *.py or extension-free entrypoints.
+    return shutil.which(name) or (
+        shutil.which(name[:-3]) if name.endswith(".py") else None
+    )
 
 
 def command_check(args) -> int:
@@ -57,7 +61,9 @@ def command_check(args) -> int:
     print("tool\tstatus\tpath")
     for name, hint in {**REQUIRED, **OPTIONAL}.items():
         path = which(name)
-        status = "found" if path else ("MISSING" if name in REQUIRED else "optional, absent")
+        status = (
+            "found" if path else ("MISSING" if name in REQUIRED else "optional, absent")
+        )
         print(f"{name}\t{status}\t{path or hint}")
         if not path and name in REQUIRED:
             missing.append(name)
@@ -65,8 +71,12 @@ def command_check(args) -> int:
     vina = which("vina")
     if vina:
         try:
-            result = subprocess.run([vina, "--version"], capture_output=True, text=True, timeout=30)
-            print(f"\n# {result.stdout.strip().splitlines()[0] if result.stdout.strip() else 'vina --version gave no output'}")
+            result = subprocess.run(
+                [vina, "--version"], capture_output=True, text=True, timeout=30
+            )
+            print(
+                f"\n# {result.stdout.strip().splitlines()[0] if result.stdout.strip() else 'vina --version gave no output'}"
+            )
         except (subprocess.SubprocessError, OSError) as error:
             print(f"\n# vina present but not runnable: {error}", file=sys.stderr)
 
@@ -77,12 +87,21 @@ def command_check(args) -> int:
 
 
 def run_command(command: list[str], *, dry_run: bool, timeout: int) -> tuple[int, str]:
+    resolved = which(command[0])
+    if resolved:
+        command = (
+            [sys.executable, resolved]
+            if resolved.lower().endswith(".py")
+            else [resolved]
+        ) + command[1:]
     printable = " ".join(command)
     if dry_run:
         print(f"$ {printable}")
         return 0, ""
     try:
-        result = subprocess.run(command, capture_output=True, text=True, timeout=timeout)
+        result = subprocess.run(
+            command, capture_output=True, text=True, timeout=timeout
+        )
     except subprocess.TimeoutExpired:
         return 124, f"timed out after {timeout}s: {printable}"
     except OSError as error:
@@ -115,7 +134,7 @@ def prepare_from_smiles(args, work_dir: Path) -> list[Path]:
     bonding and therefore the pose, and an amine docked neutral rarely finds
     the salt bridge it makes in reality.
     """
-    if not which("scrub.py"):
+    if not which("scrub.py") and not args.dry_run:
         raise SystemExit(
             "error: SMILES input needs scrub.py (pip install molscrub) to generate 3D "
             "coordinates, protonation, and tautomers. Alternatively pre-build SDF files "
@@ -143,8 +162,14 @@ def dock_one(ligand: Path, args, out_dir: Path) -> dict:
     stem = ligand.stem
     prepared = out_dir / f"{stem}.pdbqt"
     docked = out_dir / f"{stem}_out.pdbqt"
-    record = {"ligand": stem, "status": "ok", "detail": "", "seconds": 0.0,
-              "prepared": str(prepared), "docked": str(docked)}
+    record = {
+        "ligand": stem,
+        "status": "ok",
+        "detail": "",
+        "seconds": 0.0,
+        "prepared": str(prepared),
+        "docked": str(docked),
+    }
 
     if ligand.suffix.lower() == ".pdbqt":
         prepared = ligand
@@ -159,15 +184,26 @@ def dock_one(ligand: Path, args, out_dir: Path) -> dict:
             record.update(status="prepare_failed", detail=message)
             return record
 
+    if not args.dry_run and (not prepared.is_file() or prepared.stat().st_size == 0):
+        record.update(status="prepare_failed", detail="No nonempty prepared PDBQT")
+        return record
+
     command = [
         "vina",
-        "--receptor", str(args.receptor),
-        "--ligand", str(prepared),
-        "--config", str(args.config),
-        "--exhaustiveness", str(args.exhaustiveness),
-        "--num_modes", str(args.num_modes),
-        "--cpu", str(args.cpu_per_job),
-        "--out", str(docked),
+        "--receptor",
+        str(args.receptor),
+        "--ligand",
+        str(prepared),
+        "--config",
+        str(args.config),
+        "--exhaustiveness",
+        str(args.exhaustiveness),
+        "--num_modes",
+        str(args.num_modes),
+        "--cpu",
+        str(args.cpu_per_job),
+        "--out",
+        str(docked),
     ]
     if args.scoring != "vina":
         command += ["--scoring", args.scoring]
@@ -179,12 +215,18 @@ def dock_one(ligand: Path, args, out_dir: Path) -> dict:
         record.update(status="dock_failed", detail=message)
         return record
 
-    if args.export_sdf and which("mk_export.py") and not args.dry_run:
-        run_command(
+    if not args.dry_run and (not docked.is_file() or docked.stat().st_size == 0):
+        record.update(status="dock_failed", detail="No nonempty docking output")
+        return record
+
+    if args.export_sdf and not args.dry_run:
+        export_code, export_message = run_command(
             ["mk_export.py", str(docked), "-s", str(out_dir / f"{stem}_out.sdf")],
             dry_run=False,
             timeout=args.timeout,
         )
+        if export_code != 0:
+            record.update(status="export_failed", detail=export_message)
     record["seconds"] = round(time.monotonic() - started, 1)
     return record
 
@@ -201,9 +243,12 @@ def command_run(args) -> int:
         )
         return 1
 
-    for name in REQUIRED:
+    for name in ["vina"]:
         if not which(name) and not args.dry_run:
-            print(f"error: {name} is not on PATH. Run `dock_batch.py check`.", file=sys.stderr)
+            print(
+                f"error: {name} is not on PATH. Run `dock_batch.py check`.",
+                file=sys.stderr,
+            )
             return 1
 
     receptor = Path(args.receptor)
@@ -225,7 +270,23 @@ def command_run(args) -> int:
         )
         return 1
 
+    if any(
+        getattr(args, key) <= 0
+        for key in ["workers", "cpu_per_job", "exhaustiveness", "num_modes", "timeout"]
+    ):
+        raise SystemExit(
+            "error: worker, CPU, search and timeout values must be positive"
+        )
+    if not math.isfinite(args.ph):
+        raise SystemExit("error: pH must be finite")
+    if args.export_sdf and not args.dry_run and not which("mk_export.py"):
+        raise SystemExit("error: --export-sdf requires mk_export.py")
+
     out_dir = Path(args.out_dir)
+    if not args.dry_run and (out_dir / "run_manifest.tsv").exists():
+        raise SystemExit(
+            "error: output directory already contains a run; choose a new directory"
+        )
     out_dir.mkdir(parents=True, exist_ok=True)
 
     ligands = collect_ligands(args)
@@ -234,6 +295,56 @@ def command_run(args) -> int:
     if not ligands:
         print("error: no ligands found", file=sys.stderr)
         return 1
+
+    if len({p.stem for p in ligands}) != len(ligands):
+        raise SystemExit(
+            "error: duplicate ligand stems; rename inputs before batch docking"
+        )
+    expanded = []
+    for source in ligands:
+        if source.suffix.lower() != ".sdf":
+            if source.suffix.lower() != ".pdbqt":
+                raise SystemExit("error: provide prepared SDF or PDBQT ligands")
+            expanded.append(source)
+            continue
+        if args.dry_run and not source.exists():
+            print(f"# split SDF records after preparation: {source}")
+            expanded.append(source)
+            continue
+        blocks = source.read_text(encoding="utf-8").split("$$$$")
+        split_dir = out_dir / "sdf_records"
+        split_dir.mkdir(exist_ok=True)
+        for index, block in enumerate(blocks, 1):
+            if not block.strip():
+                continue
+            # The separator newline belongs to the previous record; retain an
+            # intentionally blank molecule title on the first record.
+            if index > 1:
+                block = block.removeprefix("\n")
+            if "M  END" not in block:
+                raise SystemExit(f"error: incomplete SDF record {index} in {source}")
+            path = split_dir / f"{source.stem}_{index:06d}.sdf"
+            if not args.dry_run:
+                with path.open("x", encoding="utf-8") as stream:
+                    stream.write(block.rstrip() + "\n$$$$\n")
+            expanded.append(path)
+    ligands = expanded
+    if not ligands or len({p.stem for p in ligands}) != len(ligands):
+        raise SystemExit("error: empty input or colliding expanded ligand names")
+    if (
+        any(p.suffix.lower() != ".pdbqt" for p in ligands)
+        and not args.dry_run
+        and not which("mk_prepare_ligand.py")
+    ):
+        raise SystemExit("error: SDF preparation requires mk_prepare_ligand.py")
+    for ligand in ligands:
+        if not args.dry_run and any(
+            (out_dir / (ligand.stem + suffix)).exists()
+            for suffix in [".pdbqt", "_out.pdbqt", "_out.sdf"]
+        ):
+            raise SystemExit(
+                f"error: existing result for {ligand.stem}; choose a new directory"
+            )
 
     print(
         f"# {len(ligands)} ligand file(s), scoring={args.scoring}, "
@@ -250,7 +361,10 @@ def command_run(args) -> int:
     records: list[dict] = []
     if args.workers > 1 and not args.dry_run:
         with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
-            futures = {pool.submit(dock_one, ligand, args, out_dir): ligand for ligand in ligands}
+            futures = {
+                pool.submit(dock_one, ligand, args, out_dir): ligand
+                for ligand in ligands
+            }
             for future in concurrent.futures.as_completed(futures):
                 records.append(future.result())
     else:
@@ -273,15 +387,18 @@ def command_run(args) -> int:
 
     print(f"# {len(records) - len(failures)}/{len(records)} succeeded", file=sys.stderr)
     for record in failures[:10]:
-        print(f"# {record['ligand']}: {record['status']}: {record['detail'][:200]}", file=sys.stderr)
+        print(
+            f"# {record['ligand']}: {record['status']}: {record['detail'][:200]}",
+            file=sys.stderr,
+        )
 
     if not args.dry_run and len(failures) < len(records):
         print(
-            f"# next: python parse_vina_output.py {out_dir}/*_out.pdbqt "
+            f"# next: python {Path(__file__).with_name('parse_vina_output.py')} {out_dir}/*_out.pdbqt "
             f"--config {args.config} --summary",
             file=sys.stderr,
         )
-    return 1 if failures and len(failures) == len(records) else 0
+    return 1 if failures else 0
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -297,8 +414,12 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--receptor", required=True, help="receptor PDBQT")
     run.add_argument("--config", required=True, help="Vina config from make_box.py")
     run.add_argument("--ligands", nargs="+", help="SDF/MOL2/PDBQT files or a directory")
-    run.add_argument("--smiles", help="a .smi file; needs scrub.py for 3D and protonation")
-    run.add_argument("--out-dir", default="docking", help="output directory (default: docking)")
+    run.add_argument(
+        "--smiles", help="a .smi file; needs scrub.py for 3D and protonation"
+    )
+    run.add_argument(
+        "--out-dir", default="docking", help="output directory (default: docking)"
+    )
     run.add_argument(
         "--scoring",
         choices=("vina", "vinardo", "ad4"),
@@ -311,18 +432,28 @@ def build_parser() -> argparse.ArgumentParser:
         default=32,
         help="search effort (default: 32; Vina's own default of 8 is often too low)",
     )
-    run.add_argument("--num-modes", dest="num_modes", type=int, default=9, help="poses to write")
-    run.add_argument("--cpu-per-job", type=int, default=1, help="Vina threads per ligand")
-    run.add_argument("--workers", type=int, default=4, help="ligands docked in parallel")
+    run.add_argument(
+        "--num-modes", dest="num_modes", type=int, default=9, help="poses to write"
+    )
+    run.add_argument(
+        "--cpu-per-job", type=int, default=1, help="Vina threads per ligand"
+    )
+    run.add_argument(
+        "--workers", type=int, default=4, help="ligands docked in parallel"
+    )
     run.add_argument("--seed", type=int, help="fix the random seed for reproducibility")
-    run.add_argument("--ph", type=float, default=7.4, help="pH for scrub.py protonation")
+    run.add_argument(
+        "--ph", type=float, default=7.4, help="pH for scrub.py protonation"
+    )
     run.add_argument("--timeout", type=int, default=3600, help="seconds per subprocess")
     run.add_argument(
         "--export-sdf",
         action="store_true",
         help="convert poses back to SDF with mk_export.py (correct bond orders)",
     )
-    run.add_argument("--dry-run", action="store_true", help="print commands without running them")
+    run.add_argument(
+        "--dry-run", action="store_true", help="print commands without running them"
+    )
     run.set_defaults(handler=command_run)
 
     return parser

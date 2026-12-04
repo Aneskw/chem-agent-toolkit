@@ -1,47 +1,68 @@
 ---
 name: multiwfn-compare-frontier-orbitals
-description: Compare HOMO or LUMO shapes and recorded orbital energies from prepared wavefunctions using Multiwfn's built-in viewer, and export matched orbital pictures.
+description: Inspect HF/DFT frontier-orbital energies and spatial character with Multiwfn, and produce selected
+  orbital images and cube grids from supplied wavefunctions.
 ---
 
-# Compare frontier orbitals with Multiwfn
+# Frontier-orbital inspection and export
 
-## Prepare the viewer and inputs
+Use Multiwfn to connect HOMO/LUMO-relative requests to actual orbital indices, occupations and energies, then generate native images, transferable cube grids, or both. This workflow requires supplied ground-state HF/DFT orbitals. Calculating the wavefunction is external preparation; coordinates or printed orbital energies cannot replace orbital coefficients. Virtual-orbital requests require an input retaining those orbitals.
 
-Use **Multiwfn 2026.11.3, Windows 64-bit full binary package**, available from the [official download page](https://sobereva.com/multiwfn/download.html). Extract the entire `Multiwfn_2026.11.3_bin_Win64.7z` package into a writable directory. Keep its accompanying files, including `settings.ini`. This workflow requires an interactive graphical desktop; the noGUI package cannot provide it. The [matching manual](https://sobereva.com/multiwfn/misc/Multiwfn_manual_2026.11.3.pdf), sections 2.1–2.2, 3.2 and 4.0.1, covers setup and viewer controls.
+## Environment and inputs
 
-Required external inputs are two comparable, already calculated molecular wavefunctions:
+Use **Multiwfn 2026.11.29**, with its matching [manual](http://sobereva.com/multiwfn/misc/Multiwfn_manual_2026.11.29.pdf). Obtain the Windows 64-bit or Linux **full GUI** binary from the official [download page](http://sobereva.com/multiwfn/download.html). Extract the complete distribution. Windows can run the extracted executable directly. Linux GUI use requires a graphical session and the libraries/configuration in manual section 2.1.2, including Motif (`libXm.so.4`) and OpenGL; follow that setup before use. The Linux noGUI binary cannot deliver native images. Official support is at the [Multiwfn forum](http://sobereva.com/wfnbbs).
 
-| Input | Requirement |
-| --- | --- |
-| `.fch` / `.fchk` or `.mwfn` | Must contain the occupied and virtual orbitals to inspect, coefficients, occupations and meaningful recorded orbital energies. |
-| Computational provenance | Retain method, basis, charge, spin state and geometry provenance for each file; interpret energy differences only for a justified comparison. |
-| Orbital identity | Use canonical HF/KS orbitals for the normal HOMO/LUMO path. The convenience labels support restricted, unrestricted and restricted open-shell HF/KS wavefunctions. |
+Supply:
 
-Ordinary `.wfn` and `.wfx` inputs cannot supply the virtual orbitals for this LUMO workflow. Geometry-only inputs cannot display molecular orbitals. If a required orbital or meaningful energy is missing, obtain a suitable wavefunction from the external calculation stage before continuing. Generating those calculations is outside this workflow.
+- A Gaussian `.fch` or `.fchk` containing the desired orbitals, or a `.chk` plus an available, licensed Gaussian `formchk` utility. Gaussian acquisition/support starts at [Gaussian](https://gaussian.com/). Gaussian is unnecessary once a compatible formatted checkpoint is supplied.
+- Species identity, charge, multiplicity, calculation method/basis/solvent and geometry provenance, where available.
+- Requested labels (for example `h`, `h-2`, `h-3`, `l`), requested output modes and destination directory. For unrestricted inputs, specify alpha/beta spin; use the [conditional reference](references/spin-and-grid.md).
 
-## View, record and export
+Use canonical HF/KS orbitals for the energy interpretation here. Natural/localized orbitals or excited-state/post-HF files require separate interpretation: an ordinary Gaussian formatted checkpoint from a post-HF or TDDFT task can still contain reference HF or ground-state KS orbitals. Do not relabel those as correlated or excited-state orbitals.
 
-Example: compare `A.fch` and `B.fch`, supplied by the user. The following PowerShell command assumes the extracted executable is in `C:\Tools\Multiwfn` and the first input is in `C:\analysis`; replace these example paths:
+## Load and resolve orbital identity
+
+Create a separate working directory per species because cube names are fixed. Example values below are replaceable paths and labels. In a prepared PowerShell session, with Gaussian `formchk` on PATH if conversion is needed:
 
 ```powershell
-Set-Location 'C:\Tools\Multiwfn'
-.\Multiwfn.exe 'C:\analysis\A.fch'
+Set-Location 'D:\orbital-work\allene'
+# Only for a binary checkpoint; inspect the resulting .fch or .fchk filename.
+formchk allene.chk
+& 'C:\Tools\Multiwfn_2026.11.29\Multiwfn.exe' '.\allene.fch' -set 'C:\Tools\Multiwfn_2026.11.29\settings.ini'
 ```
 
-The invocation directory is Multiwfn's current folder. Alternatively, double-click `Multiwfn.exe` and enter the full input path at its prompt.
+For an existing `.fchk`, pass that filename instead. `.fch` and `.fchk` are equivalent formats; renaming a binary `.chk` does not convert it. Preserve the converted file for reuse. On Linux invoke the full `Multiwfn` executable with the same input and `-set` arguments. The invocation directory is the current folder used for exports; launching by double-click on Windows instead uses the executable directory.
 
-1. After loading, enter **`0`** at the main menu. The viewer opens; the console prints atom and frontier-orbital information.
-2. In the lower-right orbital-selection text box, enter **`l`** and press Enter for LUMO, or **`h`** for HOMO. Numerical indices also work. For unrestricted inputs choose the intended spin explicitly: `la` / `lb` for alpha/beta LUMO, `ha` / `hb` for alpha/beta HOMO. A negative numerical index such as `-5` selects beta orbital 5.
-3. Select **Orbital info. → Show all**. In the console, find the selected orbital and record its index, spin/type, occupation and energy. Listings labelled `Ene(au/eV)` give atomic units and eV in that order; retain the unit with the value.
-4. Choose one shared isovalue through **Other settings → Set isovalue**. For example, `0.05` is an illustrative starting choice, not a universal threshold. Set **Isosur. quality → high-quality** for both structures. Changing quality deletes the displayed surface: reselect the orbital to regenerate it. Keep the wavefunction display rather than switching to Density when comparing orbital phase.
-5. Match the molecular orientation and scale using mouse rotation/zoom or **Set view → Set rotation of viewpoint**. Use the same isovalue, quality, phase colors and molecular representation for both inputs; align corresponding molecular features rather than relying on identical rotation angles for differently oriented inputs.
-6. Click **Save picture**. Retrieve the exported image from the current folder, following any displayed filename prompt. The default `graphformat` in `settings.ini` is `png`; `graph3Dsize` controls image dimensions. Preserve the image under a distinct descriptive name, such as `A-LUMO.png`, before saving another view.
-7. Click **RETURN**, then `q` in the main menu. Launch a fresh instance with `B.fch`, repeat the same settings and export as `B-LUMO.png`. Repeat for HOMOs if requested.
+1. After the input loads, enter **main function `0`**. The console prints featured-orbital information and the GUI displays the molecule. Confirm species/geometry before proceeding.
+2. Select **Orbital info. > Show all**. Preserve the console listing of index, energy, occupation and type; its energy columns are labelled `Ene(au/eV)`. Keep both units or label whichever you retain.
+3. In the bottom-right selection box enter `h`, then `h-2`, `h-3` or `l` as requested, pressing Enter for each. These labels are supported for R/U/RO HF/KS wavefunctions. Resolve each to the actual index and occupation from the listing. For a closed-shell HOMO index H, `h-2` is H-2, not the second occupied orbital. Check that each requested index exists; an absent virtual orbital cannot be reconstructed from occupied coefficients.
 
-## Interpret and deliver
+Keep one selection table for both output modes: species, requested label, resolved index, spin/type, occupation, energy in a.u. and eV. Copy values from the loaded file; do not substitute values from a paper or another species.
+## Native image mode
 
-Deliver both pictures with a compact comparison table containing input identity, orbital label/index, spin, occupation, energy with unit, and the shared visualization settings. Describe localization on corresponding atoms or bonds and any supported energy difference.
+For each resolved orbital in function 0:
 
-Default green and blue surfaces mark positive and negative wavefunction phase, respectively, not positive and negative charge. Surface extent depends on the chosen isovalue. Shape and recorded orbital energies support a qualitative orbital comparison; they do not yield reaction barriers or establish reaction selectivity by themselves.
+1. Keep **Other settings > Choose plotting wavefunction or density** on **Wavefunction** for signed orbital surfaces. Set the magnitude using **Other settings > Set isovalue**, or the isovalue slider. An example is `0.05` in atomic units of orbital amplitude; it is a replaceable visualization choice, not a universal threshold.
+2. Set **Isosur. quality** to **high-quality** for a medium-sized molecule, increasing it if the surface is visibly coarse. Changing quality deletes the present surface: reselect the orbital to regenerate it. If lobes terminate at the box boundary, follow the linked grid reference before saving.
+3. Choose a viewpoint exposing the region of interest. **Set view > Set rotation of viewpoint** allows explicit angles for repeatable views. Retain consistent isovalue, representation and comparable viewing orientation when comparing spatial character across species.
+4. Click **Save picture** and save in the working directory with a species/orbital-specific filename and an offered image format. Record the actual saved path. Repeat for the other selections.
 
-If no surface appears, check that an orbital rather than `none` is selected and reselect it after changing quality. If a diffuse surface is clipped, enlarge **Other settings → Set extension distance** (Bohr) and regenerate the orbital; document the adjusted setting. An absent virtual orbital or placeholder energy is an input limitation, not a physical conclusion.
+Default green and blue surfaces indicate positive and negative wavefunction regions. Record a phase-color legend if colors are changed. Save isovalue, grid quality/extent and viewpoint with the image record. **Tools > Write settings to GUIsettings.ini** can preserve visualization state; its destination is the current folder unless `Multiwfnpath` redirects it to that directory. Record its actual location rather than assuming it accompanies the images.
+
+## Cube mode
+
+Click **RETURN** to close the GUI and return to the main menu while retaining the loaded wavefunction. Select **`200`**, then **`3` (Generate cube file for multiple orbital wavefunctions)**.
+
+1. Enter the selected orbital indices in the requested comma/range format, for example `3,5,9-17`. Those numbers illustrate syntax, not a recommended orbital set. Use the actual resolved indices from your selection table. For a restricted single-determinant input, supported relative labels such as `h-3` and `l+2` may also be used; follow the displayed prompt for combining labels. For unrestricted export use the reference's combined-index rule.
+2. Define the grid. For an ordinary medium-sized molecule, **`3` (high-quality)** is a useful starting point. It allocates roughly 1.7 million points, not a fixed spacing; larger boxes lower spatial resolution. Inspect the resulting spacing/range. The [grid reference](references/spin-and-grid.md) covers increased extent, explicit spacing and matching an existing cube.
+3. Choose **export scheme `1`** for separate files such as `orb000003.cub`, where the six-digit suffix is the orbital index. This is the normal portable handoff. Choose **scheme `2`** when the receiving viewer supports multiple orbital datasets in one cube; it writes **`orbital.cub`** in the current folder.
+
+These grids contain signed orbital wavefunction samples, not probability density. Cube export calculates its own grid; do not assume the GUI grid or appearance settings transfer. Isovalue is a subsequent rendering choice and does not change the exported amplitude samples. Copy or rename files with species-specific names after export, retaining the original index-to-file mapping. Before another species/export, preserve existing fixed-name outputs.
+
+## Deliver and interpret
+
+Deliver the selection table, requested images/cubes and a short settings record containing input path, calculation provenance, Multiwfn version, actual output paths, phase legend, image settings and cube grid parameters. For a combined cube, retain the ordered orbital selection so the recipient can select the intended dataset. Record any missing requested orbital explicitly.
+
+Inspect saved images or cube isosurfaces for clipping, omitted lobes and coarse-grid artifacts. A missing surface can mean no sampled amplitude reaches the chosen isovalue, a truncated box, or no selected orbital; resolve the cause before claiming absence of orbital character. Reduce the isovalue or enlarge/refine the grid as appropriate and record changed settings.
+
+Describe localization, nodal structure and energies as properties of the supplied calculation. An overall orbital sign is arbitrary: phase colors are neither charge signs nor interaction-strength scales. Probability density is a different quantity; if **Density** is intentionally selected, label it and do not interpret its surface using a positive/negative phase legend. Orbital-energy gaps and pictures support comparison but do not themselves provide activation barriers, interaction energies or proof of a reaction pathway. Compare energies across species only with their calculation conditions identified.

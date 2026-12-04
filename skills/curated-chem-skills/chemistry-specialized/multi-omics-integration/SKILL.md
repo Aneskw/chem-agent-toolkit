@@ -140,8 +140,8 @@ See: phase_details.md for full implementations of each operation.
 | `tooluniverse-variant-analysis` | CNV/SNV processing | 1, 3, 4 |
 | `tooluniverse-protein-interactions` | Protein network context | 6 |
 | `tooluniverse-gene-enrichment` | Pathway enrichment | 6 |
-| `tooluniverse-expression-data-retrieval` | Public data retrieval | 1 |
-| `tooluniverse-target-research` | Gene/protein annotation | 3, 8 |
+| `expression-data-retrieval` | Public data retrieval | 1 |
+| `target-research` | Gene/protein annotation | 3, 8 |
 
 ---
 

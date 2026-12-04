@@ -1,6 +1,7 @@
 ---
 name: easymecp-search-spin-crossing-geometries
-description: Locate a minimum-energy crossing between two selected spin states using EasyMECP and Gaussian, starting from a crossing-region geometry; inspect convergence and restart an unfinished search.
+description: Locate a minimum-energy crossing between two selected spin states using EasyMECP and Gaussian, starting
+  from a crossing-region geometry; inspect convergence and restart an unfinished search.
 ---
 
 # Spin-surface crossing searches with EasyMECP
@@ -99,3 +100,7 @@ python3.11 easymecp.py --a_header _header_a --b_header _header_b --footer _foote
 Use that command only when `geom` exists and is the intended restart geometry. If there was no footer, omit `--footer _footer`. Keep the same state/checkpoint mapping. The new calculation writes into the next unused `JOBS*` directory, while replacing `ReportFile`. Diagnose calculation failures or an unsuitable starting structure before simply extending the step count.
 
 If an `ExtraOverlays` section is required before the title, the single-file parser is unsuitable. Use the [documented fragmented-input mode](https://github.com/jaimergp/easymecp/blob/v0.3.2/README.md#backward-compatibility-with-old-mecp-workflow): supply separate state headers through `--a_header`/`--b_header`, a coordinate-only `--geom`, and an optional `--footer`.
+
+## Split-input and coordinate restarts
+
+Read [restarts and split inputs](references/restarts.md) for explicit fragment-file commands, configuration precedence and ExtraOverlays. Restarting initializes a new optimization; preserve the evaluated job pair rather than assigning its energies to an unevaluated proposed geometry.

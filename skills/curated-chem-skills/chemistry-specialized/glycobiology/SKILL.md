@@ -34,7 +34,7 @@ Apply when users ask about:
 
 **NOT for** (route elsewhere):
 - Resolving a gene/protein name to its UniProt accession in the first place ->
-  `tooluniverse-sequence-retrieval` or `tooluniverse-protein-structure-retrieval`
+  `sequence-retrieval` or `tooluniverse-protein-structure-retrieval`
   (GlyGen tools require a UniProt accession as input, not a gene symbol, except
   `GlyGen_search_glycoproteins`'s `gene_name` filter)
 - 3D protein structure -> `tooluniverse-protein-structure-retrieval`
@@ -48,7 +48,7 @@ Apply when users ask about:
 
 **"What glycans are attached to protein X?"**
 1. If you only have a gene symbol, resolve it to a UniProt accession first
-   (`tooluniverse-sequence-retrieval` / `tooluniverse-protein-structure-retrieval`,
+   (`sequence-retrieval` / `tooluniverse-protein-structure-retrieval`,
    or pass the gene name straight into `GlyGen_search_glycoproteins`'s
    `gene_name` filter if you just need to confirm the protein is glycosylated
    at all).

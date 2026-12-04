@@ -1,12 +1,55 @@
 {
   "skills": [
     {
+      "path": "aarontools-build-structure-variants",
+      "papers": [
+        "10.1002/adsc.202000936"
+      ]
+    },
+    {
+      "path": "aarontools-calculate-thermochemistry",
+      "papers": [
+        "10.1002/adsc.202000936"
+      ]
+    },
+    {
+      "path": "aarontools-compare-conformers",
+      "papers": [
+        "10.1002/adsc.202000936"
+      ]
+    },
+    {
+      "path": "aarontools-measure-steric-descriptors",
+      "papers": [
+        "10.1002/adsc.202000936"
+      ]
+    },
+    {
+      "path": "aarontools-plot-vibrational-spectra",
+      "papers": [
+        "10.1002/adsc.202000936"
+      ]
+    },
+    {
+      "path": "aarontools-prepare-qm-inputs",
+      "papers": [
+        "10.1002/adsc.202000936"
+      ]
+    },
+    {
       "path": "bond-cleavage-mechanism-ranking",
       "source": {
         "repository": "https://github.com/Aneskw/chem-agent-toolkit",
         "commit": "1e7cada4f693501b35e69b99676cdcbcc801c29c",
         "path": "skills/bond-cleavage-mechanism-ranking"
       }
+    },
+    {
+      "path": "checkcif-validate-crystal-structures",
+      "papers": [
+        "10.1021/acs.joc.0c01646",
+        "10.1021/acscatal.3c06146"
+      ]
     },
     {
       "path": "chem-ase-geometry",
@@ -137,41 +180,46 @@
       }
     },
     {
-      "path": "crest-generate-and-export-conformer-ensembles",
+      "path": "crest-sample-conformer-ensembles",
       "papers": [
-        "10.1021/acs.joc.2c01530"
-      ]
-    },
-    {
-      "path": "crest-sample-low-energy-conformers",
-      "papers": [
-        "10.1021/acs.joc.2c01530"
-      ]
-    },
-    {
-      "path": "crest-sample-noncovalent-complex-conformers",
-      "papers": [
+        "10.1016/j.tetlet.2024.155247",
+        "10.1021/acs.joc.2c01530",
+        "10.1021/acs.joc.2c01962",
+        "10.1021/jacs.4c05136",
+        "10.1038/s44160-025-00803-w",
         "10.1039/d5sc05356k"
       ]
     },
     {
-      "path": "crest-sample-tblite-conformer-ensemble",
+      "path": "crystalexplorer-analyze-hirshfeld-contact-fingerprints",
       "papers": [
-        "10.1016/j.tetlet.2024.155247",
-        "10.1021/acs.joc.2c01962"
+        "10.1016/j.molstruc.2024.139035"
       ]
     },
     {
       "path": "cylview-render-annotated-structures",
       "papers": [
+        "10.1002/adsc.202400676",
         "10.1002/ajoc.201700389",
+        "10.1002/anie.202303329",
         "10.1002/anie.202513342",
+        "10.1002/chem.202000778",
+        "10.1016/j.cclet.2022.107849",
         "10.1021/acs.joc.0c02971",
         "10.1021/acs.joc.2c01530",
         "10.1021/acs.joc.2c01962",
         "10.1021/acs.macromol.4c00699",
+        "10.1021/jacs.2c06024",
+        "10.1021/jacs.2c09360",
         "10.1021/jacs.2c09479",
+        "10.1021/jacs.3c11448",
+        "10.1021/jacs.4c07126",
+        "10.1021/jacs.5c07465",
+        "10.1038/s41467-021-22498-1",
+        "10.1038/s41467-025-57381-w",
+        "10.1038/s41557-025-01945-2",
         "10.1039/d0sc02878a",
+        "10.1039/d1cc06563g",
         "10.1039/d3sc04474b"
       ]
     },
@@ -188,73 +236,152 @@
       ]
     },
     {
+      "path": "diamond-render-crystal-structures",
+      "papers": [
+        "10.1039/d1cy00531f"
+      ]
+    },
+    {
       "path": "easymecp-search-spin-crossing-geometries",
       "papers": [
+        "10.1021/acs.orglett.4c01373",
         "10.1021/jacs.0c04395"
       ]
     },
     {
-      "path": "gaussian-assemble-two-level-free-energies",
+      "path": "finalcif-finalize-crystal-structures",
       "papers": [
-        "10.1002/chem.200900325"
+        "10.1002/anie.202507993"
       ]
     },
     {
-      "path": "gaussian-calculate-smd-dioxane-single-point-energies",
+      "path": "freestyle-extract-and-review-mass-spectra",
       "papers": [
-        "10.1007/s12274-022-4395-2"
+        "10.1021/acs.jmedchem.0c01464",
+        "10.1021/acscatal.2c01433",
+        "10.1021/jacs.6c00454"
       ]
     },
     {
-      "path": "gaussian-calculate-smd-water-stationary-point-energies",
+      "path": "gaussian-analyze-charges-and-orbital-compositions",
       "papers": [
-        "10.1021/acs.joc.2c01530"
+        "10.1002/adsc.202301286"
       ]
     },
     {
-      "path": "gaussian-calculate-solution-reaction-energy-profiles",
+      "path": "gaussian-analyze-distortion-interaction",
       "papers": [
-        "10.1021/acs.joc.2c01530"
+        "10.1039/d0qo01404d",
+        "10.1039/d3sc04474b"
       ]
     },
     {
-      "path": "gaussian-check-irc-connectivity",
+      "path": "gaussian-analyze-radical-charge-and-spin-density",
       "papers": [
-        "10.1002/anie.202517878",
-        "10.1002/ejoc.202001147",
-        "10.1021/acs.joc.2c00065",
-        "10.1039/d0qo00564a"
+        "10.1002/anie.202313655"
       ]
     },
     {
-      "path": "gaussian-combine-supplied-single-point-thermochemistry",
+      "path": "gaussian-analyze-reaction-pathways",
       "papers": [
-        "10.1021/acs.inorgchem.5c04051"
-      ]
-    },
-    {
-      "path": "gaussian-compare-electronic-and-thermal-pathway-energies",
-      "papers": [
-        "10.1002/anie.202116154"
-      ]
-    },
-    {
-      "path": "gaussian-compare-harmonic-reaction-free-energies",
-      "papers": [
-        "10.1021/acs.joc.3c02509"
-      ]
-    },
-    {
-      "path": "gaussian-compare-irc-validated-reaction-pathways",
-      "papers": [
-        "10.1021/jacs.4c10431"
-      ]
-    },
-    {
-      "path": "gaussian-compare-transition-state-free-energies",
-      "papers": [
+        "10.1002/adsc.202400486",
+        "10.1002/adsc.202400676",
+        "10.1002/ajoc.201700389",
+        "10.1002/anie.202116154",
+        "10.1002/anie.202202387",
+        "10.1002/anie.202211635",
+        "10.1002/anie.202302483",
+        "10.1002/anie.202313655",
+        "10.1002/anie.202318040",
+        "10.1002/anie.202400143",
         "10.1002/anie.202403707",
-        "10.1021/jacs.2c09479"
+        "10.1002/anie.202420370",
+        "10.1002/anie.202507993",
+        "10.1002/anie.202508252",
+        "10.1002/anie.202508369",
+        "10.1002/chem.200900325",
+        "10.1002/chem.201202835",
+        "10.1002/chem.201402423",
+        "10.1002/chem.202104022",
+        "10.1002/chem.202303241",
+        "10.1002/cjoc.70188",
+        "10.1007/s12274-022-4395-2",
+        "10.1016/j.cclet.2022.107849",
+        "10.1016/j.tetlet.2024.155247",
+        "10.1021/acs.inorgchem.5c04051",
+        "10.1021/acs.joc.2c01530",
+        "10.1021/acs.joc.3c02509",
+        "10.1021/acs.joc.4c02951",
+        "10.1021/acs.orglett.0c02193",
+        "10.1021/acs.orglett.1c02803",
+        "10.1021/acs.orglett.4c01373",
+        "10.1021/acscatal.1c03014",
+        "10.1021/acscatal.5c01895",
+        "10.1021/jacs.2c06024",
+        "10.1021/jacs.2c09360",
+        "10.1021/jacs.2c09479",
+        "10.1021/jacs.3c11448",
+        "10.1021/jacs.4c07126",
+        "10.1021/jacs.4c10431",
+        "10.1021/jacs.5c07465",
+        "10.1021/jacs.6c00454",
+        "10.1021/om800030a",
+        "10.1038/s41467-021-22498-1",
+        "10.1038/s41467-023-42660-1",
+        "10.1038/s41467-024-52209-5",
+        "10.1038/s41467-025-57381-w",
+        "10.1038/s41467-025-62204-z",
+        "10.1038/s41557-025-01945-2",
+        "10.1038/s41929-021-00643-9",
+        "10.1038/s44160-025-00803-w",
+        "10.1039/D0QO00564A",
+        "10.1039/c5sc00092k",
+        "10.1039/d0cc08241d",
+        "10.1039/d0qo00189a",
+        "10.1039/d0qo01404d",
+        "10.1039/d1cc06563g",
+        "10.1039/d1qo01083b",
+        "10.1039/d1sc06986a",
+        "10.1039/d2nj04657a",
+        "10.1039/d2qo01473d",
+        "10.1039/d3qo01866k",
+        "10.1039/d3sc01542d",
+        "10.1039/d3sc04474b",
+        "10.1039/d4ob00607k",
+        "10.1039/d4sc02536a"
+      ]
+    },
+    {
+      "path": "gaussian-calculate-nmr-shielding-and-couplings",
+      "papers": [
+        "10.1002/adsc.202301286",
+        "10.1021/jacs.3c12597"
+      ]
+    },
+    {
+      "path": "gaussian-compare-conformer-energies",
+      "papers": [
+        "10.1016/j.molstruc.2024.139035",
+        "10.1021/cr020024j"
+      ]
+    },
+    {
+      "path": "gaussian-compare-excited-state-energies",
+      "papers": [
+        "10.1038/s41557-023-01381-0"
+      ]
+    },
+    {
+      "path": "gaussian-compare-multispin-free-energies",
+      "papers": [
+        "10.1021/jacs.0c04837"
+      ]
+    },
+    {
+      "path": "gaussian-compare-radical-intermediate-energies",
+      "papers": [
+        "10.1039/d0qo00690d",
+        "10.1039/d2ob00964a"
       ]
     },
     {
@@ -264,26 +391,47 @@
       ]
     },
     {
+      "path": "gaussian-export-orbital-cubes",
+      "papers": [
+        "10.1002/chem.202104022"
+      ]
+    },
+    {
       "path": "gaussian-locate-and-validate-transition-paths",
       "papers": [
+        "10.1002/adsc.202301286",
         "10.1002/anie.202517136",
+        "10.1002/anie.202517878",
+        "10.1002/ejoc.202001147",
+        "10.1021/acs.joc.2c00065",
         "10.1021/acs.joc.2c02476",
         "10.1021/jacs.3c12597",
         "10.1021/om700629x",
         "10.1021/om800030a",
+        "10.1039/d0qo00564a",
         "10.1039/d0sc00650e"
       ]
     },
     {
-      "path": "gaussian-locate-transition-states",
+      "path": "gaussian-nbo-analyze-natural-bonding",
       "papers": [
-        "10.1002/ejoc.202001147"
+        "10.1002/anie.202420370",
+        "10.1002/chem.201402423",
+        "10.1021/om800030a",
+        "10.1038/s41557-023-01381-0"
       ]
     },
     {
-      "path": "gaussian-refine-composite-reaction-pathway-energies",
+      "path": "gaussian-predict-electronic-optical-spectra",
       "papers": [
-        "10.1002/anie.202400143"
+        "10.1002/adsc.202301286",
+        "10.1002/anie.202002734",
+        "10.1002/anie.202303329",
+        "10.1002/anie.202403707",
+        "10.1002/cjoc.70188",
+        "10.1021/jacs.4c07126",
+        "10.1038/s41557-023-01381-0",
+        "10.1039/d3dt03509c"
       ]
     },
     {
@@ -300,20 +448,18 @@
       ]
     },
     {
-      "path": "gaussian-validate-reaction-pathways-c01",
-      "papers": [
-        "10.1002/ajoc.201700389"
-      ]
-    },
-    {
       "path": "gaussian-validate-stationary-points",
       "papers": [
+        "10.1002/adsc.202301286",
         "10.1002/anie.202402195",
         "10.1002/anie.202419127",
         "10.1002/anie.202513342",
         "10.1002/anie.202515183",
+        "10.1002/chem.202004281",
         "10.1002/chem.202304145",
+        "10.1002/cjoc.201800090",
         "10.1016/j.molstruc.2024.139035",
+        "10.1021/acs.inorgchem.4c00788",
         "10.1021/acs.joc.0c02971",
         "10.1021/acs.joc.2c00065",
         "10.1021/acs.macromol.4c00699",
@@ -324,23 +470,21 @@
         "10.1021/jacs.3c12597",
         "10.1021/om700629x",
         "10.1039/d0qo00564a",
-        "10.1039/d2dt01071b"
+        "10.1039/d2dt01071b",
+        "10.1039/d3dt03509c"
       ]
     },
     {
-      "path": "gennbo-compare-bonding-interactions",
+      "path": "gennbo-analyze-natural-bonding",
       "papers": [
         "10.1002/ajoc.201700389",
-        "10.1039/d0sc00650e"
-      ]
-    },
-    {
-      "path": "gennbo-compare-natural-charges",
-      "papers": [
         "10.1002/anie.202112427",
+        "10.1002/chem.202004281",
         "10.1021/acscatal.4c03688",
         "10.1021/om800030a",
-        "10.1039/d1sc02090k"
+        "10.1039/d0sc00650e",
+        "10.1039/d1sc02090k",
+        "10.1039/d3dt03509c"
       ]
     },
     {
@@ -356,34 +500,12 @@
       ]
     },
     {
-      "path": "goodvibes-build-reaction-energy-profiles-v4-4",
+      "path": "goodvibes-calculate-thermochemistry",
       "papers": [
-        "10.1021/acs.joc.3c02322"
-      ]
-    },
-    {
-      "path": "goodvibes-calculate-api-quasi-harmonic-thermochemistry",
-      "papers": [
-        "10.1021/acs.joc.3c02322"
-      ]
-    },
-    {
-      "path": "goodvibes-calculate-cli-quasi-harmonic-thermochemistry",
-      "papers": [
+        "10.1021/acs.joc.3c02322",
         "10.1038/s44160-024-00658-7",
+        "10.1038/s44160-025-00803-w",
         "10.1039/d0cy00092b"
-      ]
-    },
-    {
-      "path": "goodvibes-calculate-thermochemistry-v4-4",
-      "papers": [
-        "10.1021/acs.joc.3c02322"
-      ]
-    },
-    {
-      "path": "goodvibes-compare-labeled-populations-v4-4",
-      "papers": [
-        "10.1021/acs.joc.3c02322"
       ]
     },
     {
@@ -393,9 +515,28 @@
       ]
     },
     {
+      "path": "iboview-inspect-intrinsic-bond-orbitals",
+      "papers": [
+        "10.1038/s41557-023-01381-0"
+      ]
+    },
+    {
       "path": "iochem-bd-retrieve-calculation-files",
       "papers": [
         "10.1002/adsc.202100644"
+      ]
+    },
+    {
+      "path": "macromodel-search-molecular-conformers",
+      "papers": [
+        "10.1002/anie.202002734"
+      ]
+    },
+    {
+      "path": "masslynx-reprocess-and-export-hrms",
+      "papers": [
+        "10.1021/acs.joc.1c01345",
+        "10.1021/acs.joc.2c02716"
       ]
     },
     {
@@ -405,33 +546,68 @@
       ]
     },
     {
+      "path": "mnova-calculate-internal-standard-nmr-purity",
+      "papers": [
+        "10.1021/acs.jmedchem.5c00520"
+      ]
+    },
+    {
+      "path": "mnova-process-and-report-nmr",
+      "papers": [
+        "10.1021/acs.joc.2c01998",
+        "10.1021/acs.joc.4c01953",
+        "10.1038/s41467-024-48936-4",
+        "10.1039/d1nj01458g"
+      ]
+    },
+    {
       "path": "multiwfn-analyze-aim-shannon-aromaticity",
       "papers": [
         "10.1039/d2dt01071b"
       ]
     },
     {
-      "path": "multiwfn-analyze-electron-density-bond-topology",
+      "path": "multiwfn-analyze-interfragment-igmh",
       "papers": [
-        "10.1021/acs.inorgchem.5c04051"
+        "10.1002/anie.202420563",
+        "10.1002/anie.202515183",
+        "10.1016/j.cclet.2022.107849",
+        "10.1038/s41467-025-62204-z",
+        "10.1038/s41557-025-01945-2"
       ]
     },
     {
-      "path": "multiwfn-analyze-igmh-contributions",
+      "path": "multiwfn-analyze-promolecular-igm",
       "papers": [
-        "10.1002/anie.202420563",
-        "10.1002/anie.202515183"
+        "10.1021/jacs.4c07126"
       ]
     },
     {
       "path": "multiwfn-assign-localized-orbital-oxidation-states",
       "papers": [
+        "10.1021/acs.inorgchem.4c00788",
         "10.1021/acs.inorgchem.5c04051"
+      ]
+    },
+    {
+      "path": "multiwfn-calculate-fukui-reactivity",
+      "papers": [
+        "10.1021/jacs.3c11448"
+      ]
+    },
+    {
+      "path": "multiwfn-characterize-molecular-bonds",
+      "papers": [
+        "10.1021/acs.inorgchem.4c00788",
+        "10.1021/acs.inorgchem.5c04051",
+        "10.1038/s41557-023-01381-0",
+        "10.1039/d3cc00279a"
       ]
     },
     {
       "path": "multiwfn-compare-frontier-orbitals",
       "papers": [
+        "10.1016/j.cclet.2022.107849",
         "10.1039/d1sc02167b"
       ]
     },
@@ -442,15 +618,10 @@
       ]
     },
     {
-      "path": "multiwfn-compare-metal-ligand-bond-orders",
-      "papers": [
-        "10.1039/d3cc00279a"
-      ]
-    },
-    {
       "path": "multiwfn-estimate-hydrogen-bond-energies",
       "papers": [
-        "10.1021/acs.joc.2c02476"
+        "10.1021/acs.joc.2c02476",
+        "10.1038/s41467-021-22498-1"
       ]
     },
     {
@@ -466,13 +637,6 @@
       ]
     },
     {
-      "path": "multiwfn-export-wavefunction-nci-grids",
-      "papers": [
-        "10.1021/acs.joc.2c02476",
-        "10.1039/d1sc02167b"
-      ]
-    },
-    {
       "path": "multiwfn-map-pi-electron-localization",
       "papers": [
         "10.1038/s41557-023-01381-0"
@@ -485,29 +649,81 @@
       ]
     },
     {
-      "path": "multiwfn-visualize-interfragment-igmh",
-      "papers": [
-        "10.1038/s41467-025-62204-z",
-        "10.1038/s41557-025-01945-2"
-      ]
-    },
-    {
       "path": "multiwfn-visualize-wavefunction-nci",
       "papers": [
         "10.1021/acs.inorgchem.5c04051",
-        "10.1021/acs.joc.0c02971"
+        "10.1021/acs.joc.0c02971",
+        "10.1021/acs.joc.2c02476",
+        "10.1038/s41467-021-22498-1",
+        "10.1039/d1sc02167b"
       ]
     },
     {
       "path": "nciplot-map-noncovalent-interactions",
       "papers": [
+        "10.1016/j.tetlet.2024.155247",
+        "10.1021/jacs.0c04837",
         "10.1021/jacs.4c11661"
+      ]
+    },
+    {
+      "path": "numpy-analyze-uv-vis-spectral-rank",
+      "papers": [
+        "10.1039/d1cy00531f"
+      ]
+    },
+    {
+      "path": "olex2-analyze-crystal-geometry",
+      "papers": [
+        "10.1002/adsc.202301143",
+        "10.1016/j.jorganchem.2020.121651",
+        "10.1039/b109645a"
+      ]
+    },
+    {
+      "path": "olex2-render-crystal-publication-figures",
+      "papers": [
+        "10.1016/j.tet.2010.02.030",
+        "10.1021/acscatal.0c00588",
+        "10.1039/b109645a",
+        "10.1055/a-1902-5592"
+      ]
+    },
+    {
+      "path": "olex2-solve-and-refine-crystal-structures",
+      "papers": [
+        "10.1002/adsc.202101038",
+        "10.1002/anie.202315345",
+        "10.1016/j.molstruc.2024.139035",
+        "10.1016/j.tet.2010.02.030",
+        "10.1021/acs.joc.0c00328",
+        "10.1021/acs.joc.0c01646",
+        "10.1021/acs.joc.4c02951",
+        "10.1021/acs.orglett.0c02193",
+        "10.1021/acscatal.5c01895",
+        "10.1021/jacs.0c04837",
+        "10.1038/s41557-023-01381-0",
+        "10.1039/b109645a",
+        "10.1039/d0cc07022j",
+        "10.1039/d3sc04474b"
       ]
     },
     {
       "path": "orca-analyze-natural-bonding",
       "papers": [
         "10.1038/s41557-023-01381-0"
+      ]
+    },
+    {
+      "path": "orca-analyze-organometallic-reaction-energetics",
+      "papers": [
+        "10.1021/acs.organomet.2c00575"
+      ]
+    },
+    {
+      "path": "orca-assemble-composite-reaction-free-energies",
+      "papers": [
+        "10.1021/jacs.4c05136"
       ]
     },
     {
@@ -570,6 +786,19 @@
       ]
     },
     {
+      "path": "pysoc-calculate-singlet-triplet-couplings",
+      "papers": [
+        "10.1038/s41557-023-01381-0"
+      ]
+    },
+    {
+      "path": "pyteomics-check-ion-masses-and-isotopes",
+      "papers": [
+        "10.1002/anie.200463101",
+        "10.1021/ja052588l"
+      ]
+    },
+    {
       "path": "rdkit-compare-molecular-inertia-shapes",
       "papers": [
         "10.1002/chem.202303027"
@@ -578,6 +807,8 @@
     {
       "path": "sambvca-map-ligand-buried-volume",
       "papers": [
+        "10.1002/chem.202303241",
+        "10.1021/jacs.3c11448",
         "10.1039/d4sc07002j",
         "10.1039/d5sc01148e",
         "10.1126/sciadv.adg1002"
@@ -592,6 +823,7 @@
     {
       "path": "scipy-calculate-boltzmann-channel-weights",
       "papers": [
+        "10.1002/chem.202001236",
         "10.1021/acs.orglett.1c00837"
       ]
     },
@@ -604,12 +836,7 @@
     {
       "path": "shermo-analyze-vibrational-thermochemistry",
       "papers": [
-        "10.1021/acs.orglett.5c03172"
-      ]
-    },
-    {
-      "path": "shermo-calculate-qrrho-free-energies",
-      "papers": [
+        "10.1021/acs.orglett.5c03172",
         "10.1038/s41467-024-48936-4"
       ]
     },
@@ -626,15 +853,23 @@
       ]
     },
     {
-      "path": "spartan-compare-diastereomer-relative-energies",
+      "path": "spartan-sample-conformer-ensembles",
       "papers": [
-        "10.1021/acs.jmedchem.0c01464"
+        "10.1021/acs.jmedchem.0c01464",
+        "10.1021/acs.joc.2c02476",
+        "10.1021/jacs.2c09360"
       ]
     },
     {
-      "path": "spartan-screen-constrained-conformers",
+      "path": "spartan-scan-torsional-energies",
       "papers": [
-        "10.1021/acs.joc.2c02476"
+        "10.1039/d1nj01458g"
+      ]
+    },
+    {
+      "path": "spectragryph-characterize-ftir-spectra",
+      "papers": [
+        "10.1021/acs.joc.5c00781"
       ]
     },
     {

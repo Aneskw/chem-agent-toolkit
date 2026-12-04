@@ -16,7 +16,7 @@ and *load* it into Python in whatever format you need. It is deliberately scoped
 to reading data — it does **not** create or upload datasets, and it does **not**
 train models.
 
-- **To train a GNN** on a dataset you loaded here → use the **`mol-gnn`** skill
+- **To train a GNN** on a dataset you loaded here → use the **`molecular-property-gnn`** skill
   (it covers featurizing your own SMILES CSV and the full training loop). This
   skill stops at "you have the data in memory / on disk".
 - **Package naming (important):** install `chem_mat_database` from PyPI, but
@@ -153,7 +153,7 @@ data_list = pyg_data_list_from_graphs(graphs)   # list[torch_geometric.data.Data
 
 For JAX: `from chem_mat_data.main import jraph_from_graph,
 jraph_implicit_batch_from_graphs`. Handing the `data_list` to a training loop is
-the **`mol-gnn`** skill's job — don't reimplement training here.
+the **`molecular-property-gnn`** skill's job — don't reimplement training here.
 
 ## 5 · Large datasets — stream instead of loading all at once
 
@@ -254,7 +254,7 @@ normally never touch this.
   this.
 - [`references/graph-format.md`](references/graph-format.md) — the graph-dict
   schema and PyG/Jraph conversion in detail.
-- Sibling skill **`mol-gnn`** — training a GNN on data loaded here.
+- Sibling skill **`molecular-property-gnn`** — training a GNN on data loaded here.
 - Docs: https://the16thpythonist.github.io/chem_mat_data ·
   PyPI: https://pypi.org/project/chem_mat_database/ ·
   uv scripts: https://docs.astral.sh/uv/guides/scripts/

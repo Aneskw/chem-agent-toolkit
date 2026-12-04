@@ -11,7 +11,7 @@ Required local references and helper modules are included in this package. Run P
 
 # Meta-Analysis & Evidence Synthesis
 
-Pool quantitative results from **multiple studies** into one estimate, and judge how consistent the studies are. This is the statistical half of a systematic review (the literature-collection half is `tooluniverse-literature-deep-research`).
+Pool quantitative results from **multiple studies** into one estimate, and judge how consistent the studies are. This is the statistical half of a systematic review (the literature-collection half is `literature-deep-research`).
 
 ## When to use this
 
@@ -19,7 +19,7 @@ Pool quantitative results from **multiple studies** into one estimate, and judge
 - Synthesizing a systematic review, replicated experiments, multi-cohort GWAS, or multi-dataset associations.
 - Deciding whether studies agree (low heterogeneity) or conflict (high heterogeneity).
 
-Do NOT use it to *find* the studies — use `tooluniverse-literature-deep-research` / the literature tools for that, then bring the extracted numbers here. Before trusting any input study, consider checking it with `Crossref_check_retraction`.
+Do NOT use it to *find* the studies — use `literature-deep-research` / the literature tools for that, then bring the extracted numbers here. Before trusting any input study, consider checking it with `Crossref_check_retraction`.
 
 ## The workflow
 
@@ -114,7 +114,7 @@ The script prints a text forest plot (per-study effect, CI, weight%, and the poo
 - **Don't over-pool.** With I²>75% and clinically different studies, a single number can mislead — describe the variation instead.
 
 ## Related skills
-- `tooluniverse-literature-deep-research` — find and grade the studies to feed in.
+- `literature-deep-research` — find and grade the studies to feed in.
 - `tooluniverse-statistical-modeling` — single-study regression, Cox, ORs (see `references/shared/skills/tooluniverse-statistical-modeling/references/cox_regression.md` for HR extraction).
 - `tooluniverse-gwas-study-explorer` / `tooluniverse-gwas-finemapping` — GWAS-specific multi-cohort analysis.
 

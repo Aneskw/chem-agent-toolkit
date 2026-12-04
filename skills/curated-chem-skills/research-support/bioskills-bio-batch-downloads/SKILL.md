@@ -316,3 +316,6 @@ Never exceed 4 concurrent workers with an API key, or 1 without. Above that NCBI
 Adapted from [GPTomics/bioSkills](https://github.com/GPTomics/bioSkills/blob/d91ed3d563019e649dc854c56ccd62551359488a/database-access/batch-downloads/SKILL.md) at `d91ed3d563019e649dc854c56ccd62551359488a`. Local changes cover package paths, required support files, and the selected workflow scope.
 
 Upstream terms: [LICENSE](LICENSE).
+
+
+Consolidated source record: [SOURCES.md](SOURCES.md).

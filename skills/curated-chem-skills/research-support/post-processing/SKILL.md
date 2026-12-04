@@ -215,12 +215,11 @@ python scripts/derived_quantities.py \
     --threshold 0.5 \
     --json
 
-# Compute flux through boundary
+# Integrate concentration over the domain
 python scripts/derived_quantities.py \
     --input results/field_0100.json \
-    --quantity boundary_flux \
+    --quantity integral \
     --field concentration \
-    --boundary "x=0" \
     --json
 ```
 

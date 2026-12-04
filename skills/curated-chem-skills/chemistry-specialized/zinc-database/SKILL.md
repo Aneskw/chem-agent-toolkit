@@ -26,7 +26,7 @@ Three things about ZINC22/CartBlanche that change how you use this skill:
 - Checking whether a hit compound is purchasable and from which catalogs before ordering
 - Assembling a SMILES/ZINC-ID set to feed into a docking campaign
 - For property-filtered library building, combine SMILES/tranche retrieval here with local RDKit filtering (`rdkit-cheminformatics`)
-- For known drug bioactivity data use `chembl-database-bioactivity`; for approved drug structures use `drugbank-database-access`
+- For known drug bioactivity data use `chembl`; for approved drug structures use `drugbank-database-access`
 
 ## Prerequisites
 
@@ -399,7 +399,7 @@ print(df[["mw", "logp"]].describe())
 
 - `rdkit-cheminformatics` — Compute properties and apply PAINS/Brenk filters on retrieved ZINC compounds (required for property filtering here)
 - `autodock-vina-docking` — Use exported ZINC SMILES/SDF files for molecular docking campaigns
-- `chembl-database-bioactivity` — Bioactivity data for compounds identified in ZINC virtual screens
+- `chembl` — Bioactivity data for compounds identified in ZINC virtual screens
 - `drugbank-database-access` — Approved-drug structures and annotations
 
 ## References

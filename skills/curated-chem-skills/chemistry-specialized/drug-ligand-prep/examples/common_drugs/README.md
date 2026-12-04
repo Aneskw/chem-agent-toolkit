@@ -12,14 +12,12 @@ This example demonstrates ligand preparation for three well-known drug molecules
 
 ## How to run
 
-To reproduce the results, run the following command from the project root:
+Run from this skill package directory. Conformer search settings are selected by the script from the molecule flexibility:
 
 ```bash
 scripts/_vendor/venv/run cpu python scripts/prepare_ligand.py \
   --smiles_file examples/common_drugs/compounds.smi \
-  --output_dir examples/common_drugs/output \
-  --num_confs 50 \
-  --prune_rms 0.5
+  --output_dir examples/common_drugs/output
 ```
 
 ## With protonation state enumeration
@@ -30,7 +28,6 @@ Aspirin and ibuprofen both have a carboxylic acid that can be ionized at physiol
 scripts/_vendor/venv/run cpu python scripts/prepare_ligand.py \
   --smiles_file examples/common_drugs/compounds.smi \
   --output_dir ligand_prep/common_drugs_states \
-  --num_confs 50 \
   --enumerate_protomers \
   --ph_min 6.8 \
   --ph_max 7.4

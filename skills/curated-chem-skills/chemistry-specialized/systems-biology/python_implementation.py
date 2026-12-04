@@ -65,10 +65,7 @@ def systems_biology_pipeline(
 
         # Enrichr analysis
         try:
-            result = tu.tools.enrichr_gene_enrichment_analysis(
-                gene_list=gene_list,
-                library="KEGG_2021_Human"
-            )
+            result = tu.tools.enrichr_gene_enrichment_analysis(gene_list=gene_list, libs=['KEGG_2021_Human'])
             if isinstance(result, dict) and result.get('status') == 'success':
                 enrichment_data = result.get('data', [])
                 if enrichment_data:
@@ -99,7 +96,7 @@ def systems_biology_pipeline(
 
         # Reactome pathways
         try:
-            result = tu.tools.Reactome_map_uniprot_to_pathways(id=protein_id)
+            result = tu.tools.Reactome_map_uniprot_to_pathways(uniprot_id=protein_id)
             if isinstance(result, list) and len(result) > 0:
                 report.append(f"\n### Reactome Pathways ({len(result)} pathways)\n")
                 report.append("\n| Pathway Name | Pathway ID | Species |\n")
@@ -178,21 +175,18 @@ def systems_biology_pipeline(
 
         # Pathway Commons
         try:
-            result = tu.tools.pc_search_pathways(
-                action="search_pathways",
-                keyword=pathway_keyword,
-                limit=15
-            )
-            if isinstance(result, dict) and 'total_hits' in result:
-                total = result.get('total_hits', 0)
-                pc_pathways = result.get('pathways', [])
+            result = tu.tools.PathwayCommons_search(query=pathway_keyword, type="Pathway", page=0)
+            if isinstance(result, dict):
+                metadata = result.get('metadata', {})
+                total = metadata.get('total_hits', 0)
+                pc_pathways = result.get('data', [])
                 if pc_pathways:
                     report.append(f"\n### Pathway Commons ({total} total hits, showing {len(pc_pathways)})\n")
                     report.append("\n| Pathway Name | Data Source |\n")
                     report.append("|--------------|-------------|\n")
-                    for pw in pc_pathways:
+                    for pw in pc_pathways[:15]:
                         name = pw.get('name', 'N/A')
-                        source = ', '.join(pw.get('source', []))
+                        source = ', '.join(pw.get('data_source', []))
                         report.append(f"| {name} | {source} |\n")
                 else:
                     report.append("\n*No Pathway Commons results found.*\n")

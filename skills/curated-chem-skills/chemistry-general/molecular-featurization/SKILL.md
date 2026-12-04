@@ -1,6 +1,6 @@
 ---
 name: molecular-featurization
-description: 'This skill covers molecular featurization for chemistry and molecular machine learning: parsing SMILES, SMARTS, InChI, SDF, and MOL2-like records; RDKit sanitization and standardization; fingerprints such as Morgan/ECFP, MACCS, atom-pair, torsion, pharmacophore, and topological fingerprints; physicochemical descriptors; 2D versus 3D descriptors; conformer-dependent features; descriptor scaling, missing values, and leakage-aware feature selection.'
+description: "Choose, compute and validate molecular descriptors and fingerprints for chemical datasets and predictive models. Covers representation choice, feature preprocessing and leakage checks, with a CLI for exporting RDKit descriptors and fingerprints."
 domain: cheminformatics
 maturity: draft
 tools:
@@ -605,8 +605,18 @@ def label_fingerprint_domain(
 6. Bemis, G. W., & Murcko, M. A. (1996). *The properties of known drugs. 1. Molecular frameworks.* Journal of Medicinal Chemistry, 39, 2887-2893. https://doi.org/10.1021/jm9602928
 
 
+## Additional workflows
+
+Use the primary instructions above for the default workflow. Read only the additional workflow needed for the task. Run its commands from its own directory.
+
+- [Feature Export](modes/feature-export/WORKFLOW.md): Use the existing CLI to export configured RDKit molecular features; use the primary workflow for feature choice and leakage-aware preprocessing.
+
+
 ## Source
 
 Adapted from [SFETNI/Deep-Matter-Chem-Skills](https://github.com/SFETNI/Deep-Matter-Chem-Skills/blob/0a3ad100a791b8e34facb423e4514a1ba4bd027f/skills/cheminformatics/molecular-featurization/SKILL.md) at `0a3ad100a791b8e34facb423e4514a1ba4bd027f`. Local changes cover package paths, required support files, and the selected workflow scope.
 
 Upstream terms: [LICENSE](LICENSE).
+
+
+Consolidated source record: [SOURCES.md](SOURCES.md).

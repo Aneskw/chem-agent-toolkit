@@ -482,3 +482,6 @@ PDBFixer and OpenFF examples, installation requirements and current release deta
 Adapted from [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills/blob/c21d13b3cc2894680229ba9959a53281acb9200e/skills/molecular-dynamics/SKILL.md) at `c21d13b3cc2894680229ba9959a53281acb9200e`. Local changes cover package paths, required support files, and the selected workflow scope.
 
 Upstream terms: [LICENSE.md](LICENSE.md).
+
+
+Consolidated source record: [SOURCES.md](SOURCES.md).

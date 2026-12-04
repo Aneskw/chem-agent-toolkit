@@ -80,7 +80,7 @@ def detect_analog_series(df, smiles_col='smiles', min_size=3):
     summary = pd.DataFrame([
         {'scaffold': scaff, 'n_members': len(cmpds)}
         for scaff, cmpds in series.items()
-    ]).sort_values('n_members', ascending=False)
+    ], columns=['scaffold', 'n_members']).sort_values('n_members', ascending=False)
     return series, summary
 
 

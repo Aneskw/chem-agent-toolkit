@@ -74,7 +74,7 @@ For non-standard needs (constrained plateaus, weighting, plotting), `scripts/fit
 
 ## Related skills
 - `tooluniverse-image-analysis` — dose-response on image-derived measurements (.tif, colony, fluorescence).
-- `tooluniverse-gpcr-structural-pharmacology` / `tooluniverse-network-pharmacology` — receptor pharmacology context.
+- `tooluniverse-gpcr-structural-pharmacology` / `network-pharmacology` — receptor pharmacology context.
 - `tooluniverse-statistical-modeling` — general regression, EC50 via spline, power analysis.
 
 

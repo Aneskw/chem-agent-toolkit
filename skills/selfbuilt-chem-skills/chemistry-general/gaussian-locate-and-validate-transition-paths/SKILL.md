@@ -1,111 +1,124 @@
 ---
 name: gaussian-locate-and-validate-transition-paths
-description: Locate and verify a transition structure in Gaussian 16, then trace both intrinsic reaction coordinate directions from prepared reactant/product structures or a plausible TS guess and a selected electronic-structure model.
+description: Locate and verify Gaussian transition structures from matched endpoints or a TS guess, then follow
+  IRC paths and characterize the connected minima.
 ---
 
-# Gaussian transition-state search and reaction-path tracing
+# Gaussian transition structures and reaction-path connectivity
 
-## Prepare the environment and structures
+Use Gaussian 16 Rev. C.02 to connect a candidate first-order saddle point to structures on either side. Choose the search from the available structures, verify its vibrational mode, and follow both IRC branches before assigning connectivity.
 
-Use licensed **Gaussian 16 Rev. C.02**, with its AVX2 Linux binary on a platform listed in the [official platform table](https://gaussian.com/g16/g16_plat.pdf), such as Red Hat Enterprise Linux 8.3. Obtain Gaussian and follow its [official installation entry](https://gaussian.com/techsupport#install). The commands below use a Bourne-compatible Linux shell and a single host. Initialize the installed environment as described in [Running Gaussian](https://gaussian.com/running/):
+## Environment and prepared inputs
 
+Use an independently licensed installation on a vendor-listed Linux x86_64 AVX2 host (for example, Red Hat Enterprise Linux 8.3). Obtain software and installation assistance through [Gaussian support](https://gaussian.com/techsupport/); follow the official [UNIX binary installation instructions](https://gaussian.com/g16/g16bin_install.pdf) and [platform matrix](https://gaussian.com/g16/g16_plat.pdf). Installation and license access are external prerequisites. These examples use a single host with CPU execution; GPUs and network parallelism are unnecessary.
+
+In a Bourne-compatible Linux shell, initialize the installed environment as documented, replacing the paths:
 ```sh
-export g16root=/site/path/containing-g16
+export g16root=/opt
 . "$g16root/g16/bsd/g16.profile"
-export GAUSS_SCRDIR=/existing/writable/scratch
+export GAUSS_SCRDIR=/scratch/your-existing-writable-directory
 ```
+Here the executable installation is /opt/g16. Use a persistent calculation directory as cwd for all commands below. Relative checkpoint paths resolve there. Select memory and shared processors to fit the allocation.
 
-Replace the paths with the installation parent and an available scratch directory. Work in a dedicated calculation directory; input, log and named checkpoint paths below are relative to it. Choose fresh output names: shell redirection replaces existing logs, and Gaussian updates named checkpoints. Allocate memory and cores within the host or scheduler allocation.
+Prepare these inputs before starting:
 
-Supply:
+| Input | Required meaning |
+| --- | --- |
+| Coordinates | Gaussian molecule specifications; examples use Cartesian coordinates in angstroms. Endpoint structures must contain the same atoms in the same order, including hydrogens and fragments. Establish atom correspondence before writing QST input. |
+| Charge and multiplicity | One consistent electronic system for all structures and calculations. |
+| Model chemistry | Supplied method, basis/ECP, solvent model, electronic state, isotope choices and numerical settings. Retain these through optimization, frequencies, IRC and endpoint characterization. |
+| Starting information | Reactant/product pair, optional TS estimate, standalone TS estimate, or a verified TS checkpoint with its calculation provenance and frequency log. |
 
-- Reactant and product geometries with the **same atoms in identical order**, charge and spin multiplicity; use chemically prepared structures for the proposed elementary step. Alternatively supply a plausible TS geometry.
-- A selected method, basis/ECP, electronic state and any solvent model. Preserve these across optimization, frequency analysis and IRC. The illustrative `HF/6-31G(d)` route below is a syntax example for a compatible system; replace it throughout with the selected model and include any required basis/ECP input sections.
-- Cartesian coordinate rows `Element x y z`, in angstroms for these default input templates. Keep the atom mapping through every handoff. The shown `0 1` means neutral singlet; replace it consistently when needed.
+Model selection and preparation of chemically plausible structures are external scientific inputs. The workflow searches the supplied potential-energy surface; it does not establish global minima or exhaustive reaction-path coverage. For custom basis/ECP or solvent input sections, preserve the supplied definitions at every new job; consult [Gen](https://gaussian.com/gen/) and [SCRF](https://gaussian.com/scrf/) for keyword-dependent extra sections. Checkpoint geometry retrieval alone does not specify the model chemistry.
 
-These searches refine a proposed reaction, so a converged structure alone does not identify its chemical connectivity.
+## Choose the search
 
-## Search and compute frequencies
+| Available starting data | Route choice |
+| --- | --- |
+| Matched reactant and product | `Opt=QST2` |
+| Matched endpoints plus TS estimate | `Opt=QST3` |
+| Standalone TS estimate | `Opt=(TS,CalcFC)` |
+| Verified TS checkpoint | Enter at IRC preparation only if the geometry, same-level frequency result, intended mode and model provenance are established. |
 
-Create `ts.gjf` from this template. Replace each bracketed coordinate block with all coordinate rows; retain blank-line separators and a final blank line:
+For QST2/QST3, read [endpoint search layouts](references/endpoint-searches.md). Each structure has its own title and charge/multiplicity section; the order is reactant, product, then TS estimate for QST3. Do not add `TS` to either QST route. All searches feed the common frequency and IRC steps below.
+
+## Search and characterize the transition mode
+
+The following is a complete illustrative standalone input, `ts.gjf`, for a planar ammonia inversion guess. Coordinates, HF/6-31G(d), resource limits and filenames are replaceable example values; this is an input example, not a calculated result. For another reaction replace the entire molecular block and use its supplied model chemistry.
 
 ```text
-%Chk=ts.chk
 %Mem=4GB
 %NProcShared=4
-#p HF/6-31G(d) Opt=QST2 Freq
+%Chk=ts.chk
+#p HF/6-31G(d) Opt=(TS,CalcFC) Freq
 
-Reactant endpoint
-
-0 1
-<reactant Cartesian coordinate rows>
-
-Product endpoint
+Ammonia inversion TS guess
 
 0 1
-<product Cartesian coordinate rows in the same atom order>
+N   0.000000   0.000000   0.000000
+H   1.000000   0.000000   0.000000
+H  -0.500000   0.866025   0.000000
+H  -0.500000  -0.866025   0.000000
 
 ```
-Run:
 
+Run on the prepared Linux host:
 ```sh
 g16 < ts.gjf > ts.log
 ```
+For QST searches use their input in place of this file. Including `Freq` requests frequency analysis after optimization at the same level and leaves its force constants in the named checkpoint. Check `Optimization completed`, convergence of the reported forces/displacements, and successful job termination. A truncated or error-terminated log is not a completed characterization.
 
-`Opt` plus `Freq` performs the frequency calculation at the optimized structure with the same model. `%Chk` keeps `ts.chk` after successful completion; do not suppress its retention with `%NoSave`.
+Inspect the vibrational `Frequencies --` entries and atom-indexed displacement columns. Gaussian flags imaginary frequencies with negative values, in cm⁻¹. A first-order TS has one imaginary vibrational mode after translations and rotations are removed. Inspect its displacement pattern against the intended transformation: the inversion example should involve pyramidal inversion; a bond-changing reaction requires the corresponding atomic motion. A converged saddle with an unrelated mode is a different candidate.
 
-Search alternatives from the [Opt manual](https://gaussian.com/opt/):
+Do not count the raw `Low frequencies ---` list as the vibrational mode list: it includes rotational/translational contributions. Unexpected near-zero or extra imaginary modes require checking stationary-point convergence, displacement character and numerical accuracy. Tighten the optimization and, for DFT, use an adequately accurate integration grid consistently in the optimization and frequency calculation before reclassifying a marginal result. There is no universal frequency-magnitude cutoff that proves a mode is numerical noise.
 
-| Starting input | Change to the template |
-| --- | --- |
-| Endpoints plus a TS guess | Use `Opt=QST3`; append a third title, charge/multiplicity and geometry block for the TS guess, again in identical atom order. |
-| TS guess only | Use `Opt=(TS,CalcFC)`; supply just one title and molecule block containing the guess. |
+## Preserve the Hessian and follow the IRC
 
-Never combine `TS` with `QST2` or `QST3`. Here `Opt=CalcFC` calculates the initial optimization Hessian; it does not replace frequency verification at the final geometry.
-
-Before tracing, inspect `ts.log` for completed optimization (`Optimization completed.` / `Stationary point found.`) and a completed frequency stage. Read the final vibrational `Frequencies --` table in cm^-1 and its normal-mode displacement vectors. A first-order saddle should have one imaginary vibrational mode, printed as a negative frequency, and that mode must describe the intended bond rearrangement. Inspect the vectors directly or animate them in a Gaussian-compatible viewer.
-
-Zero imaginary modes, additional imaginary modes, or a mode describing another motion require reassessing the structure/search. Do not count the preliminary near-zero rotation/translation frequencies as reaction modes. If near-zero modes make classification ambiguous, inspect convergence and refine the optimization before repeating same-model frequencies; `Opt=(QST2,Tight)` (or the corresponding search alternative) and `Int=UltraFine` for DFT are documented refinement options. See [Freq](https://gaussian.com/freq/) and the [vibrational-analysis notes, sections 2.1 and 4](https://gaussian.com/wp-content/uploads/dl/vib.pdf).
-
-## Trace the verified transition structure
-
-Copy the **final optimized TS Cartesian geometry**, rather than an endpoint or an intermediate optimization geometry, from `ts.log` into `irc.gjf`. Keep charge, multiplicity, atom order and the selected model. This normal path recomputes the initial Hessian:
-
+After the TS and intended mode pass inspection, preserve `ts.chk`. Copy it to a new working checkpoint so the IRC cannot overwrite the frequency artifact:
+```sh
+cp ts.chk irc.chk
+```
+Write `irc.gjf`:
 ```text
-%Chk=irc.chk
 %Mem=4GB
 %NProcShared=4
-#p HF/6-31G(d) IRC=(CalcFC,MaxPoints=30,StepSize=10,Report=Cartesians)
-
-IRC from verified transition structure
-
-0 1
-<final verified TS Cartesian coordinate rows>
+%Chk=irc.chk
+#p HF/6-31G(d) Geom=AllCheck IRC=(RCFC,MaxPoints=30,StepSize=10,Report=Cartesians)
 
 ```
+Use the same model as the verified TS. `Geom=AllCheck` reads geometry, title, charge and multiplicity from the checkpoint: omit those input sections. Keep the blank line ending the route. Include any additional sections that your other route keywords require.
+
+`RCFC` reads Cartesian force constants from the preceding frequency calculation. An optimization-only checkpoint does not supply this frequency Hessian. If the verified TS geometry is available but usable force constants are absent, replace `RCFC` with `CalcFC` to compute the initial Hessian. This replacement does not replace frequency verification. If only coordinates are supplied, first run a same-level `Freq` job at that verified stationary geometry with a named checkpoint, then follow the normal handoff.
 
 ```sh
 g16 < irc.gjf > irc.log
 ```
-The selected model must support the force-constant calculation used here; the normal example uses analytic HF second derivatives. For methods lacking analytic second derivatives or ONIOM(MO:MM), consult the [IRC manual's algorithm and availability sections](https://gaussian.com/irc/) before adapting this route.
 
-| IRC control | Meaning |
-| --- | --- |
-| `CalcFC` | Compute force constants at the initial TS. An initial-Hessian option is required. |
-| `RCFC` alternative | Read Cartesian force constants from the preceding **frequency** checkpoint. Before running, copy `ts.chk` to a fresh `irc.chk` with `cp ts.chk irc.chk`, then replace `CalcFC` with `RCFC` in the same template. Keep the unchanged verified TS geometry and model; an optimization Hessian alone is insufficient for this handoff. The copy preserves `ts.chk` while IRC updates `irc.chk`. |
-| Direction | Both directions are followed by default. `Forward` or `Reverse` limits the run to one. Labels follow the transition-vector phase, not a guaranteed reactant/product assignment. |
-| `MaxPoints=30` | Example limit of 30 points **per direction**; default is 10. Reaching a point limit does not prove arrival at a minimum. |
-| `StepSize=10` | Example uses the default, 0.10 Bohr: positive N is in 0.01 Bohr units. Negative N instead uses 0.01 amu^(1/2) Bohr units with magnitude abs(N). |
-| Coordinates | Mass-weighted Cartesian path coordinates are the default. `Report=Cartesians` requests all Cartesian coordinates; default output otherwise reports energies and reaction coordinate only. |
+The default follows both directions in mass-weighted Cartesian coordinates, using the HPC integrator for most supported methods. The example requests up to 30 points **per direction**; the default is 10. `StepSize=10` means 0.10 Bohr; negative N specifies units of 0.01 amu½·Bohr instead. These are path-integration settings, not a guarantee of reaching minima. `Report=Cartesians` makes geometric reporting explicit; the ordinary default summary reports only energies and reaction coordinate.
 
-The point limit, memory and core counts are example choices, not system-independent requirements.
+For methods without analytic second derivatives, Gaussian requires explicit `GradientOnly` and normally uses EulerPC. Check [IRC method availability and options](https://gaussian.com/irc/) before using such a supplied model. Retain its required initial-Hessian treatment; do not silently change the electronic method to fit the example.
 
-## Read and interpret the path
+## Establish what the path connects
 
-In `irc.log`, locate `Reaction path calculation complete.` and `Summary of reaction path following`. The summary reports energies relative to the TS, whose energy and reaction coordinate are both zero. Inspect the requested Cartesian reports along both branches to track forming/breaking bonds and identify their chemical direction. Retain `ts.gjf`, `ts.log`, the verified frequency checkpoint `ts.chk`, `irc.gjf`, `irc.log` and the evolving path checkpoint `irc.chk`.
+Read `Reaction path calculation complete` and `Summary of reaction path following` in `irc.log`, together with each branch's termination/convergence messages and path geometries. The summary energies are relative to the TS (in hartree); the TS row has zero relative energy and reaction coordinate. Forward and reverse are defined by the transition-vector phase, not by reactant/product names.
 
-Report the final geometry reached on each branch and whether it approaches the intended endpoint. A finite IRC segment may stop before a minimum; if endpoint identity remains unclear, extend the path (`IRC=Restart` is documented for continuation/additional points) or optimize the last geometries separately with the same model and verify their frequencies. Do not label an unverified branch endpoint as a minimum.
+1. Match each branch's geometries to its path points. Compare atom-matched bonding and conformation along the path with the intended structures. Retain the final geometry reached on **each** branch; do not take a single final checkpoint geometry as both endpoints.
+2. To create endpoint input, copy one complete Cartesian orientation table for the selected branch/point, using its printed units. For an angstrom orientation table, convert each row to `Element X Y Z` using the original atom correspondence; omit center-number/atomic-type columns and table headers. Do not concatenate coordinates from separate orientations or points.
+3. Optimize each extracted geometry without a TS goal, then compute same-level frequencies. For each of `end-a.gjf` and `end-b.gjf`, use the following input layout, replacing the bracketed fields. This is a layout excerpt, not a ready-to-run molecule:
+```text
+%Chk=end-a.chk
+#p HF/6-31G(d) Opt Freq
 
-If Gaussian terminates with an error, the optimization/frequency stage is incomplete, or the path stops unexpectedly, inspect the last diagnostic and the relevant stage before continuing. An absent path summary is not an empty successful connectivity result. A valid TS with a path leading elsewhere supports a different connection; revisit the proposed endpoints or TS guess.
+IRC branch A terminal structure
 
-For each terminal branch geometry, prepare a separate same-model `Opt Freq` job with its own input, log and checkpoint. Confirm optimization completion and no imaginary vibrational modes before reporting it as a minimum. Deliver the final endpoint geometries and their frequency assessments with the branch-to-species mapping.
+<charge> <multiplicity>
+<Element X Y Z for every atom of branch A, in angstroms>
+
+```
+Use the actual TS model and resource settings; use `%Chk=end-b.chk` for branch B. Run each with `g16 < end-a.gjf > end-a.log` and `g16 < end-b.gjf > end-b.log`. Verify optimization convergence and no imaginary vibrational modes, resolving numerical ambiguities as above. Compare the resulting minima to the intended endpoints. Different geometries can have the same bonding, as in an inversion or conformational path.
+
+A finite path ending at its point limit establishes only the segment traced. If it has not reached a useful basin, extend the path before claiming endpoint connectivity. Gaussian supports `IRC=Restart` to continue incomplete paths or add points; consult its [restart options](https://gaussian.com/irc/), preserve the original logs/checkpoint, and maintain the model and integration settings. A correction-step or SCF failure requires repair and continuation, not relabeling the last point as a minimum. Even with verified connected minima, one path establishes this local connection on the chosen surface, not a unique mechanism or exhaustive pathway search.
+
+Deliver `.gjf` inputs, `.log` outputs, the preserved TS frequency `.chk`, the working IRC checkpoint, and terminal-minimum inputs/logs/checkpoints when obtained. Report the model/revision, TS imaginary frequency and mode character, branch coverage/termination, atom-matched endpoint identities and minimum-verification status. If only part of this succeeds, state the verified result and remaining gap. The summary is an electronic-energy path; it is not a free-energy profile or experimental kinetic evidence.
+
+Use the complete supplied model chemistry in place of the illustrative HF model. QST2/QST3 endpoint preparation and direct TS guesses are alternative entry routes. Validating a TS does not by itself provide comparable free-energy barriers; those require explicit species references and thermochemistry.

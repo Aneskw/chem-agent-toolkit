@@ -176,3 +176,6 @@ journal, not that a compound is inactive.
 Adapted from [K-Dense-AI/drug-discovery-agent-skills](https://github.com/K-Dense-AI/drug-discovery-agent-skills/blob/d6b040531874bd9cfae5571ef7216246582a560c/skills/chembl/SKILL.md) at `d6b040531874bd9cfae5571ef7216246582a560c`. Local changes cover package paths, required support files, and the selected workflow scope.
 
 Upstream terms: [LICENSE.md](LICENSE.md).
+
+
+Consolidated source record: [SOURCES.md](SOURCES.md).

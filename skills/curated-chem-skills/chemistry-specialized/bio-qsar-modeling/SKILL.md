@@ -366,3 +366,6 @@ Adapted from [PKU-YuanGroup/OpenAI4S](https://github.com/PKU-YuanGroup/OpenAI4S/
 Upstream terms: [LICENSE](LICENSE).
 
 bioSkills material is derived from [GPTomics/bioSkills](https://github.com/GPTomics/bioSkills); its MIT terms are retained in [LICENSE-bioskills](LICENSE-bioskills).
+
+
+Consolidated source record: [SOURCES.md](SOURCES.md).

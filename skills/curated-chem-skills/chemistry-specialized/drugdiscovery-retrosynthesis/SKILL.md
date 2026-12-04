@@ -1,6 +1,6 @@
 ---
 name: drugdiscovery-retrosynthesis
-description: Plan synthetic routes and judge whether a proposed molecule can actually be made, using AiZynthFinder's Monte-Carlo tree search over template-derived reactions and a purchasable building-block stock. Use this skill to configure expansion and filter policies, choose a stock file, run route search over a candidate set, and read the returned trees — solved fraction, route depth, and which building blocks a route bottoms out in. Also trigger on AiZynthFinder, retrosynthetic tree search, synthetic accessibility, SAscore, RAscore, building-block stock, reaction template, or route scoring.
+description: "Configure and inspect AiZynthFinder retrosynthetic searches using explicit policy models, stocks and search budgets. Includes configuration and route-quality helpers, plus a target-list batch runner."
 license: MIT
 allowed-tools: Read Write Edit Bash
 compatibility: Requires Python 3.10+. The bundled scripts write AiZynthFinder YAML configuration and parse its route JSON using only the standard library. Running a search needs aizynthfinder 4.4+ (pip, Python >=3.10 and <3.13, MIT) plus its downloaded policy models and a stock file; CPU is sufficient, though a GPU speeds up the expansion policy.
@@ -154,8 +154,18 @@ is worse than 60% at three. State the time and depth limits, since unsolved is p
 about them. And say plainly that a proposed route is a hypothesis no chemist has yet reviewed.
 
 
+## Additional workflows
+
+Use the primary instructions above for the default workflow. Read only the additional workflow needed for the task. Run its commands from its own directory.
+
+- [Aizynth Batch](modes/aizynth-batch/WORKFLOW.md): Use the existing target-list batch runner; use the primary helpers for AiZynthFinder configuration and route-quality reports.
+
+
 ## Source
 
 Adapted from [K-Dense-AI/drug-discovery-agent-skills](https://github.com/K-Dense-AI/drug-discovery-agent-skills/blob/d6b040531874bd9cfae5571ef7216246582a560c/skills/retrosynthesis/SKILL.md) at `d6b040531874bd9cfae5571ef7216246582a560c`. Local changes cover package paths, required support files, and the selected workflow scope.
 
 Upstream terms: [LICENSE.md](LICENSE.md).
+
+
+Consolidated source record: [SOURCES.md](SOURCES.md).

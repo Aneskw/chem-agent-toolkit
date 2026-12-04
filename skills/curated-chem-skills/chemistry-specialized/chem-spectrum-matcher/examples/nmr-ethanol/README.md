@@ -9,7 +9,7 @@ The same workflow applies to IR: replace `--modality nmr_1h` with `--modality ir
 ## Step 1 — Predict 1H NMR Reference Spectrum
 
 ```bash
-scripts/_vendor/venv/run cpu python skills/chem-nmr-predict/scripts/predict_nmr.py \
+scripts/_vendor/venv/run cpu python scripts/_vendor/skills/chem-nmr-predict/scripts/predict_nmr.py \
   --smiles "CCO" \
   --names "ethanol" \
   --field_mhz 400 \
@@ -88,7 +88,7 @@ SPINUS correctly predicts the CH₂/CH₃ chemical shift separation and the trip
 To match against IR instead of NMR, fetch references from NIST WebBook and register them:
 
 ```bash
-scripts/_vendor/venv/run cpu python skills/chem-db-spectra/scripts/query_spectra.py C2H6O research/ir_refs/ --type IR
+scripts/_vendor/venv/run cpu python scripts/_vendor/skills/chem-db-spectra/scripts/query_spectra.py C2H6O research/ir_refs/ --type IR
 
 scripts/_vendor/venv/run cpu python scripts/register_spectrum.py \
   --source_dir research/ir_refs/ \

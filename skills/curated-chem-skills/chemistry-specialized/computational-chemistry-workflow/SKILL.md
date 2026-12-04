@@ -48,7 +48,7 @@ Basis-set completeness is equally important as method choice. A hybrid DFT calcu
 
 DFT dispersion corrections (D3BJ, D4) are not optional for conformational energies, non-covalent interactions, adsorption, or molecular crystals. [EXPERT REVIEW NEEDED: the best dispersion correction and functional combination is system-dependent; D3BJ and D4 perform differently across interaction types and functional families.]
 
-Thermochemistry requires Gibbs free energies, not electronic energies. At 298.15 K and 1 atm, the Gibbs free energy correction (G − E_elec) is typically −10 to −30 kcal/mol from ZPE, thermal enthalpy, and entropy. Comparing electronic energies directly to experimental ΔG values introduces errors of 5–20 kcal/mol from entropy alone.
+For Gibbs free energies, combine the electronic energy, ZPE, thermal enthalpy correction and entropy at the stated temperature and pressure: G = E_elec + ZPE + ΔH_thermal − TS. Compute these terms for each molecule and compare consistent reaction differences; the absolute correction depends on molecular size and vibrational modes.
 
 ## When to Use This Skill
 
@@ -107,7 +107,7 @@ A well-optimized geometry must satisfy:
 A frequency calculation at the optimized geometry serves three purposes:
 
 1. **Verification**: zero imaginary frequencies confirms a true minimum; exactly one imaginary frequency at a stationary point confirms a transition state
-2. **Zero-point energy (ZPE)**: E_ZPE = ½Σ_i ħω_i; typically +1 to +5 kcal/mol for organic molecules
+2. **Zero-point energy (ZPE)**: E_ZPE = ½Σ_i ħω_i; sum the vibrational-mode contributions for the molecule
 3. **Thermochemistry**: H(T) and G(T) at temperature T from the harmonic oscillator–rigid rotor–ideal gas partition function (RRHO)
 
 Standard-state correction: gas-phase QC at 1 atm gives G°(gas). For solution-phase comparison to 1 M reference state, the Ben-Naim correction applies:
@@ -272,19 +272,37 @@ def parse_orca_thermo(outfile: str) -> dict:
         if m:
             results[key] = float(m.group(1))   # Hartree
 
-    imag = [float(x) for x in re.findall(r"(-\d+\.\d+)\s+cm\*\*-1", text)]
-    results["n_imaginary"] = len(imag)
+    atom_count = re.search(r"Number of atoms\s*(?:\.\.\.)?\s*(\d+)", text)
+    section = re.search(r"VIBRATIONAL FREQUENCIES(.*?)(?=^\s*(?:NORMAL MODES|IR SPECTRUM|THERMOCHEMISTRY)|\Z)", text, re.S | re.M)
+    frequencies = {}
+    if section:
+        frequencies = {int(i): float(value) for i, value in re.findall(
+            r"^\s*(\d+):\s*(-?\d+(?:\.\d+)?)\s+cm(?:\*\*|\^)-1", section.group(1), re.M)}
+    expected = 3 * int(atom_count.group(1)) if atom_count else None
+    results["frequency_table_complete"] = (expected is not None and set(frequencies) == set(range(expected)))
+    results["normal_termination"] = "ORCA TERMINATED NORMALLY" in text
+    results["optimization_converged"] = "THE OPTIMIZATION HAS CONVERGED" in text
+    imag = [value for value in frequencies.values() if value < 0]
+    results["n_imaginary"] = len(imag) if frequencies else None
     results["imaginary_freqs_cm"] = imag
+    results["minimum_checks_passed"] = (results["frequency_table_complete"]
+                                        and results["normal_termination"]
+                                        and results["optimization_converged"]
+                                        and results["n_imaginary"] == 0)
     return results
 
 thermo = parse_orca_thermo("opt_freq.out")
-if thermo["n_imaginary"] > 0:
+if not (thermo["frequency_table_complete"] and thermo["normal_termination"] and thermo["optimization_converged"]):
+    print("Validation incomplete: check the full frequency table, geometry convergence and normal termination.")
+elif thermo["n_imaginary"] > 0:
     print(f"WARNING: {thermo['n_imaginary']} imaginary frequencies "
           f"{thermo['imaginary_freqs_cm']} cm⁻¹ — NOT a true minimum.")
     print("Re-optimize: displace along imaginary mode, or check for symmetry constraint.")
 else:
     hartree_to_kcal = 627.5095
-    zpe_kcal = thermo.get("ZPE", 0.0) * hartree_to_kcal
+    if "ZPE" not in thermo or "G" not in thermo:
+        raise ValueError("Thermochemistry output is missing ZPE or Gibbs free energy")
+    zpe_kcal = thermo["ZPE"] * hartree_to_kcal
     print(f"Minimum confirmed.  G = {thermo['G']:.6f} Eh")
     print(f"ZPE correction:     {zpe_kcal:.2f} kcal/mol")
 ```

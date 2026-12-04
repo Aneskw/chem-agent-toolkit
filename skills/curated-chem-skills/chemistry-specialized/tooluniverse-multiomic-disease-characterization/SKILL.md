@@ -39,11 +39,11 @@ Apply when users:
 
 **NOT for** (use other skills instead):
 - Single gene/target validation -> Use `tooluniverse-drug-target-validation`
-- Drug safety profiling -> Use `tooluniverse-adverse-event-detection`
+- Drug safety profiling -> Use `adverse-event-detection`
 - General disease overview -> Use `tooluniverse-disease-research`
 - Variant interpretation -> Use `tooluniverse-variant-interpretation`
 - GWAS-specific analysis -> Use `tooluniverse-gwas-*` skills
-- Pathway-only analysis -> Use `tooluniverse-systems-biology`
+- Pathway-only analysis -> Use `systems-biology`
 
 ---
 

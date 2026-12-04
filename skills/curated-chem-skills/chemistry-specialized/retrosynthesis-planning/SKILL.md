@@ -1,6 +1,6 @@
 ---
 name: retrosynthesis-planning
-description: Search multi-step retrosynthesis routes from a target to stock with AiZynthFinder, then audit and rank route trees. Use for recursive planning, not mapping, forward prediction, conditions, or yield.
+description: "Multi-backend route search and evidence/model-comparison workflow, including Syntheseus; broader than the AiZynthFinder runner."
 metadata:
   origin: openai4s
   category: chemistry

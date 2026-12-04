@@ -1,43 +1,39 @@
 ---
 name: sobmecp-search-spin-crossing-geometries
-description: Search minimum-energy crossing geometries between two electronic spin states with sobMECP and Gaussian, starting from a crossing-region geometry and specified electronic states.
+description: Locate a local minimum-energy crossing geometry between supplied different-spin DFT states using sobMECP
+  and Gaussian 16, including input preparation, checkpoint initialization and convergence assessment.
 ---
 
-# Search spin-state crossing geometries with sobMECP
+# Search for a spin-state crossing with sobMECP
 
-Use an informed starting geometry, two state definitions, and an electronic-structure method to locate a local minimum-energy crossing point (MECP). The initial geometry determines which crossing region is reached. This workflow does not discover a reaction network or compute spin-transition probabilities.
+Use this workflow when an initial geometry and two defined electronic states of different multiplicity are available. It searches their electronic potential-energy surfaces without spin-orbit coupling. It returns a local crossing candidate under the chosen model; starting geometry can select a different crossing. It does not deliver crossing rates, spin-orbit couplings or MECP free energies. Same-spin crossings and mixed TDDFT/DFT searches need another validated workflow.
 
-## Obtain and prepare the tools
+## Calculation environment
 
-Use Linux with **Gaussian 16 revision C.02**, licensed and configured so `g16` works in the working shell. Obtain Gaussian through [Gaussian, Inc.](https://gaussian.com/) or an institutional license; use the official [installation instructions](https://gaussian.com/techsupport#install) and [platform requirements](https://gaussian.com/g16/g16_plat.pdf) to select a compatible build. The C.02 AMD/Intel Linux binary requires AVX2. Configure the Gaussian environment and writable scratch using the installation instructions or the site's module setup.
+Use Linux with licensed **Gaussian 16 Rev. C.02**, on a platform supported by its [binary platform list](https://gaussian.com/g16/g16_plat.pdf), plus `gfortran`, `csh`, and standard shell tools (`awk`, `sed`, `grep`, `wc`, `cp`, `mv`). Gaussian acquisition and installation are external prerequisites: use the [official site](https://gaussian.com/) and its [installation/support entry](https://gaussian.com/techsupport/), then configure the environment following [Running Gaussian](https://gaussian.com/running/). Set `g16root`, source `$g16root/g16/bsd/g16.profile` in a Bourne shell, and set `GAUSS_SCRDIR` to a writable scratch directory. Both `g16 input-name` and redirected `g16 < input > log` must work, because upstream uses both.
 
-Download [sobMECP.zip](https://sobereva.com/soft/sobMECP.zip) from the [official guide](https://sobereva.com/286). This skill targets the archive with SHA256:
+Obtain the unversioned [sobMECP archive](http://sobereva.com/soft/sobMECP.zip) from the [author's guide](http://sobereva.com/286), updated 2025-10-05. This package targets the inspected distribution snapshot `37a432484d7fccc70e38e3f6665c33346bab72a069eda5cbcea1eeaf2ab961ba`; this is a snapshot identifier, **not an archive checksum**. Before using a fresh download, compare its core files with [the interface fingerprints](references/interface-fingerprints.txt). From the extracted sobMECP directory, run `sha256sum -c /path/to/this-skill/references/interface-fingerprints.txt` (replace the skill path). Compare before editing files or converting line endings. A changed download needs interface review before applying these instructions.
+
+Extract the distribution, including `temp/`, into a **dedicated calculation directory**. Work in that directory throughout. Keep the pristine distribution separately; do not run from its example-results folders. Preparation compiles the Fortran optimizer and **deletes `JOBS/`, checkpoints, Gaussian inputs/logs, `ab_initio`, `ReportFile` and `traj.xyz` in the calculation directory**. Archive an existing calculation before preparing it again.
+
+## Prepare the two surfaces
+
+Required scientific inputs are the Cartesian starting structure in ångström, its atom order, charge, multiplicities, intended electronic states, and justified DFT functional/basis/ECP and any environment settings. State preparation and the choice of starting geometry are supplied scientific decisions. Keep the composition, atom order, charge and compatible model settings consistent between surfaces; use separate checkpoints. Multiplicity alone may not distinguish alternative SCF solutions.
+
+| File in calculation cwd | Contract |
+|---|---|
+| `Input_Header_A`, `Input_Header_B` | Gaussian input before coordinates: Link 0 settings, `#n` route, blank line, title, blank line, charge/multiplicity. Include `%chk`, `force`, literal lowercase `guess(read)`. End the charge/multiplicity line with a newline but **no subsequent blank line**. |
+| `geom` | One `atomic_number x y z` row per atom, then **one blank line**. No XYZ atom-count/comment lines, element symbols or internal blank lines. |
+| `Input_Tail` | Empty for a built-in basis without extra input. For `Gen`/`GenECP`, supply the actual Gaussian basis/ECP sections; see [conditional basis input](references/basis-and-recovery.md). It is appended to both states. |
+| `extract_energy` | Copy `temp/extract_energy_SCF` here for the DFT route. It reads `SCF Done:` energies. An old `extract_energy2` overrides state B extraction: remove it for this common DFT route. |
+
+Use Linux line endings. The scripts concatenate header, geometry and tail verbatim, so the blank-line contracts matter. Do not add `Opt` or `Freq` to these force jobs: sobMECP performs the geometry updates.
+
+### Complete example: CH2 singlet–triplet crossing
+
+The following is the author's small-system input example, not a universal model choice or a promised numerical result. Replace the molecule, charge/multiplicities, theory and resources together when adapting it. In the calculation cwd, write `Input_Header_A`:
 
 ```text
-c74f6a68abb6e199eccd028df12fbcbc5e577f96cb5ee9d6f4f2ce785bd36409
-```
-
-Check the downloaded archive with `sha256sum sobMECP.zip`; if the digest differs, inspect the updated guide and scripts before using this interface. Extract a fresh copy for each search, and work inside its `sobMECP` directory. Required command-line tools are `gfortran`, `/bin/csh`, and the ordinary Linux shell utilities used by the scripts (`awk`, `sed`, `grep`, `wc`). GNU Fortran is available through the Linux distribution or [GCC's official Fortran project](https://gcc.gnu.org/fortran/). `prepare.sh` compiles the optimizer; no prebuilt optimizer is needed.
-
-**Use a dedicated working directory.** `prepare.sh` removes `*.chk`, `*.gjf`, `*.log`, `ab_initio`, `ReportFile`, `traj.xyz`, and the entire `JOBS` directory, and resets optimizer progress. Copy anything needed from a previous search elsewhere first.
-
-## Prepare the two states and geometry
-
-Required files are relative to the working directory:
-
-| File | Contract |
-| --- | --- |
-| `Input_Header_A`, `Input_Header_B` | Gaussian input before the coordinates: resource directives, a distinct `%chk` for each state, `#n` route, title, charge and multiplicity. Include `force guess(read)`. End with a newline after charge/multiplicity, without a trailing blank line. |
-| `geom` | One `atomic_number x y z` row per atom, Cartesian coordinates in angstroms; same atom order for both states. No XYZ count or comment lines. End with a blank line. |
-| `Input_Tail` | Empty for a built-in basis; for `gen`/`genECP`, supply normal Gaussian basis/ECP definitions and required blank separators after the geometry. |
-| `extract_energy` | The supplied default extracts HF/DFT SCF energies. Match this parser to the method before running. |
-
-Here is the official guide's small CH2 singlet/triplet example, adapted into file-writing commands. It illustrates the complete path; replace its geometry, method, charge, multiplicities, and resources with those chosen for the actual system. The supplied archive's root example headers have different settings, so overwrite them explicitly.
-
-Run these commands from the extracted working directory in Bash:
-
-```bash
-cat > Input_Header_A <<'EOF'
 %mem=6GB
 %nproc=4
 %chk=singlet.chk
@@ -46,76 +42,56 @@ cat > Input_Header_A <<'EOF'
 First State
 
 0 1
-EOF
-cat > Input_Header_B <<'EOF'
-%mem=6GB
-%nproc=4
-%chk=triplet.chk
-#n B3LYP/6-311G** force guess(read)
-
-Second State
-
-0 3
-EOF
-cat > geom <<'EOF'
-6   0.00000000   0.00000000   0.13397933
-1   0.00000000  -0.92611695  -0.40193800
-1  -0.00000000   0.92611695  -0.40193800
-
-EOF
-: > Input_Tail
-cp temp/extract_energy_SCF extract_energy
-cp geom geom_initial
 ```
 
-For another supported method, use the corresponding `temp/extract_energy_MP2`, `extract_energy_CIS`, or `extract_energy_TD` as `extract_energy`. If the methods differ between states, provide a second parser named `extract_energy2` for B; otherwise B reuses A's parser. Remove any stale `extract_energy2` when both states should use the same parser. Excited-state definitions and state tracking require the method-specific choices described in guide sections 2.2 and 3.4; the example above uses ground-state DFT calculations for each multiplicity.
+Write `Input_Header_B` with the same formatting and resources, but `%chk=triplet.chk`, title `Second State` and final line `0 3`. Preserve the newline after each header's final line without a blank line after it. Write `geom` with the following three rows **and a blank line after the third row**:
 
-## Initialize and search
+```text
+6   0.00000000    0.00000000    0.13397933
+1   0.00000000   -0.92611695   -0.40193800
+1  -0.00000000    0.92611695   -0.40193800
+
+```
+
+Create an empty `Input_Tail`. From a Bourne shell in the calculation directory:
 
 ```bash
+cp temp/extract_energy_SCF extract_energy
+rm -f extract_energy2
 chmod +x prepare.sh runfirst.sh sub_script temp/runMECP.sh
 ./prepare.sh
-# Confirm MECP.x was created successfully before proceeding.
+```
+
+Check that compilation succeeded and produced `MECP.x`, `ProgFile` and executable `runMECP.sh` before continuing. Preparation does not reliably stop on every failed shell command.
+
+```bash
 ./runfirst.sh
-# Inspect Job0_A.log and Job0_B.log for successful Gaussian termination.
-# Confirm singlet.chk and triplet.chk exist for the example above.
+```
+
+This creates `Job0_A.gjf/.log` and `Job0_B.gjf/.log` and initializes the two checkpoints, removing `guess(read)` only from these first generated inputs. Before starting optimization, inspect both logs for normal termination, the intended state, one usable SCF energy and a complete force block; verify both checkpoint files exist. Do not restore `guess(read)` in the first jobs or remove it from the headers. Then:
+
+```bash
 ./runMECP.sh
 ```
 
-`runfirst.sh` builds the two initial Gaussian jobs and strips `guess(read)` from these first jobs to create the checkpoints. Subsequent steps retain `guess(read)` to reuse each state's wavefunction. Check initial logs before iteration: shell completion alone does not establish that Gaussian succeeded.
+The csh driver evaluates both states at each common geometry, passes their energies/forces to `MECP.x`, updates `geom` and generates the next Gaussian inputs. It moves completed inputs/logs into `JOBS/`. Its default limit is 100 iterations. Inspect the final report even when the shell command returns successfully.
 
-The optimizer updates `geom`, `ab_initio`, and `ProgFile` during the search. Inspect the results with ordinary file tools:
+## Assess and hand off the result
 
-```bash
-tail -n 60 ReportFile
-cat ab_initio
-cat geom
-ls JOBS
-```
+Success requires the final `ReportFile` block to contain **all five YES flags** and `The MECP Optimization has CONVERGED at that geometry`. A small energy gap alone is insufficient. Default thresholds in this snapshot are:
 
-| Output | Use |
-| --- | --- |
-| `ReportFile` | Step energies, convergence checks, geometry and effective/difference/parallel gradients; require the final `CONVERGED` message and all five checks marked `YES`. |
-| `geom` | Current coordinates; the converged crossing geometry only after successful convergence. Copy it to a separately named result file. |
-| `ab_initio` | Most recently extracted A/B energies in hartree and Gaussian forces in hartree/bohr under labels saying `Gradient`. The optimizer internally reverses the force sign and converts to hartree/angstrom. |
-| `ProgFile` | Optimizer progress and history state, rather than the human-readable convergence report. |
-| `traj.xyz` | Search geometries, beginning with the initial geometry; inspect structural changes over the search. |
-| `JOBS/JobN_A.gjf`, `JOBS/JobN_B.gjf`, and matching `.log` files | Per-step inputs/outputs, including step 0 after iteration starts; inspect SCF convergence, spin and intended electronic states. |
+| Report quantity | Threshold (strictly less than) |
+|---|---:|
+| Maximum / RMS effective gradient | 0.0007 / 0.0005 Hartree/Å |
+| Maximum / RMS proposed displacement | 0.004 / 0.0025 Å |
+| Absolute state energy difference | 0.00005 Hartree |
 
-The pinned optimizer's default criteria are:
+These are optimizer tolerances, not estimates of electronic-structure accuracy. The gradients tested are the combined MECP effective gradient, not either individual surface's stationary-point gradient.
 
-| Check | Strict upper threshold |
-| --- | --- |
-| Absolute A/B energy gap | `5e-5` hartree |
-| Maximum / RMS displacement | `4e-3` / `2.5e-3` angstrom |
-| Maximum / RMS effective gradient | `7e-4` / `5e-4` hartree/angstrom |
+After convergence, `geom` is the crossing geometry in the original atom order and Å units. `ab_initio` contains state A and B electronic energies in Hartree and per-atom entries under “Gradient” labels. Those entries actually retain **Gaussian forces in Hartree/Bohr**; the Fortran code reverses their sign and converts units internally. Do not negate or rescale them before the optimizer reads them.
 
-A small energy gap alone is insufficient: the effective-gradient and displacement tests must also pass. Interpret the result as a local crossing geometry on the chosen electronic surfaces. It does not establish a global minimum on the crossing seam. Ordinary Gaussian `freq=projected` is not a generally valid route to MECP free energies; the guide's section 4 explains that boundary.
+Use `ReportFile` for the energy pair, final gap, convergence quantities and geometry history; `JOBS/JobN_A.log` and `JOBS/JobN_B.log` establish the actual electronic solutions. Inspect state character and spin diagnostics as appropriate to the supplied states: checkpoint reuse follows an SCF solution and does not guarantee the globally lowest state of that multiplicity. `traj.xyz` records evaluated geometries, beginning with the starting geometry. During a failed or interrupted search, `geom` can already contain the next proposed geometry, while `ab_initio` still belongs to the last evaluated one. Do not pair them as a converged result.
 
-## Failure and restart
+Deliver the converged `geom`, state definitions and model settings, final energies and absolute gap, final convergence block, Gaussian revision and relevant logs/checkpoints. If the calculation ends without convergence, report an unconverged search and retain the last evaluated artifacts separately from the proposed geometry. Neither an iteration limit nor file existence establishes success.
 
-`runMECP.sh` defaults to 100 iterations. Reaching that limit without `CONVERGED` leaves an unconverged geometry. Messages such as `First Input Missing`, `ProgFile missing`, `ERROR`, `Problem with Fortran program`, or Gaussian convergence failures require inspection of the affected job logs and input/parser choices. The wrapper explicitly catches some failures, but its exit status alone does not certify success.
-
-For an interrupted search, preserve the current `geom` and any wanted diagnostics outside the working directory, then rerun `prepare.sh`, `runfirst.sh`, and `runMECP.sh` in order. This restarts from the last saved geometry with fresh initialization; it does not preserve the previous optimizer history.
-
-If needed, edit convergence thresholds in `temp/MECP.f` (`TestConvergence`, `PARAMETER`), or the iteration limit in `temp/runMECP.sh`, then rerun preparation. Record such changes with the result. For oscillation, first inspect the geometry and electronic-state behavior; guide section 2.2 discusses the `STPMX` step-size control as an optional, not established universal, remedy. Nearly parallel surfaces can defeat this optimizer, as illustrated in guide section 3.2; failure to converge does not prove absence of a crossing.
+For SCF failures, interruptions, oscillation or a changed iteration limit, follow [recovery and basis details](references/basis-and-recovery.md). Multiple nearby crossings and nearly parallel surfaces can prevent locating the desired crossing; try a scientifically justified alternative starting structure in a separate calculation. An ordinary frequency calculation on one surface does not validate MECP vibrational character or provide a generally valid crossing free energy.

@@ -1,6 +1,6 @@
 ---
 name: kdense-literature-review
-description: Conducts systematic, scoping, and narrative literature reviews using PubMed, arXiv, bioRxiv, Semantic Scholar, and other appropriate sources. Use for research synthesis, reproducible literature searches, screening, citation checking, or preparing Markdown and PDF reviews. Tracks search coverage, records versus studies, and evidence limitations; supports meta-analysis planning but does not supply a meta-analysis engine.
+description: "Search, screen and synthesize scholarly evidence into a literature review. Covers documented search strategies, study-level evidence, PRISMA reporting, citation checks and an optional portable semantic evidence-QA workflow."
 allowed-tools: Read Write Edit Bash
 license: MIT license
 compatibility: Python 3.10+ with requests; network for DOI checks and searches. Optional parallel-cli requires Parallel authentication. PDF export needs Pandoc and XeLaTeX; AI schematics need OPENROUTER_API_KEY.
@@ -229,8 +229,18 @@ the author list, year, and version from that record. If the record lists a journ
 or publisher DOI, cite the published version instead.
 
 
+## Additional workflows
+
+Use the primary instructions above for the default workflow. Read only the additional workflow needed for the task. Run its commands from its own directory.
+
+- [Evidence Qa](modes/evidence-qa/WORKFLOW.md): Use the portable semantic evidence judge and synthesis checks after literature retrieval and screening.
+
+
 ## Source
 
 Adapted from [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills/blob/c21d13b3cc2894680229ba9959a53281acb9200e/skills/literature-review/SKILL.md) at `c21d13b3cc2894680229ba9959a53281acb9200e`. Local changes cover package paths, required support files, and the selected workflow scope.
 
 Upstream terms: [LICENSE.md](LICENSE.md).
+
+
+Consolidated source record: [SOURCES.md](SOURCES.md).

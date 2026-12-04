@@ -1,6 +1,6 @@
 ---
 name: citation-verification
-description: Verify that every reference in a manuscript really exists and matches its metadata, catching hallucinated, corrupted, mismatched or retracted citations before submission. Use when checking a .bib file or reference list, after an AI assistant drafted citations, when a DOI may point to the wrong paper, when a paper may have been retracted, when a dataset or software DOI (Zenodo, DataCite) will not resolve, when adding missing DOIs, marking unverifiable references, checking whether one DOI is real, or before camera-ready. Queries Crossref, DataCite, OpenAlex and arXiv and flags Retraction Watch notices; zero dependencies.
+description: "Verify manuscript references and DOI metadata, check retractions and dataset/software records, and report field-level discrepancies. Supports a concise verification report or detailed bibliographic/Zotero reconciliation."
 license: MIT
 compatibility: Python 3.9+ standard library; needs network access to api.crossref.org, api.datacite.org, api.openalex.org and export.arxiv.org.
 metadata:
@@ -93,8 +93,18 @@ confirmation because only they know which paper they meant to cite.
 - `literature-review`: systematic searching and screening.
 
 
+## Additional workflows
+
+Use the primary instructions above for the default workflow. Read only the additional workflow needed for the task. Run its commands from its own directory.
+
+- [Field Review](modes/field-review/WORKFLOW.md): Field-by-field bibliographic discrepancy checks and optional Zotero reconciliation.
+
+
 ## Source
 
 Adapted from [KalarisLabs/research-agent-skills](https://github.com/KalarisLabs/research-agent-skills/blob/a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa/skills/citation-verification/SKILL.md) at `a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa`. Local changes cover package paths, required support files, and the selected workflow scope.
 
 Upstream terms: [LICENSE](LICENSE).
+
+
+Consolidated source record: [SOURCES.md](SOURCES.md).

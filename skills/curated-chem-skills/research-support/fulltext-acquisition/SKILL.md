@@ -1,6 +1,6 @@
 ---
 name: fulltext-acquisition
-description: Get the full text of the papers you screened in and attach each file to the right record. Use after abstract screening or a PRISMA full-text stage, when a reading list has missing PDFs, when you need legal open-access copies, institutional link-resolver links or interlibrary-loan requests, when a folder of downloaded PDFs has useless names like download (7).pdf and must be identified by DOI, PMID or title, when files are misnamed, scanned or duplicated, when records have no DOI, or when papers must be reported as not retrieved. Builds the missing-paper worklist and refuses files its text does not support.
+description: "Acquire paper full text and supplementary files, reconcile downloaded PDFs to DOI/title records, and track missing items. Supports open-access retrieval, institutional/CNKI workflows and publisher credentials when available."
 license: MIT
 compatibility: Python 3.9+ standard library. Optional pypdf to read PDF text; network access to api.unpaywall.org only with --resolve-oa.
 metadata:
@@ -81,8 +81,18 @@ full-text stage and flow diagram), `reference-manager-interop` and `pyzotero` (r
 `citation-verification` (check each record).
 
 
+## Additional workflows
+
+Use the primary instructions above for the default workflow. Read only the additional workflow needed for the task. Run its commands from its own directory.
+
+- [Institutional Access](modes/institutional-access/WORKFLOW.md): Use institutional/CNKI access, publisher credentials and supplementary-file retrieval; use the primary workflow to reconcile acquired files to records.
+
+
 ## Source
 
 Adapted from [KalarisLabs/research-agent-skills](https://github.com/KalarisLabs/research-agent-skills/blob/a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa/skills/fulltext-acquisition/SKILL.md) at `a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa`. Local changes cover package paths, required support files, and the selected workflow scope.
 
 Upstream terms: [LICENSE](LICENSE).
+
+
+Consolidated source record: [SOURCES.md](SOURCES.md).

@@ -35,11 +35,58 @@ from pathlib import Path
 #: automatically has to skip these or the box lands on a sulfate.
 NON_LIGANDS = frozenset(
     {
-        "HOH", "DOD", "WAT", "SO4", "PO4", "GOL", "EDO", "PEG", "PGE", "PG4", "1PE",
-        "2PE", "MPD", "DMS", "ACT", "ACY", "FMT", "MES", "TRS", "EPE", "CIT", "TLA",
-        "MLI", "IMD", "BME", "NA", "K", "MG", "CA", "ZN", "MN", "FE", "FE2", "NI",
-        "CO", "CU", "CD", "HG", "CL", "BR", "IOD", "F", "NO3", "AZI", "CO3", "NH4",
-        "UNX", "UNL", "PGO", "BU3", "P6G", "SCN",
+        "HOH",
+        "DOD",
+        "WAT",
+        "SO4",
+        "PO4",
+        "GOL",
+        "EDO",
+        "PEG",
+        "PGE",
+        "PG4",
+        "1PE",
+        "2PE",
+        "MPD",
+        "DMS",
+        "ACT",
+        "ACY",
+        "FMT",
+        "MES",
+        "TRS",
+        "EPE",
+        "CIT",
+        "TLA",
+        "MLI",
+        "IMD",
+        "BME",
+        "NA",
+        "K",
+        "MG",
+        "CA",
+        "ZN",
+        "MN",
+        "FE",
+        "FE2",
+        "NI",
+        "CO",
+        "CU",
+        "CD",
+        "HG",
+        "CL",
+        "BR",
+        "IOD",
+        "F",
+        "NO3",
+        "AZI",
+        "CO3",
+        "NH4",
+        "UNX",
+        "UNL",
+        "PGO",
+        "BU3",
+        "P6G",
+        "SCN",
     }
 )
 
@@ -63,7 +110,9 @@ def read_text(path: Path) -> str:
 class Point:
     __slots__ = ("x", "y", "z", "resname", "chain", "resseq", "record", "element")
 
-    def __init__(self, x, y, z, resname="", chain="", resseq=0, record="ATOM", element=""):
+    def __init__(
+        self, x, y, z, resname="", chain="", resseq=0, record="ATOM", element=""
+    ):
         self.x, self.y, self.z = x, y, z
         self.resname = resname
         self.chain = chain
@@ -75,7 +124,9 @@ class Point:
 def parse_structure(text: str) -> list[Point]:
     if "_atom_site." in text:
         return _parse_cif(text)
-    if text.lstrip().startswith(("ATOM", "HETATM", "HEADER", "REMARK", "MODEL", "COMPND", "CRYST")):
+    if text.lstrip().startswith(
+        ("ATOM", "HETATM", "HEADER", "REMARK", "MODEL", "COMPND", "CRYST")
+    ):
         return _parse_pdb(text)
     if "V2000" in text or "V3000" in text or text.count("$$$$"):
         return _parse_sdf(text)
@@ -122,7 +173,9 @@ def _parse_cif(text: str) -> list[Point]:
             index += 1
         if not headers or not headers[0].startswith("_atom_site."):
             continue
-        columns = {name.split(".", 1)[1]: position for position, name in enumerate(headers)}
+        columns = {
+            name.split(".", 1)[1]: position for position, name in enumerate(headers)
+        }
         while index < len(lines):
             stripped = lines[index].strip()
             if not stripped or stripped.startswith(("#", "loop_", "_", "data_")):
@@ -167,7 +220,16 @@ def _parse_sdf(text: str) -> list[Point]:
             # An SDF coordinate line is `x y z SYMBOL ...`; the symbol is
             # alphabetic and short, which rules out the counts and bond lines.
             if parts[3].isalpha() and len(parts[3]) <= 2:
-                points.append(Point(x, y, z, resname="LIG", record="HETATM", element=parts[3].upper()))
+                points.append(
+                    Point(
+                        x,
+                        y,
+                        z,
+                        resname="LIG",
+                        record="HETATM",
+                        element=parts[3].upper(),
+                    )
+                )
     return points
 
 
@@ -187,8 +249,14 @@ def _parse_mol2(text: str) -> list[Point]:
         if len(parts) >= 6:
             try:
                 points.append(
-                    Point(float(parts[2]), float(parts[3]), float(parts[4]),
-                          resname="LIG", record="HETATM", element=parts[5].split(".")[0].upper())
+                    Point(
+                        float(parts[2]),
+                        float(parts[3]),
+                        float(parts[4]),
+                        resname="LIG",
+                        record="HETATM",
+                        element=parts[5].split(".")[0].upper(),
+                    )
                 )
             except ValueError:
                 continue
@@ -255,7 +323,9 @@ def select_residues(points: list[Point], specification: str) -> list[Point]:
         try:
             wanted.add((chain.strip(), int(number)))
         except ValueError:
-            raise SystemExit(f"error: cannot read residue `{item}`; use CHAIN:NUMBER") from None
+            raise SystemExit(
+                f"error: cannot read residue `{item}`; use CHAIN:NUMBER"
+            ) from None
 
     selected = [
         point
@@ -263,8 +333,12 @@ def select_residues(points: list[Point], specification: str) -> list[Point]:
         if (point.chain, point.resseq) in wanted or ("", point.resseq) in wanted
     ]
     found = {(point.chain, point.resseq) for point in selected}
-    missing = sorted(item for item in wanted if item not in found and ("", item[1]) not in
-                     {("", number) for _, number in found})
+    missing = sorted(
+        item
+        for item in wanted
+        if item not in found
+        and ("", item[1]) not in {("", number) for _, number in found}
+    )
     if missing:
         print(
             f"# warning: no atoms for {', '.join(f'{c}:{n}' for c, n in missing)} -- "
@@ -276,7 +350,9 @@ def select_residues(points: list[Point], specification: str) -> list[Point]:
     return selected
 
 
-def bounding_box(points: list[Point], padding: float, cubic: bool) -> tuple[tuple[float, float, float], tuple[float, float, float]]:
+def bounding_box(
+    points: list[Point], padding: float, cubic: bool
+) -> tuple[tuple[float, float, float], tuple[float, float, float]]:
     xs = [point.x for point in points]
     ys = [point.y for point in points]
     zs = [point.z for point in points]
@@ -300,7 +376,10 @@ def box_pdb(center, size) -> str:
     """Eight corners as HETATM records, for loading next to the receptor."""
     cx, cy, cz = center
     sx, sy, sz = size
-    lines = ["REMARK    DOCKING BOX", "REMARK    load next to the receptor to check placement"]
+    lines = [
+        "REMARK    DOCKING BOX",
+        "REMARK    load next to the receptor to check placement",
+    ]
     serial = 1
     for dx in (-sx / 2, sx / 2):
         for dy in (-sy / 2, sy / 2):
@@ -319,7 +398,11 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    parser.add_argument("structure", nargs="?", help="receptor or ligand file (PDB/mmCIF/SDF/MOL2/PDBQT)")
+    parser.add_argument(
+        "structure",
+        nargs="?",
+        help="receptor or ligand file (PDB/mmCIF/SDF/MOL2/PDBQT)",
+    )
     source = parser.add_mutually_exclusive_group()
     source.add_argument(
         "--reference-ligand",
@@ -328,13 +411,24 @@ def main(argv: list[str] | None = None) -> int:
         metavar="CCD",
         help="centre on this bound component; omit the code to take the largest",
     )
-    source.add_argument("--residues", help="comma-separated CHAIN:NUMBER pocket residues")
+    source.add_argument(
+        "--all-atoms",
+        action="store_true",
+        help="Use all atoms in a standalone ligand file",
+    )
+    source.add_argument(
+        "--residues", help="comma-separated CHAIN:NUMBER pocket residues"
+    )
     source.add_argument("--chain", help="centre on an entire chain (blind docking)")
     source.add_argument(
         "--center", nargs=3, type=float, metavar=("X", "Y", "Z"), help="explicit centre"
     )
     parser.add_argument(
-        "--size", nargs=3, type=float, metavar=("X", "Y", "Z"), help="explicit box size in Angstrom"
+        "--size",
+        nargs=3,
+        type=float,
+        metavar=("X", "Y", "Z"),
+        help="explicit box size in Angstrom",
     )
     parser.add_argument(
         "--padding",
@@ -342,10 +436,21 @@ def main(argv: list[str] | None = None) -> int:
         default=5.0,
         help="Angstrom added on every side of the selection (default: 5)",
     )
-    parser.add_argument("--cubic", action="store_true", help="force a cube of the longest edge")
+    parser.add_argument(
+        "--cubic", action="store_true", help="force a cube of the longest edge"
+    )
+    parser.add_argument("--json-out", help="Also write center/size as JSON")
+    parser.add_argument(
+        "--min-edge",
+        type=float,
+        default=MIN_BOX_EDGE,
+        help="Minimum box edge in Angstrom",
+    )
     parser.add_argument("--out", help="write the Vina config here (default: stdout)")
     parser.add_argument("--box-pdb", help="also write the eight box corners as a PDB")
-    parser.add_argument("--list-ligands", action="store_true", help="list bound components and stop")
+    parser.add_argument(
+        "--list-ligands", action="store_true", help="list bound components and stop"
+    )
     args = parser.parse_args(argv)
 
     if args.center:
@@ -355,7 +460,9 @@ def main(argv: list[str] | None = None) -> int:
         selection_note = "explicit centre and size"
     else:
         if not args.structure:
-            parser.error("a structure file is required unless --center/--size are given")
+            parser.error(
+                "a structure file is required unless --center/--size are given"
+            )
         path = Path(args.structure)
         if not path.is_file():
             print(f"error: no such file: {path}", file=sys.stderr)
@@ -377,7 +484,10 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"{name}\t{chain}\t{resseq}\t{count}")
             return 0
 
-        if args.residues:
+        if args.all_atoms:
+            selected = points
+            selection_note = "all atoms in the supplied ligand file"
+        elif args.residues:
             selected = select_residues(points, args.residues)
             selection_note = f"residues {args.residues}"
         elif args.chain:
@@ -394,9 +504,31 @@ def main(argv: list[str] | None = None) -> int:
             selection_note = "a reference ligand (default selection)"
 
         center, size = bounding_box(selected, args.padding, args.cubic)
+        size = tuple(max(edge, args.min_edge) for edge in size)
         if args.size:
             size = tuple(args.size)
 
+    import math
+
+    if (
+        not all(math.isfinite(x) for x in (*center, *size, args.padding, args.min_edge))
+        or min(size) <= 0
+        or args.padding < 0
+        or args.min_edge <= 0
+    ):
+        parser.error(
+            "Box geometry must be finite, with positive sizes and nonnegative padding"
+        )
+    if args.json_out:
+        import json
+
+        data = {
+            **{f"center_{axis}": value for axis, value in zip("xyz", center)},
+            **{f"size_{axis}": value for axis, value in zip("xyz", size)},
+        }
+        Path(args.json_out).write_text(
+            json.dumps(data, indent=2) + "\n", encoding="utf-8"
+        )
     volume = size[0] * size[1] * size[2]
     config = (
         f"# docking box from {selection_note}\n"

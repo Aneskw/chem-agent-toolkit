@@ -135,3 +135,6 @@ Every script in this skill sets the `x-exa-integration` request header to `k-den
 Adapted from [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills/blob/c21d13b3cc2894680229ba9959a53281acb9200e/skills/exa-search/SKILL.md) at `c21d13b3cc2894680229ba9959a53281acb9200e`. Local changes cover package paths, required support files, and the selected workflow scope.
 
 Upstream terms: [LICENSE.md](LICENSE.md).
+
+
+Consolidated source record: [SOURCES.md](SOURCES.md).

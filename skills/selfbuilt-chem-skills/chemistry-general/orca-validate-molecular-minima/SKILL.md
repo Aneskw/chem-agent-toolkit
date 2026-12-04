@@ -1,90 +1,95 @@
 ---
 name: orca-validate-molecular-minima
-description: Optimize prepared molecular structures with ORCA and assess local-minimum character from geometry convergence and vibrational frequencies. Use when validating a candidate structure at a chosen electronic-structure model.
+description: Optimize prepared molecular geometries with ORCA and use vibrational frequencies to assess whether
+  the results are local minima. Use when coordinates, charge and multiplicity are supplied and both optimized structures
+  and minimum verification are needed.
 ---
 
-# Validate molecular minima with ORCA
+# Optimize geometries and verify local minima with ORCA
 
-An optimized structure is a candidate local minimum on the selected model's potential-energy surface. Validate geometry convergence and vibrational curvature together. This workflow starts from prepared coordinates, charge, multiplicity and a chosen model; it does not search conformers or establish the global minimum.
+Use an unconstrained geometry optimization followed by a frequency calculation at the same level of theory. A converged geometry can still be a saddle point; frequency analysis supplies the curvature check.
 
-## Environment and inputs
+## Prepare the calculation
 
-Use **ORCA 6.1.1**. Obtain the appropriate platform distribution through the [official release and download entrypoints](https://www.faccts.de/orca-6-1-1/) or the [ORCA Forum](https://orcaforum.kofo.mpg.de/) (registration required). Follow the [official installation instructions](https://www.faccts.de/docs/orca/6.1/manual/contents/quickstartguide/installation.html), then open a new terminal with the ORCA executable directory on PATH. The example below runs serially.
+Use **ORCA 6.1.1**. Obtain the platform installer through the ORCA forum identified in the [official installation instructions, section 1.2](https://www.faccts.de/docs/orca/6.1/manual/_static/pdf/orca.pdf); forum registration is required. Install the platform package and resolve the full path to its `orca` executable (`orca.exe` on Windows). The example below is serial and needs no parallel configuration.
 
-Prepare these inputs before running:
+Supply Cartesian coordinates, total integer charge and spin multiplicity (2S+1). Choose the molecular composition, counterions, protonation and starting conformer before running. This workflow assesses a local minimum for that supplied model; conformer searches and crystal-environment preparation are separate tasks.
 
-| Input | Meaning |
-| --- | --- |
-| Atomic coordinates | Element symbols and Cartesian coordinates; the XYZ block defaults to angstroms. |
-| Charge and multiplicity | Net integer charge and spin multiplicity, 2S+1; both belong on the XYZ opening line. |
-| Electronic-structure model | Functional or wavefunction method, basis and any required dispersion/solvation settings. Optimization and frequencies must describe the same model and state. |
+Use a dedicated working directory and a fresh job basename. The example is a gas-phase water calculation. Replace its atoms, coordinates, charge and multiplicity with the intended molecule. Coordinate units are Angstrom unless explicitly changed.
 
-Use a separate working directory and job basename for each calculation. Preserve the starting input: optimization produces a new geometry. Redirecting output to an existing filename overwrites that log.
-
-## Optimize and calculate frequencies
-
-Save this complete illustrative input as `water_min.inp`. The water coordinates come from the official quickstart; BP/def2-TZVP is an illustrative model supported by the frequency documentation. Replace the coordinates, charge, multiplicity and model together for the actual system.
+Save `start.xyz` as a standard XYZ file: atom count, comment line, then element and x/y/z records:
 
 ```text
-! BP def2-TZVP TightSCF TightOpt Freq
-
-* XYZ 0 1
+3
+Water starting geometry, Angstrom
 O   0.0000   0.0000   0.0626
 H  -0.7920   0.0000  -0.4973
 H   0.7920   0.0000  -0.4973
-*
 ```
 
-`TightOpt` requests tighter geometry thresholds than ordinary `Opt`; it still performs a minimum optimization. `TightSCF` reduces numerical noise in derivatives. `Freq` requests analytical frequencies after optimization for this supported DFT model.
+Save this complete input as `optimize.inp` in the same directory:
 
-From the directory containing the input, run in a POSIX shell or Windows Command Prompt:
+```text
+! B3LYP/G def2-TZVP def2/J D3BJ RIJCOSX TightSCF Opt TightOpt Freq
+
+* xyzfile 0 1 start.xyz
+```
+
+The method line makes consequential choices explicit:
+
+- `B3LYP/G` selects the Gaussian definition of B3LYP; ORCA's `B3LYP` selects a different convention.
+- `def2-TZVP` is the orbital basis; `def2/J` is the Coulomb-fitting auxiliary basis used by `RIJCOSX`.
+- `D3BJ` requests D3 dispersion with Becke-Johnson damping.
+- `Opt TightOpt` requests optimization with tight geometry thresholds; `TightSCF` controls electronic convergence.
+- `Freq` requests the analytical frequency calculation after optimization for this supported DFT method. It is synonymous with `AnFreq`.
+
+For inline coordinates instead, replace the final `xyzfile` line with a `* xyz charge multiplicity` block, put the element/x/y/z records inside it, and close it with `*`. Omit the XYZ atom-count and comment lines from that block. Keep the same model and method for optimization and frequencies.
+
+## Run and inspect
+
+Run from the directory containing the input and `start.xyz`, replacing only the executable path.
+
+Linux/macOS shell:
 
 ```sh
-orca water_min.inp > water_min.out
+/absolute/path/to/orca optimize.inp > optimize.out 2>&1
 ```
 
-If ORCA is not on PATH, use the full executable path. Inspect `water_min.out` after completion. Retain `water_min.gbw`, the binary geometry/basis/wavefunction summary, with the input and log for subsequent calculations. Obtain the optimized coordinates from the completed calculation rather than reusing the starting coordinates.
+Windows PowerShell:
 
-For another model, check [frequency-method availability](https://www.faccts.de/docs/orca/6.1/manual/contents/structurereactivity/frequencies.html) before retaining `Freq`. Analytical Hessians have restrictions, including double-hybrid functionals and RI-JK. Where supported, `NumFreq` is the alternative; it is more expensive and sensitive to SCF convergence, grids and finite-difference increments. For larger analytical jobs, set `%maxcore` according to available memory using that manual's guidance.
+```powershell
+& 'C:\path\to\orca.exe' optimize.inp > optimize.out 2>&1
+```
 
-## Assess the completed calculation
+Read `optimize.out` after completion. Check these results together:
 
-Read both the optimization status and the frequency section:
+1. Confirm `THE OPTIMIZATION HAS CONVERGED` and inspect the final geometry-convergence table. `ORCA TERMINATED NORMALLY` alone is insufficient: ORCA can print it after exhausting optimization cycles.
+2. Confirm the frequency calculation completed and inspect `VIBRATIONAL FREQUENCIES`, in cm^-1. Translations and rotations are normally projected out and printed as zero; those zeros do not measure Hessian accuracy.
+3. Assess the remaining vibrational modes. Positive vibrational frequencies support a local minimum for the chosen electronic state and model. Negative values marked `imaginary mode` require investigation. Do not apply a universal small-negative-frequency cutoff.
+4. Inspect the final molecular structure for unintended connectivity or conformation changes. Minimum verification establishes neither a global minimum nor suitability of the chosen electronic-structure model.
 
-| Evidence in the log | Interpretation and next action |
+If optimization has not converged, continue from the latest coordinates and reach convergence before interpreting frequencies. If SCF or frequency analysis failed, report the result as incomplete.
+
+For small imaginary frequencies, tighten geometry/SCF convergence and integration grids as needed, then repeat optimization and frequencies consistently. For a substantial imaginary mode, inspect its displacement, perturb the geometry along it and reoptimize. ORCA's `NORMAL MODES` output identifies the motion; the bundled utility can export it as an XYZ animation:
+
+```sh
+/absolute/path/to/orca_pltvib optimize.out 7
+```
+
+Here `7` is an example: substitute the exact zero-based mode index printed beside the frequency of interest. This creates `optimize.out.v007.xyz` for that index. Use the displacement to diagnose the structure; a generated animation does not itself validate a minimum.
+
+## Retain and report the result
+
+Files use the input basename `optimize`:
+
+| File | Role |
 | --- | --- |
-| `THE OPTIMIZATION HAS CONVERGED` | Geometry optimization converged. Continue to the frequency results. |
-| Warning that optimization reached the maximum number of cycles | Geometry validation is incomplete, even if `ORCA TERMINATED NORMALLY` also appears. Resolve nonconvergence before claiming a minimum. |
-| Missing or incomplete `VIBRATIONAL FREQUENCIES` section | Curvature validation is incomplete. Inspect the calculation failure before interpreting the structure. |
-| Significant negative vibrational frequencies, printed in `cm**-1` | The stationary point has saddle-point curvature and is not a minimum. Inspect the associated displacement before revising the geometry and reoptimizing. |
-| Small negative modes | Assess numerical sensitivity using tighter geometry/SCF convergence and appropriate grids; for numerical frequencies also examine the displacement increment. Do not classify them using an invented universal cutoff. |
-| No significant negative vibrational modes after numerical concerns are resolved | Supports local-minimum character at the chosen model and electronic state. |
+| `optimize.out` | Convergence, electronic energy, frequencies and mode displacements; retain for the validation decision. |
+| `optimize.xyz` | Final geometry for subsequent calculations; treat as validated only after the checks above. |
+| `optimize_trj.xyz` | Optimization trajectory for diagnosing structural changes. |
+| `optimize.gbw` | Binary geometry/basis/wavefunction data for orbital reuse and subsequent ORCA work. |
+| `optimize.hess` | Hessian and vibrational data for frequency post-processing. |
 
-Default frequency processing projects out translations and rotations; ordinary nonlinear molecules therefore show six zero modes. These projected zeros do **not** measure Hessian quality. Keep the default projection for ordinary thermochemical use; disabling it can contaminate entropy and Gibbs-energy estimates.
+Preserve `start.xyz` and `optimize.inp` with these results. Report the charge, multiplicity, method/settings, convergence status, lowest vibrational frequencies and any unresolved imaginary modes. Pass `optimize.xyz` to subsequent geometry-based work and retain the matching GBW/Hessian/log rather than pairing artifacts from different runs.
 
-Report the model and electronic state, geometry convergence status, any negative frequencies and their interpretation, and paths to the input, completed log and optimized structure artifact. Keep unresolved convergence or curvature concerns explicit. See [geometry convergence notes](https://www.faccts.de/docs/orca/6.1/manual/contents/structurereactivity/optimizations.html#some-general-notes-on-geometry-optimization) when termination and optimization status disagree.
-
-## Supplied PBEh-3c protocol
-
-When the supplied protocol is PBEh-3c, retain its complete composite model. A
-representative route is:
-
-```text
-! PBEh-3c TightSCF Opt Freq
-```
-
-`PBEh-3c` includes its modified def2-mSVP basis, gCP and D3 dispersion treatment.
-Do not add a separate basis or replace its dispersion with D4. Check element
-coverage in the [ORCA 6.1 method entry](https://www.faccts.de/docs/orca/6.1/manual/contents/modelchemistries/3cmethods.html#pbeh-3c).
-For a supplied SMD-benzene protocol, retain this block before the coordinates:
-
-```text
-%cpcm
-  smd true
-  SMDsolvent "benzene"
-end
-```
-
-Omit that solvent block for gas phase. Keep the chosen model and solvent through
-optimization and frequencies; plain C-PCM is a different solvent treatment. The
-same convergence and vibrational checks above apply.
+For settings or recovery beyond this example, consult the [ORCA manual](https://www.faccts.de/docs/orca/6.1/manual/_static/pdf/orca.pdf), sections 1.7.14, 4.1 and 4.6, or the [geometry optimization tutorial](https://www.faccts.de/docs/orca/6.1/tutorials/prop/geoopt.html).

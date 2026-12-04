@@ -76,7 +76,7 @@ For **Combination Index (Chou-Talalay)**: **CI < 1 = synergy**, CI = 1 additive,
 ## Related skills
 - `tooluniverse-dose-response` — fit the single-agent IC50/EC50 curves that Loewe/CI/ZIP need.
 - `tooluniverse-cell-line-profiling` — look up *pre-computed* combination synergy (SYNERGxDB).
-- `tooluniverse-drug-repurposing` / `tooluniverse-network-pharmacology` — rationale for combinations.
+- `drug-repurposing` / `network-pharmacology` — rationale for combinations.
 
 
 ## Source

@@ -727,7 +727,7 @@ def compute_mlp_eos(
     (equivalent to ISIF=4 in VASP).
     """
     from ase.optimize import FIRE
-    from ase.constraints import StrainFilter
+    from ase.filters import StrainFilter
 
     atoms_ref = read(poscar_file)
     V0_ref = atoms_ref.get_volume()

@@ -56,7 +56,7 @@ category, check approval and generic status, retrieve label sections, and find c
 - Drug-drug interactions -> Use `tooluniverse-drug-drug-interaction`
 - Pharmacogenomics / dosing by genotype -> Use `tooluniverse-pharmacogenomics`
 - Drug mechanism of action / target binding -> Use `tooluniverse-drug-mechanism-research`
-- Drug repurposing / new indications -> Use `tooluniverse-drug-repurposing`
+- Drug repurposing / new indications -> Use `drug-repurposing`
 
 ---
 

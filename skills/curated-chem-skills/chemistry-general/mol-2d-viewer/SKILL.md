@@ -176,7 +176,7 @@ python3 scripts/iupac_to_smiles.py --name "poly[oxy(1-methylethylene)]"
 # }
 
 # 2. 绘制结构图
-python3 scripts/mol_2d_viewer.py --smiles "*OCC(C)*" --output ppo.png --title "PPO"
+python3 scripts/mol_2d_viewer.py --smiles "*OCC(C)*" --output ppo.png
 ```
 
 ### 示例 2: 批量处理

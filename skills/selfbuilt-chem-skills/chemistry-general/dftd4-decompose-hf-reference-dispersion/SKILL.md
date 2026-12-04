@@ -1,6 +1,7 @@
 ---
 name: dftd4-decompose-hf-reference-dispersion
-description: Calculate HF-reference DFT-D4 dispersion energies and additive contributions between supplied atom groups when comparing noncovalent contacts in prepared molecular geometries.
+description: Calculate HF-reference DFT-D4 dispersion energies and additive contributions between supplied atom
+  groups when comparing noncovalent contacts in prepared molecular geometries.
 ---
 
 # HF-reference dispersion and atom-group contributions
@@ -81,3 +82,7 @@ For another geometry, construct another model; changes to charge, atom identitie
 - An all-zero contribution means no contribution was returned for that selection under the model and its cutoffs; it is not proof of no physical interaction. Confirm indices, coordinate units and geometry before interpreting it.
 
 Malformed coordinate dimensions or an unknown model can raise `ValueError`; unavailable damping parameters or a failed library calculation can raise `RuntimeError`. Treat these as failed calculations, not zero energies. The [tagged Python interface](https://github.com/dftd4/dftd4/blob/v4.3.1/python/dftd4/interface.py) documents these contracts.
+
+## Complex-minus-fragment alternative
+
+For an explicitly defined dispersion correction difference between a complex and separately evaluated frozen fragments, read [complex-minus-fragments](references/fragment-difference.md). Do not call this difference identical to selecting cross-fragment pair terms: environment-dependent coefficients and nonadditive terms affect the reference. State which formulation was used and retain consistent functional reference, charge/state and geometry.

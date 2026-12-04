@@ -1,71 +1,83 @@
 ---
 name: multiwfn-map-pi-electron-localization
-description: Generate and export LOL-pi plane maps in Multiwfn from an orbital-containing wavefunction and a justified pi-orbital selection; use the documented automatic selection for planar, coordinate-aligned systems.
+description: Produce LOL-pi plane maps from molecular wavefunctions in Multiwfn, using direct pi detection for exactly
+  planar molecules or occupied-orbital localization for nonplanar molecules.
 ---
 
-# Map π-electron delocalization with Multiwfn
+# Map pi-electron delocalization with Multiwfn
 
-## Prepare the program and wavefunction
+Evaluate LOL after retaining only the occupations of selected pi orbitals. The result is a qualitative spatial view of preferential pi-electron delocalization pathways. Orbital selection and plotting-plane placement determine the map's meaning.
 
-Use **Multiwfn 2026.11.10**, graphical Windows 64-bit edition. Obtain and unpack [the official binary archive](https://sobereva.com/multiwfn/misc/Multiwfn_2026.11.10_bin_Win64.7z), retaining its DLL and settings files. The [official download page](https://sobereva.com/multiwfn/download.html) supplies the license and other platforms; the Linux noGUI edition cannot perform this graphical workflow. Consult the [official manual](https://sobereva.com/multiwfn/misc/Multiwfn_manual_2026.11.3.pdf), §§2.1–2.3 for platform setup and §4.4.9 for the LOL-π tutorial.
+## Prepare the session
 
-Required inputs and choices:
+Use **Multiwfn 2026.11.29** with its [matching official manual](http://sobereva.com/multiwfn/misc/Multiwfn_manual_2026.11.29.pdf). Obtain the Windows 64-bit binary from the [official download page](http://sobereva.com/multiwfn/download.html), read its license, and unpack it with its runtime DLL and `settings.ini`. This path needs graphics; Linux noGUI cannot provide these plots. Full Linux setup is in manual section 2.1.2. Follow the package citation instructions when publishing, including the pi-detection paper in manual section 3.100.22.
 
-| Item | Requirement |
-|---|---|
-| Wavefunction | A prepared orbital-containing file, such as Gaussian formatted checkpoint `.fch`, with coefficients and occupations. Geometry alone or a precomputed density grid is insufficient for orbital selection. Wavefunction calculation and conversion are external preparation. |
-| π selection | For automatic selection below, delocalized orbitals and an exactly planar molecule parallel to XY, XZ or YZ. Inspect the detected plane, orbital indices, occupations and total π-electron count before applying the selection. |
-| Plot geometry | Plane orientation and absolute normal coordinate, in Bohr by default. Plot above/below the molecular plane, avoiding the π nodal plane. |
-| Settings | Use the supplied settings with `ELFLOL_type=0` for standard LOL. Use a writable working folder for exported figures. |
+Supply a calculated wavefunction with coefficients, occupations, geometry and basis information: `.fch`/`.fchk`, `.mwfn` or `.molden`. Geometry-only files and scalar grids cannot perform this workflow. Wavefunction calculation/export is external preparation; retain its method, basis, charge, spin and geometry provenance. Supply a region and plotting plane/offset. Plane-menu coordinates and distances use Bohr; graph axes can later use angstroms. LOL is dimensionless.
 
-For nonplanar or substituted systems with σ–π mixing, the simple automatic selection is not a general solution. Obtain a separately justified selection and occupation preparation first; the resulting analysis wavefunction must preserve the selected π occupations and set other occupations to zero. Then skip detection and occupation changes: start at `4` (plane plotting) in the sequence below, adapting the plane to your geometry. Manual §3.100.22 describes separate localized-orbital methods and their restrictions; it does not make the planar MO detector valid for arbitrary geometry. Do not rotate only the coordinates in a finished wavefunction file: alignment must remain consistent with its orbital coefficients.
+Use a fresh working directory per molecule/selection. Preserve the original wavefunction. Localization writes `new.fch` in the current directory and normally loads it automatically. Occupation filtering changes the wavefunction and density matrix **in memory**; reloading the original loses the filtering.
 
-## Select π orbitals and plot
+| Input condition | Route |
+| --- | --- |
+| Delocalized orbitals; all atoms exactly in XY, XZ or YZ plane | Direct detection below |
+| Nonplanar, even if nearly planar | [Localized route](references/nonplanar-and-diffuse.md), then shared plotting below |
+| Existing Pipek-Mezey localized occupied orbitals | Start at localized detection in that reference |
 
-Representative input: an externally prepared `molecule.fch` whose molecular plane is YZ at **X=0**. Paths below are example locations to replace. Start from your writable output folder, using the actual executable and settings paths:
+The direct detector requires coordinate-aligned planarity. Arrange orientation during external wavefunction preparation if necessary. Do not round coordinates or flatten a nonplanar molecule to force this mode. Localization requires a restricted or unrestricted SCF wavefunction with basis information; this route is not general for arbitrary correlated natural orbitals.
+
+## Select pi orbitals: planar example
+
+The replaceable input `molecule.fch` has its molecular plane at **X=0** (YZ) and no diffuse functions. From a fresh results directory, launch the installed executable, for example in PowerShell:
 
 ```powershell
-Set-Location C:\work\lol-pi
-& 'C:\tools\Multiwfn\Multiwfn.exe' 'C:\inputs\molecule.fch' -set 'C:\tools\Multiwfn\settings.ini'
+& 'C:\Tools\Multiwfn_2026.11.29\Multiwfn.exe' 'D:\project\molecule.fch' -set 'C:\Tools\Multiwfn_2026.11.29\settings.ini'
 ```
 
-Enter `100`, `22`, `0` in sequence: other functions → detect π orbitals → delocalized orbitals. **Pause to review the detected plane and orbital list.** A warning that the plane cannot be detected, an implausible selection or `No pi orbital was found!` requires revisiting the input/selection; do not force a plane merely to proceed.
-
-If the selection is defensible, enter:
+Use ordinary LOL (`ELFLOL_type=0` in that settings file); approximate alternatives change the function. Enter one value per prompt; annotations are not input:
 
 ```text
-2
-0
-4
-10
-1
-200,200
-3
-1.2
+100     Other functions
+22      Detect pi orbitals
+0       Orbitals are in delocalized form
+2       Set occupations of all other orbitals to zero
+0       Return to main menu
 ```
 
-These inputs retain the π occupations while zeroing all others; return to the main menu; choose plane plotting → LOL → color-filled map; use a 200×200 grid; choose YZ; and plot at **X=1.2 Bohr**. Pressing Enter at the grid prompt also selects 200×200 for this map. The occupation change modifies the wavefunction in memory and updates its electron count/density matrix. Reload the original file in a fresh session before performing analyses requiring the full wavefunction.
+Retain detected indices, occupations and total pi-electron count. Option 2 retains all detected pi orbitals; option 4 instead retains only valence pi orbitals, a different selection. The count is the sum of occupations, not an assumed two electrons per orbital. Check it against the intended electronic structure. Use main function `0` to inspect retained occupied orbital isosurfaces, then return to the main menu. No detected orbitals, an unexplained count or unwanted occupied orbitals means selection needs correction before calling a map LOL-pi. The conditional reference includes the documented lone-pair correction.
 
-The 1.2-Bohr offset follows the manual's illustrative plotting choice, not a universal optimum. For a molecule at X=X₀, enter X₀ plus the desired offset. Plot menu choices `1`, `2`, `3` mean XY at specified Z, XZ at specified Y, YZ at specified X, respectively. These plotting indices differ from any plane-selection prompts inside the orbital detector. Increase the grid for smoother maps when needed; region extension can be changed through `0` at the plane-definition prompt (Bohr).
+## Plot and export: shared by both routes
 
-## Inspect and export
-
-Close the plot using its Return control (or right-click if no Return control is shown) to reach the plotting controls. For the example, `1` followed by `0,0.66` sets the color limits. This is a display choice, not a scientific threshold. Use `-1` to replot. Keep color limits and sampling geometry consistent when comparing maps.
-
-If atom labels are needed, enable them with option `4` when its prompt says Enable, and choose a label color. Set option `17` to a distance greater than the plane offset: `2` Bohr followed by `y` works for this example. Option `8` enables bonds and asks for their color. Follow the displayed toggle status rather than blindly repeating a toggle.
-
-After inspecting the map, enter:
+Continue in the **same filtered session**. For the YZ example enter:
 
 ```text
--3
-10
-7
-0
-0
+4       Plot plane map
+10      Localized orbital locator (LOL)
+1       Color-filled map
+200,200 Grid points in the two plane dimensions
+3       YZ plane
+1.2     X coordinate of plotting plane, Bohr
 ```
 
-This opens other plotting settings, selects export format → PDF, returns to plotting controls, and saves the figure **in the current working folder**. Check the console's save message and open the exported PDF (the default name has a `dislin` prefix). Preserve it under a descriptive name before another export. Record the input file, selected orbital indices/occupations, plotting plane and offset, grid and color limits alongside the figure.
+This samples 1.2 Bohr away from the molecule, as in the manual's porphyrin tutorial. The offset is illustrative, not universally optimal. The molecular plane is a node of ideal pi orbitals; do not blindly sample it for their off-plane distribution.
 
-High LOL-π regions identify favorable π-electron delocalization paths. The map is an orbital-derived localization descriptor; it does not measure induced current density or by itself establish aromaticity. A map computed without zeroing the non-π occupations is total LOL, not LOL-π. Missing labels can reflect their distance cutoff; a blank or unexpected map calls for checking selection, plane position, region and color limits before drawing a chemical conclusion.
+Adapt the plane explicitly:
 
-For scientific reporting, follow the package's `How to cite Multiwfn.pdf` and cite the π-analysis method [Lu and Chen, Theoretical Chemistry Accounts 139, 25 (2020)](https://doi.org/10.1007/s00214-019-2541-z), as requested by the detector and manual.
+- XY at Z=0: plane type `1`, then Z offset. XZ at Y=0: type `2`, then Y offset. Include any nonzero position of the molecular plane when specifying the coordinate.
+- For a local ring/nonplanar molecule: type `8`, then atom indices defining its fitting plane/center, signed perpendicular distance and square side length in Bohr as prompted. Record atom order, sign and length. This is a local sampling slice, not a claim of global planarity.
+- Types 1-3 enclose the molecule with a default 4.5-Bohr extension. Before selecting the plane, use `0 Set extension distance for plane type 1~5` if needed. For type 8, control side length instead.
+
+Close the graph to reach post-processing. Option `1` sets color-scale limits; `0,0.66` is the tutorial example. Record palette and limits: rainbow values beyond the scale appear black/white. Use `-1` to replot and shared scales/comparable planes for comparisons. Check whether grid refinement changes an apparent narrow connection before interpreting it.
+
+Option `4` enables atom labels and `8` enables bonds; select colors as prompted. Option `17` sets their distance threshold: 2 Bohr includes planar atoms at this 1.2-Bohr offset. These are overlays, not computed conjugation. Option `-8` changes graph length units to angstroms without changing the offset already entered.
+
+Save from post-processing:
+
+1. `-6` exports numerical data to **plane.txt in the current directory**.
+2. `0` saves the image there. For PDF, first use `-3` (other settings), `10` (image format), `7` (PDF), `0` to return, then `0` to save. Capture the reported filename.
+
+Rename/copy exports before the next calculation overwrites them. Deliver image, numerical data and a short analysis record: input identity/calculation provenance; direct/localized route and population/localization settings; retained indices/occupations, electron total and corrections; plane/offset/extent, grid, axis units, LOL definition, palette/limits and filenames. Localization's `new.fch` records that stage; do not assume it contains later pi-only occupation edits.
+
+## Interpret the map
+
+LOL lies in [0,1]. High values occur inside localized-orbital regions; contiguous high-LOL-pi regions can reveal preferential delocalization pathways, while low values commonly occur at boundaries. Interpret connectivity and bottlenecks with the selected orbital subspace and plane geometry. Colors have no universal chemical meaning. A missing band may reflect slice position, sampling or selection rather than absent conjugation.
+
+The map provides qualitative pi-electron evidence; it does not itself yield a ring current, quantitative aromaticity ranking or transport rate. Nonplanar sigma/pi separation is approximate and requires orbital inspection. If selection remains unresolved, report that gap rather than assigning a pathway from a polluted map.

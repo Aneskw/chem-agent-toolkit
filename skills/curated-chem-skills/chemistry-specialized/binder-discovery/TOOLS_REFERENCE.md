@@ -282,9 +282,7 @@ result = tu.tools.ChEMBL_get_molecule(
 ### GtoPdb_get_interactions
 **Purpose**: Get pharmacological interactions
 ```python
-result = tu.tools.GtoPdb_get_interactions(
-    target_id="1797"  # GtoPdb target ID
-)
+result = tu.tools.GtoPdb_get_interactions(target_id=1797)
 # Returns: ligands with pKi, pIC50, action type
 ```
 

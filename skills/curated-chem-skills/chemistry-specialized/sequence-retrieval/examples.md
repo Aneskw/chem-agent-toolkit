@@ -52,11 +52,7 @@ accessions = tu.tools.NCBI_fetch_accessions(
 )
 
 # Get mRNA sequence with annotations
-genbank = tu.tools.NCBI_get_sequence(
-    operation="fetch_sequence",
-    accession=accessions["data"][0],
-    format="genbank"
-)
+genbank = tu.tools.NCBI_get_sequence(operation='fetch_sequence', accession=accessions['data'][0], format='gb')
 ```
 
 ## Example 3: SARS-CoV-2 Reference Genome
@@ -123,11 +119,7 @@ fasta = tu.tools.NCBI_get_sequence(
 )
 
 # GenBank (with annotations)
-genbank = tu.tools.NCBI_get_sequence(
-    operation="fetch_sequence",
-    accession=accession,
-    format="genbank"
-)
+genbank = tu.tools.NCBI_get_sequence(operation='fetch_sequence', accession=accession, format='gb')
 
 # EMBL format
 embl = tu.tools.NCBI_get_sequence(

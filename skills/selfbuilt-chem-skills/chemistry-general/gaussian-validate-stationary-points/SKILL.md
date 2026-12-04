@@ -1,93 +1,92 @@
 ---
 name: gaussian-validate-stationary-points
-description: Optimize prepared molecular structures with Gaussian 16 and validate minima or supplied transition-state guesses using frequencies, convergence diagnostics and thermochemical corrections.
+description: Optimize prepared molecules with Gaussian 16 and characterize local minima using harmonic frequencies,
+  IR or Raman properties, and thermochemical corrections; also reanalyze saved force constants at changed thermochemical
+  conditions.
 ---
 
-# Validate molecular stationary points with Gaussian
+# Molecular minima, vibrations and thermochemistry in Gaussian
 
-Use this workflow when coordinates, charge, multiplicity and an appropriate model chemistry are already supplied. It produces an optimized geometry, vibrational classification and thermochemical quantities. Finding reaction pathways or the global minimum requires additional work.
+Use a combined optimization and frequency calculation to connect a prepared molecular structure to its local minimum, harmonic modes and thermochemical results. A converged optimization alone does not establish that the structure is a minimum. Conformer generation and the choice of a scientifically appropriate electronic method, basis and solvent are external preparation; this workflow characterizes each supplied starting structure and does not find the global minimum.
 
-## Environment and input contract
+## Environment and prepared inputs
 
-Use licensed **Gaussian 16 Rev. C.02** on a supported Linux AVX2 platform. Obtain it through [Gaussian Orders/Contact](https://gaussian.com/orders/) and follow the vendor's [installation instructions](https://gaussian.com/techsupport/#install). Check the [official platform requirements](https://gaussian.com/g16/g16_plat.pdf) before choosing a binary. This workflow uses one compute node; network parallel setup is outside its scope.
+Use **Gaussian 16 Rev. C.02**, with the Linux AVX2 binary on a compatible host. Obtain licensed access through [Gaussian](https://gaussian.com/gaussian16/) or an existing institutional installation. Follow the official [UNIX binary installation instructions](https://gaussian.com/g16/g16bin_install.pdf) and check the [platform requirements](https://gaussian.com/g16/g16_plat.pdf); the listed C.02 Linux platforms include openSUSE Leap 42.3/15.x, SLES 12 SP4/15 and RHEL 8.3. Installation requires the appropriate Gaussian group membership. For an already installed Bourne-shell environment, adapt these paths:
 
-Start in an allocated compute environment with `g16` on PATH and site-configured writable Gaussian scratch storage. On managed clusters, load the site's C.02 module; module names and scheduler directives are site-specific.
+```sh
+export g16root=/location
+. "$g16root/g16/bsd/g16.profile"
+export GAUSS_SCRDIR=/path/to/existing/writable/scratch
+```
 
-| Input | Required preparation |
+`g16root` is the directory **above** `g16`. Scratch needs sufficient free space. Use the allocated CPU and memory limits when setting `%NProcShared` and `%Mem`.
+
+Prepare the molecular geometry, total charge and spin multiplicity, including hydrogens and intended isotopes. Supply the method, basis and gas/solution environment. Optimization and frequencies must use the **same** model chemistry, including basis, frozen-core treatment and solvent settings. A higher-level single-point calculation cannot replace the matching-level Hessian needed for meaningful frequencies.
+
+| File | Role |
 | --- | --- |
-| Molecular structure | Element symbols and Cartesian coordinates in angstroms; chemically reasonable starting geometry |
-| Electronic state | Total integer charge and spin multiplicity |
-| Model chemistry | Validated method, basis sets, any ECPs, dispersion and solvent settings |
-| Search goal | Local minimum, or an already prepared transition-state guess |
-| Resources | Allocated CPU cores, memory and scratch capacity; match Gaussian requests to the allocation |
+| `molecule.gjf` | Gaussian input, including route, molecular specification and any basis blocks |
+| `molecule.log` | Text output: convergence, final geometry, modes and thermochemistry |
+| `molecule.chk` | Named binary checkpoint retained for later calculations and force-constant reanalysis |
 
-Keep the same method, basis, ECP and other model settings for optimization and frequency evaluation. Frequencies at a geometry optimized with a different model do not validate that geometry. Supply any general-basis/ECP input sections required by the chosen model; the compact example below uses a built-in basis.
+Run in a dedicated job directory. Relative checkpoint paths resolve there. Choose distinct basenames for different molecules or conformers.
 
-## Prepare and run a job
+## Complete optimization and frequency example
 
-Save the following as `water.com`, including a blank line after the last atom. This is an illustrative minimum search, with example resource settings and water coordinates; replace them for the supplied system. Do not replace an established scientific model with this example's B3LYP/6-31G(d).
+Save this as `molecule.gjf`, retaining the blank lines and a blank line after the last atom:
 
 ```text
-%NProcShared=4
-%Mem=5GB
-%Chk=water.chk
+%Chk=molecule.chk
+%Mem=2GB
+%NProcShared=2
 # B3LYP/6-31G(d) Opt Freq
 
-Water minimum and frequency validation
+Water minimum and harmonic analysis
 
 0 1
-O   0.000000   0.000000   0.000000
-H   0.000000   0.000000   0.960000
-H   0.929422   0.000000  -0.240364
+O  0.000000  0.000000  0.000000
+H  0.758602  0.000000  0.504284
+H -0.758602  0.000000  0.504284
 
 ```
 
-`Opt` searches for a local minimum by default; `Freq` evaluates the final structure using the same model. Thermochemistry defaults are 298.15 K, 1 atm, unscaled frequencies and the most abundant isotopes. Read the temperature and pressure actually reported in the log. If supplied conditions differ, set them explicitly, for example `Temperature=298.0 Pressure=1.0` on the route line.
+The coordinates are Cartesian in angstroms. Water, the model chemistry and the resource values are replaceable examples. `0 1` denotes a neutral singlet and must match the supplied system. Gaussian first optimizes the geometry, then calculates frequencies there.
 
-From the directory containing the input, invoke Gaussian using a Linux shell:
+From the directory containing the input:
 
-```bash
-g16 < water.com > water.log
+```sh
+g16 < molecule.gjf > molecule.log
 ```
 
-The log contains the optimized coordinates, convergence diagnostics, frequencies, displacement vectors and thermochemistry. `%Chk=water.chk` names the checkpoint file relative to this working directory. Use distinct job/log/checkpoint names for each structure or retry; shell redirection replaces an existing log.
+For **Raman activities**, replace `Freq` with `Freq=Raman` in this same input; retain `Opt`. IR intensities are still computed. Raman is the default for Hartree-Fock and can be requested for DFT and MP2; MP2 Raman uses numerical differentiation and has additional cost. For a **solution calculation**, add an explicit option such as `SCRF=(PCM,Solvent=Ethanol)` to the combined route. Omit SCRF for the gas-phase example. Plain SCRF defaults to IEFPCM with water, so specify the intended solvent rather than relying on that default. PCM and SMD are different model choices; preserve the supplied model throughout optimization and frequencies.
 
-### Supplied transition-state guess
+For supplied general/mixed basis blocks or for reusing force constants at changed temperature, pressure or isotope masses, read [conditional input and reanalysis instructions](references/variants.md).
 
-Keep the supplied model and geometry, change the names, and replace `Opt` with `Opt=(TS,CalcFC)`. For the example model, the route becomes:
+## Read and assess the results
 
-```text
-# B3LYP/6-31G(d) Opt=(TS,CalcFC) Freq
-```
+Check the end of `molecule.log` for completion and inspect the optimization's maximum/RMS force and displacement convergence. An error termination, exhausted optimization or missing frequency/thermochemistry section leaves the characterization incomplete. Take the final optimized coordinates from the log, preserving atom identities, and retain the checkpoint; do not report the starting geometry as the optimized result.
 
-`TS` requests a transition-state search; `CalcFC` computes initial force constants. A minimum geometry is not automatically a useful TS guess. Keep the curvature test enabled; adding `NoEigenTest` does not establish a valid transition state. See [Opt options](https://gaussian.com/opt/) for search details.
+Examine the **regular vibrational modes** in `Frequencies --`, not just the separate `Low frequencies ---` diagnostic that includes translation and rotation. A minimum should have no imaginary vibrational modes; Gaussian reports imaginary frequencies as negative values. If a mode is negative or near zero, inspect its displacements and numerical convergence before classifying the structure. Do not discard a negative mode using an arbitrary numerical cutoff. A small IR intensity, including zero, does not mean the corresponding vibrational mode is absent.
 
-## Inspect the result
+The default full-matrix diagnostic should have near-zero external-motion modes (six for a nonlinear molecule). Significant values indicate numerical or geometry-convergence concerns and can undermine interpretation of low vibrational frequencies. The manual's low-frequency example improves after tighter optimization and a larger DFT grid. If needed, repeat the optimization and frequency calculation using `Opt=Tight` and an appropriate grid, for example `Int=UltraFine`; C.02 already uses UltraFine as its general DFT default. If the frequency step's exact Hessian reveals an unconverged geometry, the documented `Opt=CalcAll` route computes second derivatives during optimization and automatically performs the final frequency analysis. Keep the same model chemistry when repairing convergence.
 
-1. Find `Optimization completed.` and `Stationary point found.`, then inspect the final optimized geometry. A started job, an intermediate geometry or a converged electronic energy alone is insufficient.
-2. Confirm that the frequency calculation also completed. Read the `Frequencies --` rows in the harmonic vibrational analysis, in cm^-1, and inspect their associated displacement vectors.
-3. Classify the projected vibrational modes: no imaginary modes supports a local minimum; exactly one supports a first-order saddle point. Gaussian prints imaginary frequencies as negative values. For a proposed TS, verify that its imaginary-mode displacements describe the intended chemical motion. Multiple imaginary modes or the wrong motion do not validate the intended TS.
-4. Separately inspect the preliminary `Low frequencies ---` diagnostic, which includes rotations and translations. Do not count its near-zero entries as extra imaginary vibrations. Disagreement with the later vibrational frequencies can indicate contamination or inadequate convergence.
-
-For ambiguous soft modes, revisit convergence and integration accuracy rather than applying an arbitrary frequency cutoff. A DFT retry can use `Opt=Tight Int=UltraFine Freq`, or `Opt=(TS,CalcFC,Tight) Int=UltraFine Freq` for a TS. Repeat optimization and frequencies consistently. Gaussian also documents `Opt=CalcAll` when the exact Hessian reveals incomplete geometric convergence. See [frequency output and convergence diagnostics](https://gaussian.com/freq/) and the [vibrational-analysis note](https://gaussian.com/wp-content/uploads/dl/vib.pdf).
-
-## Read thermochemistry and report
-
-The thermochemistry block supplies these fields in Hartree per particle:
-
-| Log field | Meaning |
+| Output label | Meaning |
 | --- | --- |
-| `Zero-point correction` | ZPVE contribution |
-| `Thermal correction to Energy/Enthalpy/Gibbs Free Energy` | Corresponding correction, already including ZPVE |
-| `Sum of electronic and zero-point Energies` | Electronic energy plus ZPVE |
-| `Sum of electronic and thermal Energies/Enthalpies/Free Energies` | Corresponding corrected total |
+| `Frequencies --` | Harmonic wavenumbers, cm^-1; use the associated normal-mode displacements for assignments |
+| `IR Inten --` | IR intensities, km/mol |
+| `Raman Activ --` | Raman scattering activities, angstrom^4/amu; these are activities, not a broadened experimental spectrum |
+| `Zero-point correction` | Zero-point vibrational correction, Hartree/particle |
+| `Thermal correction to Energy/Enthalpy/Gibbs Free Energy` | Corrections to electronic energy; each already includes zero-point energy |
+| `Sum of electronic and ...` | Electronic energy plus the named correction; do not add zero-point energy again |
 
-Do not add ZPVE a second time to a thermal correction or corrected total. These are ideal-gas statistical-mechanical quantities with harmonic vibrations; soft internal rotations can strongly affect entropy. They are not automatically solution-standard-state free energies.
+Unspecified thermochemical settings are 298.15 K, 1 atmosphere, no frequency scaling and the most abundant isotopes. Record the actual temperature, pressure, isotope choices, any scale factor, model chemistry and solvent with the reported results. Report the matching corrected total for the desired quantity, and distinguish it from the raw correction. Preserve both the log and checkpoint when handing results onward.
 
-When vibrational data are requested, retain paired `Frequencies --` (cm^-1) and `IR Inten --` (km/mol) rows from the same completed analysis. These are harmonic stick-spectrum data; do not introduce an undocumented frequency scale or broadening.
+Thermochemical output uses ideal-gas statistical mechanics and harmonic vibrations. Low-frequency internal rotations can significantly affect entropy and Gibbs energy; harmonic totals alone may be inadequate for flexible molecules. Adding SCRF changes the electronic solvent model but does not automatically turn the printed harmonic ideal-gas thermochemistry into a solution-standard-state free energy. Calculated frequencies and activities are predictions; comparing them with measurements requires an explicitly supplied scaling or spectral-treatment protocol.
 
-For a same-level reaction comparison, use `delta_G = sum(nu_i * G_i)`, with positive stoichiometric coefficients for products and negative coefficients for reactants. Define the reactant reference explicitly for a barrier. Keep the energy definition, model and thermochemical conditions consistent; compare totals with totals, not with corrections.
+Consult the official [Opt](https://gaussian.com/opt/), [Freq](https://gaussian.com/freq/) and [SCRF](https://gaussian.com/scrf/) references when adapting the calculation type or solvent model.
 
-Geometry curvature does not certify electronic wavefunction stability. If that is in question, assess it separately using the documented [Stable facility](https://gaussian.com/stable/) before relying on the frequency result.
+## Mixed models and populations
 
-Return the final geometry, input/log/checkpoint paths, actual model and conditions, convergence status, imaginary-mode count and motion, and the selected energy/correction fields with units. Label incomplete calculations as incomplete and unresolved soft-mode cases as unresolved. A stationary-point classification supports a local calculation; it does not by itself prove global stability or reaction connectivity.
+Use the Gen/GenECP and angular-function rules in [conditional inputs](references/variants.md) for prepared Pd, Rh or other mixed-basis structures; element identity does not imply a universal method. For population analysis requested at the accepted geometry, keep the declared density and atom mapping. Gaussian's built-in `Pop=NPA` and the separately licensed external NBO7 interface are distinct. A population table does not replace convergence or frequency validation.
+
+When requesting populations during optimization, use the final natural-population table, preserving atom indices and density choice; initial and final tables can both appear. For downstream wavefunction analysis, convert the matching accepted checkpoint with `formchk molecule.chk molecule.fchk`; renaming a binary checkpoint does not format it.

@@ -1,6 +1,6 @@
 ---
 name: generative-design
-description: Generate and optimise novel small molecules with REINVENT 4 — de novo sampling from a chemical language model, scaffold decoration with LibInvent, fragment linking with LinkInvent, and similarity-constrained analogue generation with Mol2Mol. Use this skill to set up reinforcement-learning or curriculum runs, compose a multi-parameter scoring function from docking scores, predictive models, and physicochemical desirability, and read the resulting sampled sets. Also trigger on REINVENT, LibInvent, LinkInvent, Mol2Mol, scaffold hopping, R-group replacement, linker design, chemical language model, or reinforcement-learning molecule optimisation.
+description: "Configure and analyze local REINVENT 4 molecule generation and optimization, including de novo sampling, scaffold decoration, fragment linking and analog generation. Includes scoring/diversity helpers and a reference for alternative generative methods."
 license: MIT
 allowed-tools: Read Write Edit Bash
 compatibility: Requires Python 3.10+. The bundled scripts build REINVENT TOML configuration and parse sampled CSV output using only the standard library. Running a generation job needs REINVENT 4 installed from github.com/MolecularAI/REINVENT4 (not on PyPI, Apache-2.0) with its model priors, and an NVIDIA GPU for practical reinforcement-learning throughput.
@@ -162,8 +162,18 @@ filter was used. Confirm that any post-hoc assessment used a method absent from 
 report how many molecules a human actually looked at.
 
 
+## Additional workflows
+
+Use the primary instructions above for the default workflow. Read only the additional workflow needed for the task. Run its commands from its own directory.
+
+- [Generator Methods](modes/generator-methods/WORKFLOW.md): Select diffusion/JT-VAE alternatives or review broader optimization methods; use the primary scripts for local REINVENT configuration and result analysis.
+
+
 ## Source
 
 Adapted from [K-Dense-AI/drug-discovery-agent-skills](https://github.com/K-Dense-AI/drug-discovery-agent-skills/blob/d6b040531874bd9cfae5571ef7216246582a560c/skills/generative-design/SKILL.md) at `d6b040531874bd9cfae5571ef7216246582a560c`. Local changes cover package paths, required support files, and the selected workflow scope.
 
 Upstream terms: [LICENSE.md](LICENSE.md).
+
+
+Consolidated source record: [SOURCES.md](SOURCES.md).

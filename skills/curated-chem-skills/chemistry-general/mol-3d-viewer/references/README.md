@@ -25,26 +25,26 @@ pip install rdkit requests numpy
 
 ```bash
 # 生成可交互 3D 网页
-python3 scripts/mol_3d_viewer.py --smiles "CCO" --output ethanol.html --interactive
+python3 scripts/mol_3d_viewer.py --smiles "CCO" --output ethanol --html-only
 
 # 从名称生成 3D 结构
-python3 scripts/mol_3d_viewer.py --name "caffeine" --output caffeine.html --interactive
+python3 scripts/mol_3d_viewer.py --name "caffeine" --output caffeine --html-only
 
 # 生成静态 3D 图片
-python3 scripts/mol_3d_viewer.py --smiles "CCO" --output ethanol_3d.png
+python3 scripts/mol_3d_viewer.py --smiles "CCO" --output ethanol_3d --image-only
 ```
 
 ### 聚合物示例
 
 ```bash
 # 聚乙烯
-python3 scripts/mol_3d_viewer.py --smiles "*CC*" --output pe_3d.html --interactive
+python3 scripts/mol_3d_viewer.py --smiles "*CC*" --output pe_3d --html-only
 
 # 聚环氧乙烷
-python3 scripts/mol_3d_viewer.py --smiles "*OCC*" --output peo_3d.html --interactive
+python3 scripts/mol_3d_viewer.py --smiles "*OCC*" --output peo_3d --html-only
 
 # 从聚合物名称
-python3 scripts/mol_3d_viewer.py --name "poly[oxy(1-methylethylene)]" --output ppo_3d.html --interactive
+python3 scripts/mol_3d_viewer.py --name "poly[oxy(1-methylethylene)]" --output ppo_3d --html-only
 ```
 
 ## 输出示例
@@ -73,15 +73,15 @@ python3 ../iupac-to-smiles/scripts/iupac_to_smiles.py --name "poly[oxy(1-methyle
 
 # 2. 生成 3D 可交互网页
 SMILES=$(cat result.json | jq -r '.results[0].polymer_smiles')
-python3 scripts/mol_3d_viewer.py --smiles "$SMILES" --output ppo_3d.html --interactive
+python3 scripts/mol_3d_viewer.py --smiles "$SMILES" --output ppo_3d --html-only
 ```
 
 ### 与 mol_visualizer 配合
 
 ```bash
 # 2D + 3D 一起生成
-python3 ../mol-visualizer/scripts/mol_visualizer.py --smiles "CCO" --output ethanol_2d.png
-python3 scripts/mol_3d_viewer.py --smiles "CCO" --output ethanol_3d.html --interactive
+python3 ../mol-visualizer/scripts/mol_visualizer.py --smiles "CCO" --output ethanol_2d --image-only
+python3 scripts/mol_3d_viewer.py --smiles "CCO" --output ethanol_3d --html-only
 ```
 
 ## 技术细节

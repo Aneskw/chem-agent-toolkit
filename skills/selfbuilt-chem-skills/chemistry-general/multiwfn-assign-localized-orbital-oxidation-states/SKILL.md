@@ -1,67 +1,88 @@
 ---
 name: multiwfn-assign-localized-orbital-oxidation-states
-description: Use Multiwfn to localize occupied molecular orbitals and assign atomic or fragment oxidation states by LOBA, including threshold sensitivity checks. Select for a prepared wavefunction with basis and orbital information.
+description: Assign atomic or fragment oxidation states with Multiwfn LOBA from canonical or localized molecular
+  orbitals, and assess sensitivity to the electron-attribution threshold.
 ---
 
-# Assign oxidation states with localized orbitals in Multiwfn
+# Oxidation states from localized orbitals
 
-## Prepare the program and wavefunction
+Use Multiwfn 2026.11.29 to localize occupied orbitals when necessary, then apply threshold-based localized orbital bonding analysis (LOBA). The useful result is an electron-assignment model with explicit orbital provenance, threshold sensitivity and atom/fragment identity. It is distinct from natural partial charge or a bond-strength descriptor.
 
-Use **Multiwfn 2026.11.10**. Obtain the Windows 64-bit binary archive from the [official download page](http://sobereva.com/multiwfn/download.html), extract it, and retain the accompanying `settings.ini` and program resources. The example below uses Windows PowerShell. The [official 2026.11.3 manual](http://sobereva.com/multiwfn/misc/Multiwfn_manual_2026.11.3.pdf), sections 3.10.100, 3.22 and 4.8.4, documents this interface.
+## Prepare the input and workspace
 
-Required input is an externally prepared single-determinant SCF wavefunction, normally a Gaussian formatted checkpoint (`.fch`), containing basis functions, orbital coefficients and occupations. Geometry optimization, orbital generation, charge and spin selection are upstream tasks. A geometry-only file is insufficient. Preserve atom ordering for fragment definitions. If using effective core potentials, retain the wavefunction's atomic-charge information; use `.fch` for the localized output.
+Obtain the **2026.11.29** binary and matching manual from the [official download page](http://sobereva.com/multiwfn/). On Windows, extract the Win64 package and keep its runtime files together; no compilation is needed. The executable is `Multiwfn.exe`. For platform setup, consult manual §§2.1–2.3; the official Linux noGUI binary also supports this text workflow. Follow the distribution's license and `How to cite Multiwfn.pdf` when publishing results.
 
-Run in a writable analysis directory. Localization exports `new.fch` there and, by default, reloads it, replacing the orbitals in memory. Keep the original input separately and preserve any existing `new.fch` before another localization run.
+Supply a scientifically appropriate molecular wavefunction, atom identities/order, molecular charge, basis/ECP information and orbital provenance. Wavefunction calculation is external preparation. Coordinates or a density cube alone do not provide the occupied orbitals needed here.
 
-## Localize and run ordinary LOBA
+| Input mode | Required file and action |
+|---|---|
+| Canonical orbitals | Prefer `.fch`/`.fchk` containing basis functions, coefficients and occupations. Localize occupied orbitals first. Main function 19 supports restricted and unrestricted SCF wavefunctions; alpha and beta orbitals are treated separately. |
+| Already localized | Supply `.mwfn`, `.fch`/`.fchk` or `.molden` containing LMOs, NBOs or NLMOs with occupations. Record how they were generated and skip localization. The filename extension alone does not establish localization. |
 
-Adapt these example paths to the extracted executable, its settings file and your prepared wavefunction. Set the current directory to your analysis directory before launching:
+`.fch` and `.fchk` are equivalent formats. If only a Gaussian binary checkpoint is available, obtain a formatted checkpoint through Gaussian's `formchk` utility before this workflow. Do not treat arbitrary post-HF orbitals as a verified localization input.
+
+Use a separate working directory for each wavefunction/localization choice. Keep the original input separately and do not name it `new.fch`: localization exports **`new.fch` in the current working directory** and, by default, reloads it, replacing the orbital coefficients in memory. Preserve that localized file and the terminal transcript with the analysis.
+
+## Run the common path
+
+For example, put `molecule.fchk` in `D:\analysis\loba-case`. Replace these paths with the actual installation and case directory. Launch from PowerShell:
 
 ```powershell
-Set-Location 'C:\work\loba'
-& 'C:\Tools\Multiwfn\Multiwfn.exe' 'C:\work\inputs\complex.fch' -set 'C:\Tools\Multiwfn\settings.ini'
+Set-Location 'D:\analysis\loba-case'
+& 'C:\tools\Multiwfn_2026.11.29\Multiwfn.exe' 'molecule.fchk' -set 'C:\tools\Multiwfn_2026.11.29\settings.ini'
 ```
 
-At the interactive prompts, enter one value per line:
+The explicit `-set` avoids accidentally using another case's settings. Preserve the settings file used. The following blocks show **interactive input only**, one line per prompt; explanatory prose is not input.
+
+For canonical orbitals, at the main menu enter:
 
 ```text
 19
 1
+```
+
+This uses the default **Pipek–Mezey localization based on Mulliken populations**, localizing occupied orbitals only. Check that localization converges and that `new.fch` is exported/reloaded before proceeding. Do not analyze an unfinished localization. Do not reload the canonical input between localization and LOBA.
+
+If the wavefunction heavily uses diffuse functions, the manual cautions against PM–Mulliken localization. Before choosing `1` in menu 19, use `-6` and select `3` (Pipek–Mezey based on Becke populations), then localize occupied orbitals with `1`. This is more expensive and changes the localization model; record it and keep it fixed throughout the threshold sweep. Do not remove scientifically necessary diffuse functions merely to retain the default.
+
+For supplied localized orbitals, launch with that file instead and start here. With localized orbitals in memory, enter from the main menu:
+
+```text
 8
 100
 50
 ```
 
-| Entry | Operation |
-| --- | --- |
-| `19` → `1` | Localize occupied orbitals only; enough for LOBA. The default is Pipek–Mezey localization with Mulliken populations. |
-| `8` → `100` | Enter orbital composition analysis, then LOBA/mLOBA. LOBA itself uses **Hirshfeld** orbital compositions, independently of the localization population scheme. |
-| `50` | Ordinary LOBA threshold of **50 percent**, not a fractional input of 0.5. This is an illustrative starting choice. |
+`8` opens orbital composition analysis, `100` opens LOBA/mLOBA, and `50` is a **percentage**, not the fraction `0.50`. It requests LOBA. Current LOBA attribution uses **Hirshfeld orbital compositions**; this is separate from the population method used to localize the orbitals. Entering `m` would select mLOBA, a different assignment rule, so it does not implement a LOBA threshold comparison.
 
-Before entering `8`, check that localization reports `Successfully converged!` and that `new.fch` has been loaded. Do not interpret an unconverged localization. `Warning: Convergence failed!` requires revisiting the localization settings; errors about missing basis information or a non-SCF wavefunction require an appropriate upstream input.
+## Fragments and threshold sensitivity
 
-When diffuse functions are heavily used, the default PM-Mulliken localization can mislead. In menu `19`, enter `-6`, then `3` for PM-Becke, then `1` to localize occupied orbitals. PM-Becke is more expensive. Record the localization method used; do not confuse it with LOBA's Hirshfeld composition analysis.
-
-## Inspect, compare and retain results
-
-LOBA prints `Oxidation state of atom`, with atom index and element, followed by `The sum of oxidation states`. These are oxidation-state assignments, distinct from atomic partial charges. Copy the console output into an analysis record, and retain `new.fch` under a descriptive name for later inspection or reuse.
-
-At the repeated LOBA threshold prompt, enter `60` to compare with `50` without relocalizing. The manual suggests 50–60% as a useful range for transition-metal assignments. Treat these as sensitivity checks, not universal correctness criteria or paper-specific settings. Report both assignments if they differ.
-
-Ordinary LOBA attributes an occupied localized orbital's electrons to an atom only when that atom's composition is **strictly greater** than the threshold. Occupation weights matter: a doubly occupied orbital contributes two electrons. Because some electrons can remain unattributed, or be attributed more than once at low thresholds, the sum of atomic oxidation states need not equal the net molecular charge. A mismatch is an interpretation diagnostic, not an automatic program failure; do not adjust the threshold merely to force a desired charge sum.
-
-For a fragment, remain at the LOBA threshold prompt and enter:
+Read the printed `Oxidation state of atom ...` lines and `The sum of oxidation states`. For a chemically defined fragment, use `-1` at the LOBA threshold prompt, supply its atom indices, then enter the threshold. For example:
 
 ```text
 -1
-1,3-5,9
+1-5,7-11
 50
 ```
 
-Replace `1,3-5,9` with the **1-based atom indices** of your actual fragment; these example indices have no chemical meaning for an arbitrary input. Multiwfn then prints `Oxidation state of the fragment` alongside the atomic results. Ordinary LOBA applies the threshold to the **summed fragment contribution** of each orbital, so its fragment result need not equal the sum of its atomic assignments. Enter `-1` again to redefine the fragment. Enter `0` to leave LOBA; follow the displayed menus back to the main menu and use `q` to quit.
+Here `1-5,7-11` is the manual's illustrative ferrocene fragment, **not a selection for an arbitrary molecule**. Build the selection from the loaded file's atom numbering and verify its composition. The fragment oxidation state is printed alongside the atomic results. LOBA assigns fragment electrons from the **combined fragment contribution to each orbital**; do not replace this by summing the separately thresholded atomic oxidation states. Redefine the fragment with `-1` when another selection is needed, and retain its indices with every result.
 
-Record the input identity, charge/spin, atom-index mapping, program version, localization method, threshold, atomic table, printed total and any fragment result. For attribution diagnostics, set `outmedinfo=1` in the selected `settings.ini` before starting Multiwfn; it prints which orbital electrons were assigned.
+At the same threshold prompt, enter further percentages to repeat the attribution on the same localized orbitals. For an initial comparison, `50` and `60` follow the manual's examples; choose additional thresholds to address the supplied chemical question and resolve changes. Record the exact tested values. These examples are not a universal acceptance interval. Keep wavefunction, localized orbitals, localization settings, attribution method and fragment membership fixed; changing these defines a separate comparison.
 
-## Optional methodological alternative
+Preserve a compact result table, for example:
 
-Entering `m` instead of a number selects **modified LOBA (mLOBA)**. Label that result separately. It assigns each orbital's electrons to its largest atomic contributor, eliminating the threshold and conserving total charge for the usual integer-occupation case. Symmetry can produce unequal assignments to equivalent atoms; a chemically meaningful fragment can help interpret that case. For mLOBA, the fragment result is the sum of its atomic assignments. Do not silently substitute mLOBA when ordinary LOBA was requested.
+| Threshold (%) | Target atom OS | Fragment OS and indices, if used | Sum of all atomic OS |
+|---|---|---|---|
+| actual tested value | transcribed output | transcribed output | transcribed output |
+
+Also retain the full atomic output, input/localized filenames, Multiwfn version, wavefunction method/basis/ECP and localization provenance. LOBA results are printed to the terminal; `new.fch` is the localized wavefunction artifact, not a results table. Copy or capture the terminal output and save the table explicitly; do not assume a separate LOBA report file is produced.
+
+## Interpret and report
+
+An oxidation state reflects the electrons attributed by the chosen model. In LOBA an occupied orbital's electrons are assigned when the atom or fragment contribution exceeds the selected threshold, counting its occupation. Sensitivity to the threshold is therefore part of the result.
+
+Compare the sum of **all atomic** oxidation states with the known molecular charge. Agreement supports a consistent total assignment but does not establish unique atomic values. A mismatch exposes an incomplete/inconsistent global assignment at those settings; do not present that set as a charge-conserving description of the entire molecule. It can coexist with a stable target-metal value. Report that distinction explicitly rather than forcing the sum to agree or silently discarding ligand results. A fragment can give a meaningful collective assignment where separate atomic assignments are unsuitable.
+
+Report a target value as stable **over the actual tested thresholds**, with the localization and attribution methods. If it changes, report the observed alternatives and thresholds; choosing a convenient threshold does not resolve the ambiguity. This workflow does not establish statistical uncertainty or confidence intervals.
+
+Use the [matching manual](http://sobereva.com/multiwfn/misc/Multiwfn_manual_2026.11.29.pdf), §3.10.100 for attribution rules, §4.8.4 for atom/fragment examples and §3.22 for localization settings or convergence problems. Missing basis/orbital data, failed file loading or failed localization must be resolved before interpreting a LOBA assignment.

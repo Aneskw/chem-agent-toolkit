@@ -1,62 +1,19 @@
-# FAIRChem Fine-Tuning Example: Softening Dataset
+# WBM Fairchem fine-tuning example
 
-This example demonstrates how to fine-tune the `uma-s-1p1` foundation model on a [softening dataset](https://figshare.com/articles/dataset/WBM_high_energy_states/27307776?file=50005317) containing high-energy crystal structures.
+The upstream example fine-tunes UMA on labelled high-energy crystal structures
+from the [WBM softening dataset](https://figshare.com/articles/dataset/WBM_high_energy_states/27307776?file=50005317).
+Supply a JSON subset containing structure, energy, force and raw VASP stress
+labels; the original private subset is not bundled.
 
-## Goal
-To document a functional 10-epoch fine-tuning workflow on challenging high-energy VASP data, proving the stability of the FAIRChem fine-tuning when thermodynamic constraints (energy, forces, and particularly stress units) are aligned correctly.
-
-## Instructions
-
-### 1. Prepare Training Data
-The dataset is processed using the `prepare_fairchem_data.py` script. The training data must contain `structure` (pymatgen dict) or `atoms`, along with labeled properties.
-
-Because the raw `vasp_s` labels in this WBM extraction are recorded in `kB`, we MUST pass the `--vasp-stress-conversion` flag to multiply them by `-1/1602.1766208` during extraction. The script also automatically unravels multi-layer dictionaries (e.g., `{wbm_id: [{config_id: {data}}]}`).
+From the skill directory:
 
 ```bash
-# Execute the data preparation and runner script
-bash examples/fairchem-wbm-finetune/run.sh
+bash examples/fairchem-wbm-finetune/run.sh /absolute/path/to/WBM_subset.json /absolute/path/to/new_run
 ```
 
-Under the hood, the `run.sh` script executes the following data preparation command:
-```bash
-python scripts/prepare_fairchem_data.py \
-    --data private_data/WBM_subset_200_configs.json \
-    --model uma-s-1p1 \
-    --task-name omat \
-    --epochs 10 \
-    --lr 1e-4 \
-    --batch-size 2 \
-    --freeze-backbone \
-    --output-dir examples/fairchem-wbm-finetune \
-    --vasp-stress-conversion
-```
-
-### 2. Run FAIRChem Trainer
-The script generates a `uma_sm_finetune_template.yaml` file compatible with the `fairchem-train` CLI. Run the actual training loop:
-
-```bash
-cd examples/fairchem-wbm-finetune
-scripts/_vendor/venv/run fairchem fairchem-train --config-yml uma_sm_finetune_template.yaml
-```
-
-### 3. Extract Training Logs
-Once training converges, extract the diagnostic learning curves (energy, forces, and stress MAE) from the generated logs to evaluate performance.
-
-```bash
-scripts/_vendor/venv/run fairchem python scripts/extract_fairchem_logs.py \
-    --log-file examples/fairchem-wbm-finetune/tensorboard/uma_sm_finetune*/train.log \
-    --output-dir examples/fairchem-wbm-finetune
-```
-
-## Expected Outputs
-This directory contains the artifacts generated from a 10-epoch execution of the above commands over the isolated 200 structures (split structurally 90/10 into train/validation).
-
-- `lmdb_output/`: Contains the generated LMDB datasets and the `uma_sm_finetune_template.yaml` configuration file.
-- `runs/run_10ep/`: Contains the FairChem native training outputs, checkpoints, and logs.
-- `training_history.json`: Parsed loss and MAE metrics extracted across epochs natively from FairChem's logs.
-- `training_history.png`: Standardized loss degradation 2x2 grid plot proving model convergence without catastrophic divergence.
-
----
-
-**Author:** Bowen Deng
-**Contact:** [GitHub @learningmatter-mit](https://github.com/learningmatter-mit)
+The runner prepares databases, generates the configuration, trains for 10 epochs,
+and extracts metrics. It converts raw VASP kB stress to eV/Å³ with the factor
+`-1/1602.1766208`. Remove that option for data already in eV/Å³.
+The supplied YAML and training history are upstream example artifacts;
+new results are written to the selected run directory.
+For individual commands and input requirements, see [SKILL.md](../../SKILL.md).

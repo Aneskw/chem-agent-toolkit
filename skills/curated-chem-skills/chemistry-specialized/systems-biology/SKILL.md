@@ -339,7 +339,7 @@ Four more small, previously-undocumented tool families, live-tested below. Two o
 
 ### GOAPI: direct GO term/gene-annotation lookup
 
-`GOAPI_get_term`, `GOAPI_get_gene_functions`, `GOAPI_get_genes_by_function` (`go_api_tools.json`) hit the GO API directly. **Overlap note**: this is a *different* tool family from `GO_get_annotations_for_gene` / `GO_get_term_by_id` / `GO_get_term_details` (`gene_ontology_tools.json`), which several other skills — `tooluniverse-target-research`, `tooluniverse-gene-enrichment`, `tooluniverse-structural-variant-analysis` — already document for the same purpose. Prefer those existing tools if you're already using them elsewhere in a workflow; reach for GOAPI when its CURIE-based gene addressing (below) or its reverse "genes by function" lookup is specifically what you need.
+`GOAPI_get_term`, `GOAPI_get_gene_functions`, `GOAPI_get_genes_by_function` (`go_api_tools.json`) hit the GO API directly. **Overlap note**: this is a *different* tool family from `GO_get_annotations_for_gene` / `GO_get_term_by_id` / `GO_get_term_details` (`gene_ontology_tools.json`), which several other skills — `target-research`, `tooluniverse-gene-enrichment`, `tooluniverse-structural-variant-analysis` — already document for the same purpose. Prefer those existing tools if you're already using them elsewhere in a workflow; reach for GOAPI when its CURIE-based gene addressing (below) or its reverse "genes by function" lookup is specifically what you need.
 
 - `GOAPI_get_term(go_id="GO:0006281")` → term label + full definition + PMID xrefs (verified live: "GO:0006281" = "DNA repair", correct definition returned).
 - `GOAPI_get_gene_functions(gene_id=..., rows=, aspect=)` → **gotcha, verified live**: `gene_id` must be a CURIE (`"HGNC:11998"`, `"UniProtKB:P04637"`, `"MGI:MGI:98834"`), not a bare gene symbol — `gene_id="TP53"` fails with a 400, `gene_id="UniProtKB:P04637"` succeeds and returns real GO terms with `evidence_type`/`evidence_label`/`provided_by`/`references` per annotation (e.g. p53 → "negative regulation of cell population proliferation", IMP evidence from UniProt, PMID:10962037).
@@ -372,3 +372,6 @@ Four more small, previously-undocumented tool families, live-tested below. Two o
 Adapted from [mims-harvard/ToolUniverse](https://github.com/mims-harvard/ToolUniverse/blob/23168a559128900f743be48f4094e4b99596f672/skills/tooluniverse-systems-biology/SKILL.md) at `23168a559128900f743be48f4094e4b99596f672`. Local changes cover package paths, required support files, and the selected workflow scope.
 
 Upstream terms: [LICENSE](LICENSE).
+
+
+Consolidated source record: [SOURCES.md](SOURCES.md).

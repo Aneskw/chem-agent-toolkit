@@ -1,6 +1,6 @@
 ---
 name: binding-site-analysis
-description: Decide whether a protein has a pocket worth targeting, and where it is, before committing to a docking or design campaign. Use this skill to run fpocket cavity detection, rank cavities by druggability and volume, compare apo and holo conformations to spot induced fit, identify allosteric and cryptic cavities that only open in simulation, and convert a chosen cavity into the search box coordinates a docking run needs. Also trigger on fpocket, cavity detection, druggability score, alpha sphere, cryptic pocket, allosteric site, pocket volume, hotspot mapping, or undruggable target assessment.
+description: "Detect and assess protein binding pockets with fpocket or P2Rank, compare pocket sites, and define docking boxes from pockets, ligands or residues. Use for binding-site detection, pocket prioritization and docking-site preparation."
 license: MIT
 allowed-tools: Read Write Edit Bash
 compatibility: Requires Python 3.10+. The bundled scripts parse fpocket output and emit box coordinates using only the standard library. Detecting cavities needs the fpocket binary (conda-forge or apt, MIT) on PATH. Cryptic-cavity workflows additionally need a molecular dynamics engine; no GPU is required for static detection.
@@ -150,8 +150,18 @@ ligands were stripped. If a known ligand exists, say whether the detector recove
 a predicted cryptic pocket a hypothesis until a fragment soak or thermal shift confirms it.
 
 
+## Additional workflows
+
+Use the primary instructions above for the default workflow. Read only the additional workflow needed for the task. Run its commands from its own directory.
+
+- [Pocket Detection](modes/pocket-detection/WORKFLOW.md): Run fpocket or P2Rank detection and visualization; use the primary workflow for pocket assessment and box reporting.
+
+
 ## Source
 
 Adapted from [K-Dense-AI/drug-discovery-agent-skills](https://github.com/K-Dense-AI/drug-discovery-agent-skills/blob/d6b040531874bd9cfae5571ef7216246582a560c/skills/binding-site-analysis/SKILL.md) at `d6b040531874bd9cfae5571ef7216246582a560c`. Local changes cover package paths, required support files, and the selected workflow scope.
 
 Upstream terms: [LICENSE.md](LICENSE.md).
+
+
+Consolidated source record: [SOURCES.md](SOURCES.md).

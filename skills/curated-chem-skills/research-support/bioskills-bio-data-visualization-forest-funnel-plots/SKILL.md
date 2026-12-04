@@ -276,3 +276,6 @@ funnel(res, level = c(90, 95, 99), shade = c('white', 'gray55', 'gray75'),
 Adapted from [GPTomics/bioSkills](https://github.com/GPTomics/bioSkills/blob/d91ed3d563019e649dc854c56ccd62551359488a/data-visualization/forest-funnel-plots/SKILL.md) at `d91ed3d563019e649dc854c56ccd62551359488a`. Local changes cover package paths, required support files, and the selected workflow scope.
 
 Upstream terms: [LICENSE](LICENSE).
+
+
+Consolidated source record: [SOURCES.md](SOURCES.md).

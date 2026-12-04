@@ -657,7 +657,7 @@ def plot_gp_model_1d(
 
     n_rounds = int(round_labels.max()) + 1
 
-    cmap = plt.cm.get_cmap("tab10", n_rounds)
+    cmap = plt.get_cmap("tab10", n_rounds)
 
 
 
@@ -949,7 +949,7 @@ def plot_gp_model_2d(
 
     n_rounds = int(round_labels.max()) + 1
 
-    cmap_rounds = plt.cm.get_cmap("tab10", n_rounds)
+    cmap_rounds = plt.get_cmap("tab10", n_rounds)
 
     X_phys = X_norm * (hi - lo) + lo
 

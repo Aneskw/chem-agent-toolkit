@@ -313,7 +313,10 @@ def _optimize_ff_conf(mol, conf_id: int, ff: str) -> Tuple[bool, str, Optional[f
             if props is not None:
                 ff_obj = AllChem.MMFFGetMoleculeForceField(mol, props, confId=conf_id)
                 if ff_obj is not None:
-                    ff_obj.Minimize()
+                    status = ff_obj.Minimize(maxIts=1000)
+                    if status != 0:
+                        _eprint("[WARN] MMFF94s did not converge; excluding this conformer from energy ranking.")
+                        return False, "mmff94s", None
                     energy = ff_obj.CalcEnergy()
                     return True, "mmff94s", energy
         except Exception:
@@ -324,7 +327,10 @@ def _optimize_ff_conf(mol, conf_id: int, ff: str) -> Tuple[bool, str, Optional[f
         try:
             ff_obj = AllChem.UFFGetMoleculeForceField(mol, confId=conf_id)
             if ff_obj is not None:
-                ff_obj.Minimize()
+                status = ff_obj.Minimize(maxIts=1000)
+                if status != 0:
+                    _eprint("[WARN] UFF did not converge; excluding this conformer from energy ranking.")
+                    return False, "uff", None
                 energy = ff_obj.CalcEnergy()
                 return True, "uff", energy
         except Exception:

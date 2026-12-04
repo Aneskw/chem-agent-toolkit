@@ -18,7 +18,7 @@ The PRIDE Archive (ProteomicsIDEntifications database) at EMBL-EBI is the world'
 - Finding similar projects to one of interest for reanalysis or cross-study comparison
 - Fetching SDRF (Sample-Data Relationship Format) files for projects so you can model the sample-to-MS-run mapping programmatically
 - Discovering valid filter values via faceted search before constructing a structured query
-- For protein sequences, Swiss-Prot annotations, and ID mapping use `uniprot-protein-database`
+- For protein sequences, Swiss-Prot annotations, and ID mapping use `bioskills-bio-uniprot-access`
 - For protein domain and family classification use `interpro-database` — PRIDE only reports project-level occurrence, not domain-level features
 - **PRIDE v3 has no `/peptides`, `/psms`, or `/proteins?proteinAccession=` endpoints** — if you need peptide- or PSM-level data, download the RESULT files from `/projects/{accession}/files` and parse them with `pyteomics` or a search-engine-specific reader
 
@@ -644,7 +644,7 @@ for prefix in ["alzheimer", "single cell", "brca"]:
 
 ## Related Skills
 
-- `uniprot-protein-database` — UniProt sequences, Swiss-Prot annotations, ID mapping; pair with PRIDE protein lookups to enrich each UniProt accession with sequence and functional information
+- `bioskills-bio-uniprot-access` — UniProt sequences, Swiss-Prot annotations, ID mapping; pair with PRIDE protein lookups to enrich each UniProt accession with sequence and functional information
 - `interpro-database` — Protein domain architecture (Pfam, SMART, PANTHER) for proteins reported in PRIDE
 - `pdb-database` — Resolved 3D structures for proteins with PRIDE evidence
 - `pyteomics` (off-skill Python library) — Parse mzIdentML / mzML / mzTab files downloaded from `/projects/{accession}/files`; the path for spectrum- and PSM-level analysis now that the REST API no longer exposes those

@@ -318,7 +318,10 @@ def relax_conformers(
 
             opt = FIRE(atoms, logfile=None)
 
-            opt.run(fmax=fmax, steps=500)
+            converged = opt.run(fmax=fmax, steps=500)
+            if not converged:
+                logger.warning(f"Conformer {i} did not converge; excluded from ranking.")
+                continue
 
             energy = atoms.get_potential_energy()
 
@@ -845,6 +848,8 @@ def main():
     # 3. Relax
 
     relaxed_data = relax_conformers(initial_atoms, wrapper, args.fmax)
+    if not relaxed_data:
+        raise RuntimeError("No conformer optimization converged; no ranking or weights were produced.")
 
 
 

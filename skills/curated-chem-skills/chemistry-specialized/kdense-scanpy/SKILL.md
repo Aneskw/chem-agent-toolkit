@@ -1,6 +1,6 @@
 ---
 name: kdense-scanpy
-description: Performs Scanpy single-cell RNA-seq QC, normalization, HVG selection, PCA/UMAP/t-SNE, clustering, exploratory marker ranking, pseudobulk preparation, visualization, and Seurat or SingleCellExperiment RDS conversion to h5ad. Applies to established exploratory scRNA-seq workflows with explicit count and expression provenance; complementary skills cover scvi-tools models and AnnData format details.
+description: "Analyze single-cell RNA-seq data with Scanpy: QC, normalization, integration, clustering, markers, annotation and plots. Includes a staged human/mouse 10x workflow with descriptive or donor-aware comparative analysis."
 license: BSD-3-Clause
 compatibility: Requires Python 3.12+ and Scanpy; tested with Python 3.13, Scanpy 1.12.4, and AnnData 0.13.4. Optional integrations need separate packages; R conversion needs R. Local analysis needs no credentials or network.
 metadata:
@@ -360,8 +360,18 @@ the author list, year, and version from that record. If the record lists a journ
 or publisher DOI, cite the published version instead.
 
 
+## Additional workflows
+
+Use the primary instructions above for the default workflow. Read only the additional workflow needed for the task. Run its commands from its own directory.
+
+- [Condition Comparison](modes/condition-comparison/WORKFLOW.md): Use the staged 10x human/mouse workflow for descriptive or donor-aware comparative analysis; use the primary toolkit for general Scanpy operations.
+
+
 ## Source
 
 Adapted from [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills/blob/c21d13b3cc2894680229ba9959a53281acb9200e/skills/scanpy/SKILL.md) at `c21d13b3cc2894680229ba9959a53281acb9200e`. Local changes cover package paths, required support files, and the selected workflow scope.
 
 Upstream terms: [LICENSE.md](LICENSE.md).
+
+
+Consolidated source record: [SOURCES.md](SOURCES.md).

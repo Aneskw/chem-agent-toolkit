@@ -227,3 +227,6 @@ uvx dpdata data.xyz -i extxyz -O deepmd_data -o deepmd/npy -t H C N O
 Adapted from [jinzhezenggroup/computational-chemistry-agent-skills](https://github.com/jinzhezenggroup/computational-chemistry-agent-skills/blob/8ab83a96292bb4d13ba7e4a2b015015f0332e8cc/tools/dpdata-cli/SKILL.md) at `8ab83a96292bb4d13ba7e4a2b015015f0332e8cc`. Local changes cover package paths, required support files, and the selected workflow scope.
 
 Upstream terms: [LICENSE](LICENSE).
+
+
+Consolidated source record: [SOURCES.md](SOURCES.md).

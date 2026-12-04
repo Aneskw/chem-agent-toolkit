@@ -1,6 +1,7 @@
 ---
 name: sobeda-decompose-catalyst-substrate-interactions
-description: Use sobEDA with Gaussian and Multiwfn to decompose fixed-geometry catalyst–substrate interaction energies and combine them with separately prepared distortion energies for activation-strain comparisons.
+description: Use sobEDA with Gaussian and Multiwfn to decompose fixed-geometry catalyst–substrate interaction energies
+  and combine them with separately prepared distortion energies for activation-strain comparisons.
 ---
 
 # Fragment interaction and distortion energies with sobEDA
@@ -136,3 +137,5 @@ Delta E    = E_distort + E_int
 Convert Hartree differences to the same units before adding the terms. For a transition-state complex and its optimized reactants, this gives the electronic activation-strain comparison. Counterpoise changes the reference convention: do not substitute complex-basis fragment energies from `iCP=1` for own-basis distortion energies and claim an uncorrected electronic barrier. Keep the chosen convention explicit.
 
 Report the geometry, fragment definitions/states, computational level, counterpoise choice, components and distortion references. Free-energy barriers need separate thermochemical and solvent contributions. For method details and publication attribution, use the [sobEDA guide and original-method reference](https://sobereva.com/685) and [Multiwfn citation requirements](https://sobereva.com/multiwfn/download.html).
+
+For a complete B3LYP-D3(BJ) two-fragment weak-interaction example with a complex-basis counterpoise convention, read [the alternate example](references/weak-interaction-example.md). Its functional-specific Link 608 input differs from the TPSSh example; do not exchange identifiers or dispersion constants.

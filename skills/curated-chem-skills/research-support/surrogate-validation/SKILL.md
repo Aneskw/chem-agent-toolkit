@@ -213,7 +213,7 @@ def nested_group_cv(
         search.fit(X.iloc[train_idx], y[train_idx], groups=inner_groups)
         pred = search.predict(X.iloc[test_idx])
         mae = mean_absolute_error(y[test_idx], pred)
-        rmse = mean_squared_error(y[test_idx], pred, squared=False)
+        rmse = (mean_squared_error(y[test_idx], pred) ** 0.5)
         all_true.extend(y[test_idx])
         all_pred.extend(pred)
         fold_reports.append({

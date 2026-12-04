@@ -1,6 +1,6 @@
 ---
 name: paper-card
-description: Write a structured, verified summary (card) of one research paper where every claim carries a page, a verbatim quote and the numbers it rests on, checked by script against the source text and then by a second independent reviewer. Use when summarizing a paper so its results can be cited, building an evidence table (study design, sample size, main effect, stated limitations) across included studies, extracting results from full text, or when an AI summary must be trustworthy enough to cite, including when the abstract and results disagree. Catches invented numbers, misquotes and correct numbers attached to the wrong claim.
+description: "Create evidence-linked reading cards from scientific papers. Choose a concise source-linked summary or a fixed 16-section deep-reading card with evidence-audit helpers."
 license: MIT
 compatibility: Python 3.9+ standard library. Needs the paper as page-marked Markdown (paper-corpus-rag/scripts/paper_convert.py, or any converter that writes page markers).
 metadata:
@@ -88,8 +88,18 @@ bibliographic record), `fulltext-acquisition` (getting the PDF), `literature-rev
 `systematic-review-prisma` (data extraction for reviews), `scholar-evaluation`.
 
 
+## Additional workflows
+
+Use the primary instructions above for the default workflow. Read only the additional workflow needed for the task. Run its commands from its own directory.
+
+- [Structured Paper Card](modes/structured-paper-card/WORKFLOW.md): Produce the fixed 16-section deep-reading card and run its evidence audit; use the primary format for a concise evidence-linked card.
+
+
 ## Source
 
 Adapted from [KalarisLabs/research-agent-skills](https://github.com/KalarisLabs/research-agent-skills/blob/a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa/skills/paper-card/SKILL.md) at `a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa`. Local changes cover package paths, required support files, and the selected workflow scope.
 
 Upstream terms: [LICENSE](LICENSE).
+
+
+Consolidated source record: [SOURCES.md](SOURCES.md).

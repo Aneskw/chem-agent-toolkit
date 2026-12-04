@@ -94,7 +94,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "database-access/batch-downloads"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-database-access-batch-downloads"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-batch-downloads"
+      ]
     },
     {
       "path": "bioskills-bio-data-visualization-color-palettes",
@@ -102,7 +112,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "data-visualization/color-palettes"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-data-visualization-color-palettes"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-data-visualization-color-palettes"
+      ]
     },
     {
       "path": "bioskills-bio-data-visualization-dimensionality-reduction-plots",
@@ -110,7 +130,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "data-visualization/dimensionality-reduction-plots"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-data-visualization-dimensionality-reduction-plots"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-data-visualization-dimensionality-reduction-plots"
+      ]
     },
     {
       "path": "bioskills-bio-data-visualization-distribution-plots",
@@ -118,7 +148,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "data-visualization/distribution-plots"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-data-visualization-distribution-plots"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-data-visualization-distribution-plots"
+      ]
     },
     {
       "path": "bioskills-bio-data-visualization-flow-and-transition-plots",
@@ -126,7 +166,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "data-visualization/flow-and-transition-plots"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-data-visualization-flow-and-transition-plots"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-data-visualization-flow-and-transition-plots"
+      ]
     },
     {
       "path": "bioskills-bio-data-visualization-forest-funnel-plots",
@@ -134,7 +184,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "data-visualization/forest-funnel-plots"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-data-visualization-forest-funnel-plots"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-data-visualization-forest-funnel-plots"
+      ]
     },
     {
       "path": "bioskills-bio-data-visualization-ggplot2-fundamentals",
@@ -142,7 +202,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "data-visualization/ggplot2-fundamentals"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-data-visualization-ggplot2-fundamentals"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-data-visualization-ggplot2-fundamentals"
+      ]
     },
     {
       "path": "bioskills-bio-data-visualization-heatmaps-clustering",
@@ -150,7 +220,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "data-visualization/heatmaps-clustering"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-data-visualization-heatmaps-clustering"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-data-visualization-heatmaps-clustering"
+      ]
     },
     {
       "path": "bioskills-bio-data-visualization-interactive-visualization",
@@ -158,7 +238,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "data-visualization/interactive-visualization"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-data-visualization-interactive-visualization"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-data-visualization-interactive-visualization"
+      ]
     },
     {
       "path": "bioskills-bio-data-visualization-matplotlib-fundamentals",
@@ -166,7 +256,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "data-visualization/matplotlib-fundamentals"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-data-visualization-matplotlib-fundamentals"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-data-visualization-matplotlib-fundamentals"
+      ]
     },
     {
       "path": "bioskills-bio-data-visualization-multipanel-figures",
@@ -174,7 +274,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "data-visualization/multipanel-figures"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-data-visualization-multipanel-figures"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-data-visualization-multipanel-figures"
+      ]
     },
     {
       "path": "bioskills-bio-data-visualization-network-visualization",
@@ -182,7 +292,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "data-visualization/network-visualization"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-data-visualization-network-visualization"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-data-visualization-network-visualization"
+      ]
     },
     {
       "path": "bioskills-bio-data-visualization-statistical-annotation",
@@ -190,7 +310,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "data-visualization/statistical-annotation"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-data-visualization-statistical-annotation"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-data-visualization-statistical-annotation"
+      ]
     },
     {
       "path": "bioskills-bio-data-visualization-upset-plots",
@@ -198,7 +328,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "data-visualization/upset-plots"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-data-visualization-upset-plots"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-data-visualization-upset-plots"
+      ]
     },
     {
       "path": "bioskills-bio-data-visualization-volcano-and-ma-plots",
@@ -206,7 +346,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "data-visualization/volcano-and-ma-plots"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-data-visualization-volcano-and-ma-plots"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-data-visualization-volcano-and-ma-plots"
+      ]
     },
     {
       "path": "bioskills-bio-entrez-fetch",
@@ -214,7 +364,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "database-access/entrez-fetch"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-database-access-entrez-fetch"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-entrez-fetch"
+      ]
     },
     {
       "path": "bioskills-bio-entrez-link",
@@ -222,7 +382,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "database-access/entrez-link"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-database-access-entrez-link"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-entrez-link"
+      ]
     },
     {
       "path": "bioskills-bio-entrez-search",
@@ -230,7 +400,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "database-access/entrez-search"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-database-access-entrez-search"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-entrez-search"
+      ]
     },
     {
       "path": "bioskills-bio-experimental-design-batch-design",
@@ -238,7 +418,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "experimental-design/batch-design"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-experimental-design-batch-design"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-experimental-design-batch-design"
+      ]
     },
     {
       "path": "bioskills-bio-experimental-design-multiple-testing",
@@ -246,7 +436,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "experimental-design/multiple-testing"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-experimental-design-multiple-testing"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-experimental-design-multiple-testing"
+      ]
     },
     {
       "path": "bioskills-bio-experimental-design-power-analysis",
@@ -254,7 +454,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "experimental-design/power-analysis"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-experimental-design-power-analysis"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-experimental-design-power-analysis"
+      ]
     },
     {
       "path": "bioskills-bio-experimental-design-randomization-blocking",
@@ -262,7 +472,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "experimental-design/randomization-blocking"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-experimental-design-randomization-blocking"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-experimental-design-randomization-blocking"
+      ]
     },
     {
       "path": "bioskills-bio-experimental-design-sample-size",
@@ -270,7 +490,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "experimental-design/sample-size"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-experimental-design-sample-size"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-experimental-design-sample-size"
+      ]
     },
     {
       "path": "bioskills-bio-machine-learning-biomarker-discovery",
@@ -278,7 +508,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "machine-learning/biomarker-discovery"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-machine-learning-biomarker-discovery"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-machine-learning-biomarker-discovery"
+      ]
     },
     {
       "path": "bioskills-bio-machine-learning-model-validation",
@@ -286,7 +526,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "machine-learning/model-validation"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-machine-learning-model-validation"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-machine-learning-model-validation"
+      ]
     },
     {
       "path": "bioskills-bio-machine-learning-omics-classifiers",
@@ -294,7 +544,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "machine-learning/omics-classifiers"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-machine-learning-omics-classifiers"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-machine-learning-omics-classifiers"
+      ]
     },
     {
       "path": "bioskills-bio-machine-learning-prediction-explanation",
@@ -302,7 +562,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "machine-learning/prediction-explanation"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-machine-learning-prediction-explanation"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-machine-learning-prediction-explanation"
+      ]
     },
     {
       "path": "bioskills-bio-reporting-automated-qc-reports",
@@ -310,7 +580,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "reporting/automated-qc-reports"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-reporting-automated-qc-reports"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-reporting-automated-qc-reports"
+      ]
     },
     {
       "path": "bioskills-bio-reporting-figure-export",
@@ -318,7 +598,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "reporting/figure-export"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-reporting-figure-export"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-reporting-figure-export"
+      ]
     },
     {
       "path": "bioskills-bio-reporting-jupyter-reports",
@@ -326,7 +616,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "reporting/jupyter-reports"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-reporting-jupyter-reports"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-reporting-jupyter-reports"
+      ]
     },
     {
       "path": "bioskills-bio-reporting-publication-tables",
@@ -334,7 +634,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "reporting/publication-tables"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-reporting-publication-tables"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-reporting-publication-tables"
+      ]
     },
     {
       "path": "bioskills-bio-reporting-quarto-reports",
@@ -342,7 +652,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "reporting/quarto-reports"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-reporting-quarto-reports"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-reporting-quarto-reports"
+      ]
     },
     {
       "path": "bioskills-bio-reporting-rmarkdown-reports",
@@ -350,7 +670,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "reporting/rmarkdown-reports"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-reporting-rmarkdown-reports"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-reporting-rmarkdown-reports"
+      ]
     },
     {
       "path": "bioskills-bio-temporal-genomics-trajectory-modeling",
@@ -358,7 +688,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "temporal-genomics/trajectory-modeling"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-temporal-genomics-trajectory-modeling"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-temporal-genomics-trajectory-modeling"
+      ]
     },
     {
       "path": "bioskills-bio-workflow-management-cwl-workflows",
@@ -366,15 +706,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "workflow-management/cwl-workflows"
-      }
-    },
-    {
-      "path": "bioskills-bio-workflow-management-nextflow-pipelines",
-      "source": {
-        "repository": "https://github.com/GPTomics/bioSkills",
-        "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
-        "path": "workflow-management/nextflow-pipelines"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-workflow-management-cwl-workflows"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-workflow-management-cwl-workflows"
+      ]
     },
     {
       "path": "bioskills-bio-workflow-management-snakemake-workflows",
@@ -382,7 +724,23 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "workflow-management/snakemake-workflows"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-workflow-management-snakemake-workflows"
+        },
+        {
+          "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
+          "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
+          "path": "skills/scientific-computing/snakemake-workflow-engine"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-workflow-management-snakemake-workflows",
+        "snakemake-workflow-engine"
+      ]
     },
     {
       "path": "bioskills-bio-workflow-management-wdl-workflows",
@@ -390,7 +748,17 @@
         "repository": "https://github.com/GPTomics/bioSkills",
         "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
         "path": "workflow-management/wdl-workflows"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-workflow-management-wdl-workflows"
+        }
+      ],
+      "replaces": [
+        "openai4s-bio-workflow-management-wdl-workflows"
+      ]
     },
     {
       "path": "biostudies-fetch",
@@ -398,14 +766,6 @@
         "repository": "https://github.com/ClawBio/ClawBio",
         "commit": "aff1e26a51effc10286394f7e514ab392eb44ccc",
         "path": "skills/biostudies-fetch"
-      }
-    },
-    {
-      "path": "brainstorming-research-ideas",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/brainstorming-research-ideas"
       }
     },
     {
@@ -422,7 +782,17 @@
         "repository": "https://github.com/KalarisLabs/research-agent-skills",
         "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
         "path": "skills/citation-verification"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/taobaoaz/nature-chemistry-skills",
+          "commit": "b5add3b9744017f93ce602f1cc5b47bd6d87d417",
+          "path": "skills/nature-ref-verifier"
+        }
+      ],
+      "replaces": [
+        "nature-ref-verifier"
+      ]
     },
     {
       "path": "cluster-config-test",
@@ -438,30 +808,6 @@
         "repository": "https://github.com/HeshamFS/materials-simulation-skills",
         "commit": "a4bd93c4224fadcb27495eb7b9c9e13bc02b9417",
         "path": "skills/core-numerical/convergence-study"
-      }
-    },
-    {
-      "path": "creative-thinking-for-research",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/creative-thinking-for-research"
-      }
-    },
-    {
-      "path": "dask-parallel-computing",
-      "source": {
-        "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
-        "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
-        "path": "skills/scientific-computing/dask-parallel-computing"
-      }
-    },
-    {
-      "path": "data-extractor",
-      "source": {
-        "repository": "https://github.com/ClawBio/ClawBio",
-        "commit": "aff1e26a51effc10286394f7e514ab392eb44ccc",
-        "path": "skills/data-extractor"
       }
     },
     {
@@ -494,7 +840,17 @@
         "repository": "https://github.com/google-deepmind/science-skills",
         "commit": "370f8f33e5bb27dffe8289ea9bdec436686613ce",
         "path": "skills/pubmed_database"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
+          "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
+          "path": "skills/scientific-writing/pubmed-database"
+        }
+      ],
+      "replaces": [
+        "sciagent-pubmed-database"
+      ]
     },
     {
       "path": "diagnostic-test-evaluation",
@@ -598,7 +954,17 @@
         "repository": "https://github.com/KalarisLabs/research-agent-skills",
         "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
         "path": "skills/fulltext-acquisition"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/taobaoaz/nature-chemistry-skills",
+          "commit": "b5add3b9744017f93ce602f1cc5b47bd6d87d417",
+          "path": "skills/nature-downloader"
+        }
+      ],
+      "replaces": [
+        "nature-downloader"
+      ]
     },
     {
       "path": "gaussian-process-materials",
@@ -614,14 +980,6 @@
         "repository": "https://github.com/learningmatter-mit/AtomisticSkills",
         "commit": "0aee5ec716616344a5420af74a6c43cf92fdc9ce",
         "path": "skills/general-arxiv-search"
-      }
-    },
-    {
-      "path": "general-biorxiv-search",
-      "source": {
-        "repository": "https://github.com/learningmatter-mit/AtomisticSkills",
-        "commit": "0aee5ec716616344a5420af74a6c43cf92fdc9ce",
-        "path": "skills/general-biorxiv-search"
       }
     },
     {
@@ -649,20 +1007,22 @@
       }
     },
     {
-      "path": "general-peer-review",
-      "source": {
-        "repository": "https://github.com/learningmatter-mit/AtomisticSkills",
-        "commit": "0aee5ec716616344a5420af74a6c43cf92fdc9ce",
-        "path": "skills/general-peer-review"
-      }
-    },
-    {
       "path": "general-plot-digitizer",
       "source": {
         "repository": "https://github.com/learningmatter-mit/AtomisticSkills",
         "commit": "0aee5ec716616344a5420af74a6c43cf92fdc9ce",
         "path": "skills/general-plot-digitizer"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/ClawBio/ClawBio",
+          "commit": "aff1e26a51effc10286394f7e514ab392eb44ccc",
+          "path": "skills/data-extractor"
+        }
+      ],
+      "replaces": [
+        "data-extractor"
+      ]
     },
     {
       "path": "general-presentation",
@@ -686,14 +1046,6 @@
         "repository": "https://github.com/wu-yc/LabClaw",
         "commit": "df378022e8b0764e5ee07df3e3a03e2fa7c7dd65",
         "path": "skills/general/generate_scientific_method_section"
-      }
-    },
-    {
-      "path": "geopandas-geospatial",
-      "source": {
-        "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
-        "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
-        "path": "skills/scientific-computing/geopandas-geospatial"
       }
     },
     {
@@ -721,532 +1073,28 @@
       }
     },
     {
-      "path": "kalaris-aeon",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/aeon"
-      }
-    },
-    {
-      "path": "kalaris-benchling-integration",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/benchling-integration"
-      }
-    },
-    {
-      "path": "kalaris-bioservices",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/bioservices"
-      }
-    },
-    {
-      "path": "kalaris-citation-management",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/citation-management"
-      }
-    },
-    {
-      "path": "kalaris-dask",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/dask"
-      }
-    },
-    {
-      "path": "kalaris-database-lookup",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/database-lookup"
-      }
-    },
-    {
-      "path": "kalaris-datalad",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/datalad"
-      }
-    },
-    {
-      "path": "kalaris-exa-search",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/exa-search"
-      }
-    },
-    {
-      "path": "kalaris-experimental-design",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/experimental-design"
-      }
-    },
-    {
-      "path": "kalaris-exploratory-data-analysis",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/exploratory-data-analysis"
-      }
-    },
-    {
-      "path": "kalaris-hugging-science",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/hugging-science"
-      }
-    },
-    {
-      "path": "kalaris-hypothesis-generation",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/hypothesis-generation"
-      }
-    },
-    {
-      "path": "kalaris-iso-standards-readiness",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/iso-standards-readiness"
-      }
-    },
-    {
-      "path": "kalaris-lab-hardware-cad",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/lab-hardware-cad"
-      }
-    },
-    {
-      "path": "kalaris-labarchive-integration",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/labarchive-integration"
-      }
-    },
-    {
-      "path": "kalaris-lamindb",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/lamindb"
-      }
-    },
-    {
-      "path": "kalaris-latex-posters",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/latex-posters"
-      }
-    },
-    {
-      "path": "kalaris-liteparse",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/liteparse"
-      }
-    },
-    {
-      "path": "kalaris-literature-review",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/literature-review"
-      }
-    },
-    {
-      "path": "kalaris-markdown-mermaid-writing",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/markdown-mermaid-writing"
-      }
-    },
-    {
-      "path": "kalaris-markitdown",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/markitdown"
-      }
-    },
-    {
-      "path": "kalaris-matlab",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/matlab"
-      }
-    },
-    {
-      "path": "kalaris-matplotlib",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/matplotlib"
-      }
-    },
-    {
-      "path": "kalaris-networkx",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/networkx"
-      }
-    },
-    {
-      "path": "kalaris-nextflow",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/nextflow"
-      }
-    },
-    {
-      "path": "kalaris-ontology-term-resolution",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/ontology-term-resolution"
-      }
-    },
-    {
-      "path": "kalaris-open-notebook",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/open-notebook"
-      }
-    },
-    {
-      "path": "kalaris-opentrons-integration",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/opentrons-integration"
-      }
-    },
-    {
-      "path": "kalaris-optimize-for-gpu",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/optimize-for-gpu"
-      }
-    },
-    {
-      "path": "kalaris-paper-lookup",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/paper-lookup"
-      }
-    },
-    {
-      "path": "kalaris-paperclip",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/paperclip"
-      }
-    },
-    {
-      "path": "kalaris-parallel-web",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/parallel-web"
-      }
-    },
-    {
-      "path": "kalaris-peer-review",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/peer-review"
-      }
-    },
-    {
-      "path": "kalaris-polars",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/polars"
-      }
-    },
-    {
-      "path": "kalaris-pptx-posters",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/pptx-posters"
-      }
-    },
-    {
-      "path": "kalaris-protocolsio-integration",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/protocolsio-integration"
-      }
-    },
-    {
-      "path": "kalaris-pylabrobot",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/pylabrobot"
-      }
-    },
-    {
-      "path": "kalaris-pymc",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/pymc"
-      }
-    },
-    {
-      "path": "kalaris-pymoo",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/pymoo"
-      }
-    },
-    {
-      "path": "kalaris-pytorch-lightning",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/pytorch-lightning"
-      }
-    },
-    {
-      "path": "kalaris-pyzotero",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/pyzotero"
-      }
-    },
-    {
-      "path": "kalaris-research-grants",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/research-grants"
-      }
-    },
-    {
-      "path": "kalaris-research-lookup",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/research-lookup"
-      }
-    },
-    {
-      "path": "kalaris-scholar-evaluation",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/scholar-evaluation"
-      }
-    },
-    {
-      "path": "kalaris-scientific-brainstorming",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/scientific-brainstorming"
-      }
-    },
-    {
-      "path": "kalaris-scientific-critical-thinking",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/scientific-critical-thinking"
-      }
-    },
-    {
-      "path": "kalaris-scientific-schematics",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/scientific-schematics"
-      }
-    },
-    {
-      "path": "kalaris-scientific-slides",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/scientific-slides"
-      }
-    },
-    {
-      "path": "kalaris-scientific-visualization",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/scientific-visualization"
-      }
-    },
-    {
-      "path": "kalaris-scientific-writing",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/scientific-writing"
-      }
-    },
-    {
-      "path": "kalaris-scikit-learn",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/scikit-learn"
-      }
-    },
-    {
-      "path": "kalaris-seaborn",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/seaborn"
-      }
-    },
-    {
-      "path": "kalaris-shap",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/shap"
-      }
-    },
-    {
-      "path": "kalaris-simpy",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/simpy"
-      }
-    },
-    {
-      "path": "kalaris-statistical-analysis",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/statistical-analysis"
-      }
-    },
-    {
-      "path": "kalaris-statistical-power",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/statistical-power"
-      }
-    },
-    {
-      "path": "kalaris-statsmodels",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/statsmodels"
-      }
-    },
-    {
-      "path": "kalaris-sympy",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/sympy"
-      }
-    },
-    {
-      "path": "kalaris-torch-geometric",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/torch-geometric"
-      }
-    },
-    {
-      "path": "kalaris-transformers",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/transformers"
-      }
-    },
-    {
-      "path": "kalaris-umap-learn",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/umap-learn"
-      }
-    },
-    {
-      "path": "kalaris-uncertainty-and-units",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/uncertainty-and-units"
-      }
-    },
-    {
-      "path": "kalaris-vaex",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/vaex"
-      }
-    },
-    {
-      "path": "kalaris-venue-templates",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/venue-templates"
-      }
-    },
-    {
-      "path": "kalaris-zarr-python",
-      "source": {
-        "repository": "https://github.com/KalarisLabs/research-agent-skills",
-        "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
-        "path": "skills/zarr-python"
-      }
-    },
-    {
       "path": "kdense-aeon",
       "source": {
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/aeon"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/aeon"
+        },
+        {
+          "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
+          "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
+          "path": "skills/scientific-computing/aeon"
+        }
+      ],
+      "replaces": [
+        "kalaris-aeon",
+        "sciagent-aeon"
+      ]
     },
     {
       "path": "kdense-benchling-integration",
@@ -1254,7 +1102,17 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/benchling-integration"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/benchling-integration"
+        }
+      ],
+      "replaces": [
+        "kalaris-benchling-integration"
+      ]
     },
     {
       "path": "kdense-bioservices",
@@ -1262,7 +1120,23 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/bioservices"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
+          "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
+          "path": "skills/genomics-bioinformatics/databases/bioservices-multi-database"
+        },
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/bioservices"
+        }
+      ],
+      "replaces": [
+        "bioservices-multi-database",
+        "kalaris-bioservices"
+      ]
     },
     {
       "path": "kdense-citation-management",
@@ -1270,7 +1144,17 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/citation-management"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/citation-management"
+        }
+      ],
+      "replaces": [
+        "kalaris-citation-management"
+      ]
     },
     {
       "path": "kdense-dask",
@@ -1278,7 +1162,23 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/dask"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
+          "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
+          "path": "skills/scientific-computing/dask-parallel-computing"
+        },
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/dask"
+        }
+      ],
+      "replaces": [
+        "dask-parallel-computing",
+        "kalaris-dask"
+      ]
     },
     {
       "path": "kdense-database-lookup",
@@ -1286,7 +1186,17 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/database-lookup"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/database-lookup"
+        }
+      ],
+      "replaces": [
+        "kalaris-database-lookup"
+      ]
     },
     {
       "path": "kdense-datalad",
@@ -1294,7 +1204,17 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/datalad"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/datalad"
+        }
+      ],
+      "replaces": [
+        "kalaris-datalad"
+      ]
     },
     {
       "path": "kdense-exa-search",
@@ -1302,7 +1222,17 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/exa-search"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/exa-search"
+        }
+      ],
+      "replaces": [
+        "kalaris-exa-search"
+      ]
     },
     {
       "path": "kdense-experimental-design",
@@ -1310,7 +1240,17 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/experimental-design"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/experimental-design"
+        }
+      ],
+      "replaces": [
+        "kalaris-experimental-design"
+      ]
     },
     {
       "path": "kdense-exploratory-data-analysis",
@@ -1318,7 +1258,23 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/exploratory-data-analysis"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/exploratory-data-analysis"
+        },
+        {
+          "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
+          "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
+          "path": "skills/scientific-computing/exploratory-data-analysis"
+        }
+      ],
+      "replaces": [
+        "kalaris-exploratory-data-analysis",
+        "sciagent-exploratory-data-analysis"
+      ]
     },
     {
       "path": "kdense-hugging-science",
@@ -1326,7 +1282,17 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/hugging-science"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/hugging-science"
+        }
+      ],
+      "replaces": [
+        "kalaris-hugging-science"
+      ]
     },
     {
       "path": "kdense-hypothesis-generation",
@@ -1334,7 +1300,23 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/hypothesis-generation"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/hypothesis-generation"
+        },
+        {
+          "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
+          "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
+          "path": "skills/scientific-writing/hypothesis-generation"
+        }
+      ],
+      "replaces": [
+        "kalaris-hypothesis-generation",
+        "sciagent-hypothesis-generation"
+      ]
     },
     {
       "path": "kdense-iso-standards-readiness",
@@ -1342,7 +1324,17 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/iso-standards-readiness"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/iso-standards-readiness"
+        }
+      ],
+      "replaces": [
+        "kalaris-iso-standards-readiness"
+      ]
     },
     {
       "path": "kdense-lab-hardware-cad",
@@ -1350,7 +1342,17 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/lab-hardware-cad"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/lab-hardware-cad"
+        }
+      ],
+      "replaces": [
+        "kalaris-lab-hardware-cad"
+      ]
     },
     {
       "path": "kdense-labarchive-integration",
@@ -1358,7 +1360,17 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/labarchive-integration"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/labarchive-integration"
+        }
+      ],
+      "replaces": [
+        "kalaris-labarchive-integration"
+      ]
     },
     {
       "path": "kdense-lamindb",
@@ -1366,7 +1378,23 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/lamindb"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/lamindb"
+        },
+        {
+          "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
+          "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
+          "path": "skills/systems-biology-multiomics/lamindb-data-management"
+        }
+      ],
+      "replaces": [
+        "kalaris-lamindb",
+        "lamindb-data-management"
+      ]
     },
     {
       "path": "kdense-latex-posters",
@@ -1374,7 +1402,17 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/latex-posters"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/latex-posters"
+        }
+      ],
+      "replaces": [
+        "kalaris-latex-posters"
+      ]
     },
     {
       "path": "kdense-liteparse",
@@ -1382,7 +1420,17 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/liteparse"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/liteparse"
+        }
+      ],
+      "replaces": [
+        "kalaris-liteparse"
+      ]
     },
     {
       "path": "kdense-literature-review",
@@ -1390,7 +1438,23 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/literature-review"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/literature-review"
+        },
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/literature-review"
+        }
+      ],
+      "replaces": [
+        "kalaris-literature-review",
+        "openai4s-literature-review"
+      ]
     },
     {
       "path": "kdense-markdown-mermaid-writing",
@@ -1398,7 +1462,17 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/markdown-mermaid-writing"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/markdown-mermaid-writing"
+        }
+      ],
+      "replaces": [
+        "kalaris-markdown-mermaid-writing"
+      ]
     },
     {
       "path": "kdense-markitdown",
@@ -1406,7 +1480,17 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/markitdown"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/markitdown"
+        }
+      ],
+      "replaces": [
+        "kalaris-markitdown"
+      ]
     },
     {
       "path": "kdense-matlab",
@@ -1414,7 +1498,23 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/matlab"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/matlab"
+        },
+        {
+          "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
+          "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
+          "path": "skills/scientific-computing/matlab-scientific-computing"
+        }
+      ],
+      "replaces": [
+        "kalaris-matlab",
+        "matlab-scientific-computing"
+      ]
     },
     {
       "path": "kdense-matplotlib",
@@ -1422,7 +1522,23 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/matplotlib"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/matplotlib"
+        },
+        {
+          "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
+          "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
+          "path": "skills/data-visualization/matplotlib-scientific-plotting"
+        }
+      ],
+      "replaces": [
+        "kalaris-matplotlib",
+        "matplotlib-scientific-plotting"
+      ]
     },
     {
       "path": "kdense-networkx",
@@ -1430,7 +1546,23 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/networkx"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/networkx"
+        },
+        {
+          "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
+          "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
+          "path": "skills/scientific-computing/networkx-graph-analysis"
+        }
+      ],
+      "replaces": [
+        "kalaris-networkx",
+        "networkx-graph-analysis"
+      ]
     },
     {
       "path": "kdense-nextflow",
@@ -1438,7 +1570,35 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/nextflow"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/GPTomics/bioSkills",
+          "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
+          "path": "workflow-management/nextflow-pipelines"
+        },
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/nextflow"
+        },
+        {
+          "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
+          "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
+          "path": "skills/scientific-computing/nextflow-workflow-engine"
+        },
+        {
+          "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
+          "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
+          "path": "skills/bioskills/bio-workflow-management-nextflow-pipelines"
+        }
+      ],
+      "replaces": [
+        "bioskills-bio-workflow-management-nextflow-pipelines",
+        "kalaris-nextflow",
+        "nextflow-workflow-engine",
+        "openai4s-bio-workflow-management-nextflow-pipelines"
+      ]
     },
     {
       "path": "kdense-ontology-term-resolution",
@@ -1446,7 +1606,17 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/ontology-term-resolution"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/ontology-term-resolution"
+        }
+      ],
+      "replaces": [
+        "kalaris-ontology-term-resolution"
+      ]
     },
     {
       "path": "kdense-open-notebook",
@@ -1454,7 +1624,17 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/open-notebook"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/open-notebook"
+        }
+      ],
+      "replaces": [
+        "kalaris-open-notebook"
+      ]
     },
     {
       "path": "kdense-opentrons-integration",
@@ -1462,7 +1642,29 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/opentrons-integration"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/opentrons-integration"
+        },
+        {
+          "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
+          "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
+          "path": "skills/lab-automation/opentrons-protocol-api"
+        },
+        {
+          "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
+          "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
+          "path": "legacy/opentrons-integration"
+        }
+      ],
+      "replaces": [
+        "kalaris-opentrons-integration",
+        "opentrons-protocol-api",
+        "sciagent-opentrons-integration"
+      ]
     },
     {
       "path": "kdense-optimize-for-gpu",
@@ -1470,7 +1672,17 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/optimize-for-gpu"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/optimize-for-gpu"
+        }
+      ],
+      "replaces": [
+        "kalaris-optimize-for-gpu"
+      ]
     },
     {
       "path": "kdense-paper-lookup",
@@ -1478,7 +1690,17 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/paper-lookup"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/paper-lookup"
+        }
+      ],
+      "replaces": [
+        "kalaris-paper-lookup"
+      ]
     },
     {
       "path": "kdense-paperclip",
@@ -1486,7 +1708,17 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/paperclip"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/paperclip"
+        }
+      ],
+      "replaces": [
+        "kalaris-paperclip"
+      ]
     },
     {
       "path": "kdense-parallel-web",
@@ -1494,7 +1726,17 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/parallel-web"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/parallel-web"
+        }
+      ],
+      "replaces": [
+        "kalaris-parallel-web"
+      ]
     },
     {
       "path": "kdense-peer-review",
@@ -1502,7 +1744,41 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/peer-review"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/learningmatter-mit/AtomisticSkills",
+          "commit": "0aee5ec716616344a5420af74a6c43cf92fdc9ce",
+          "path": "skills/general-peer-review"
+        },
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/peer-review"
+        },
+        {
+          "repository": "https://github.com/taobaoaz/nature-chemistry-skills",
+          "commit": "b5add3b9744017f93ce602f1cc5b47bd6d87d417",
+          "path": "skills/nature-reviewer"
+        },
+        {
+          "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
+          "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
+          "path": "skills/scientific-writing/peer-review-methodology"
+        },
+        {
+          "repository": "https://github.com/mims-harvard/ToolUniverse",
+          "commit": "23168a559128900f743be48f4094e4b99596f672",
+          "path": "skills/tooluniverse-scientific-peer-review"
+        }
+      ],
+      "replaces": [
+        "general-peer-review",
+        "kalaris-peer-review",
+        "nature-reviewer",
+        "peer-review-methodology",
+        "scientific-peer-review"
+      ]
     },
     {
       "path": "kdense-polars",
@@ -1510,7 +1786,17 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/polars"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/polars"
+        }
+      ],
+      "replaces": [
+        "kalaris-polars"
+      ]
     },
     {
       "path": "kdense-pptx-posters",
@@ -1518,7 +1804,17 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/pptx-posters"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/pptx-posters"
+        }
+      ],
+      "replaces": [
+        "kalaris-pptx-posters"
+      ]
     },
     {
       "path": "kdense-protocolsio-integration",
@@ -1526,7 +1822,35 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/protocolsio-integration"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/protocolsio-integration"
+        },
+        {
+          "repository": "https://github.com/mims-harvard/ToolUniverse",
+          "commit": "23168a559128900f743be48f4094e4b99596f672",
+          "path": "skills/tooluniverse-lab-protocols"
+        },
+        {
+          "repository": "https://github.com/ClawBio/ClawBio",
+          "commit": "aff1e26a51effc10286394f7e514ab392eb44ccc",
+          "path": "skills/protocols-io"
+        },
+        {
+          "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
+          "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
+          "path": "skills/lab-automation/protocolsio-integration"
+        }
+      ],
+      "replaces": [
+        "kalaris-protocolsio-integration",
+        "lab-protocols",
+        "protocols-io",
+        "sciagent-protocolsio-integration"
+      ]
     },
     {
       "path": "kdense-pylabrobot",
@@ -1534,7 +1858,23 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/pylabrobot"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/pylabrobot"
+        },
+        {
+          "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
+          "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
+          "path": "skills/lab-automation/pylabrobot"
+        }
+      ],
+      "replaces": [
+        "kalaris-pylabrobot",
+        "sciagent-pylabrobot"
+      ]
     },
     {
       "path": "kdense-pymc",
@@ -1542,7 +1882,17 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/pymc"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/pymc"
+        }
+      ],
+      "replaces": [
+        "kalaris-pymc"
+      ]
     },
     {
       "path": "kdense-pymoo",
@@ -1550,7 +1900,23 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/pymoo"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/pymoo"
+        },
+        {
+          "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
+          "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
+          "path": "skills/scientific-computing/pymoo"
+        }
+      ],
+      "replaces": [
+        "kalaris-pymoo",
+        "sciagent-pymoo"
+      ]
     },
     {
       "path": "kdense-pytorch-lightning",
@@ -1558,7 +1924,17 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/pytorch-lightning"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/pytorch-lightning"
+        }
+      ],
+      "replaces": [
+        "kalaris-pytorch-lightning"
+      ]
     },
     {
       "path": "kdense-pyzotero",
@@ -1566,7 +1942,17 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/pyzotero"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/pyzotero"
+        }
+      ],
+      "replaces": [
+        "kalaris-pyzotero"
+      ]
     },
     {
       "path": "kdense-research-grants",
@@ -1574,7 +1960,17 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/research-grants"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/research-grants"
+        }
+      ],
+      "replaces": [
+        "kalaris-research-grants"
+      ]
     },
     {
       "path": "kdense-research-lookup",
@@ -1582,7 +1978,17 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/research-lookup"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/research-lookup"
+        }
+      ],
+      "replaces": [
+        "kalaris-research-lookup"
+      ]
     },
     {
       "path": "kdense-scholar-evaluation",
@@ -1590,7 +1996,17 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/scholar-evaluation"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/scholar-evaluation"
+        }
+      ],
+      "replaces": [
+        "kalaris-scholar-evaluation"
+      ]
     },
     {
       "path": "kdense-scientific-brainstorming",
@@ -1598,7 +2014,35 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/scientific-brainstorming"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/brainstorming-research-ideas"
+        },
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/creative-thinking-for-research"
+        },
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/scientific-brainstorming"
+        },
+        {
+          "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
+          "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
+          "path": "skills/scientific-writing/scientific-brainstorming"
+        }
+      ],
+      "replaces": [
+        "brainstorming-research-ideas",
+        "creative-thinking-for-research",
+        "kalaris-scientific-brainstorming",
+        "sciagent-scientific-brainstorming"
+      ]
     },
     {
       "path": "kdense-scientific-critical-thinking",
@@ -1606,7 +2050,17 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/scientific-critical-thinking"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/scientific-critical-thinking"
+        }
+      ],
+      "replaces": [
+        "kalaris-scientific-critical-thinking"
+      ]
     },
     {
       "path": "kdense-scientific-schematics",
@@ -1614,7 +2068,17 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/scientific-schematics"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/scientific-schematics"
+        }
+      ],
+      "replaces": [
+        "kalaris-scientific-schematics"
+      ]
     },
     {
       "path": "kdense-scientific-slides",
@@ -1622,7 +2086,17 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/scientific-slides"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/scientific-slides"
+        }
+      ],
+      "replaces": [
+        "kalaris-scientific-slides"
+      ]
     },
     {
       "path": "kdense-scientific-visualization",
@@ -1630,7 +2104,23 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/scientific-visualization"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/scientific-visualization"
+        },
+        {
+          "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
+          "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
+          "path": "skills/data-visualization/scientific-visualization"
+        }
+      ],
+      "replaces": [
+        "kalaris-scientific-visualization",
+        "sciagent-scientific-visualization"
+      ]
     },
     {
       "path": "kdense-scientific-writing",
@@ -1638,7 +2128,23 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/scientific-writing"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/scientific-writing"
+        },
+        {
+          "repository": "https://github.com/taobaoaz/nature-chemistry-skills",
+          "commit": "b5add3b9744017f93ce602f1cc5b47bd6d87d417",
+          "path": "skills/nature-writing"
+        }
+      ],
+      "replaces": [
+        "kalaris-scientific-writing",
+        "nature-writing"
+      ]
     },
     {
       "path": "kdense-scikit-learn",
@@ -1646,7 +2152,23 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/scikit-learn"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/scikit-learn"
+        },
+        {
+          "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
+          "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
+          "path": "skills/scientific-computing/scikit-learn-machine-learning"
+        }
+      ],
+      "replaces": [
+        "kalaris-scikit-learn",
+        "scikit-learn-machine-learning"
+      ]
     },
     {
       "path": "kdense-seaborn",
@@ -1654,7 +2176,29 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/seaborn"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/seaborn"
+        },
+        {
+          "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
+          "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
+          "path": "skills/data-visualization/seaborn-statistical-plots"
+        },
+        {
+          "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
+          "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
+          "path": "legacy/seaborn-statistical-visualization"
+        }
+      ],
+      "replaces": [
+        "kalaris-seaborn",
+        "seaborn-statistical-plots",
+        "seaborn-statistical-visualization"
+      ]
     },
     {
       "path": "kdense-shap",
@@ -1662,7 +2206,23 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/shap"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/shap"
+        },
+        {
+          "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
+          "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
+          "path": "skills/scientific-computing/shap-model-explainability"
+        }
+      ],
+      "replaces": [
+        "kalaris-shap",
+        "shap-model-explainability"
+      ]
     },
     {
       "path": "kdense-simpy",
@@ -1670,7 +2230,17 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/simpy"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/simpy"
+        }
+      ],
+      "replaces": [
+        "kalaris-simpy"
+      ]
     },
     {
       "path": "kdense-statistical-analysis",
@@ -1678,7 +2248,23 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/statistical-analysis"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/statistical-analysis"
+        },
+        {
+          "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
+          "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
+          "path": "skills/biostatistics/statistical-analysis"
+        }
+      ],
+      "replaces": [
+        "kalaris-statistical-analysis",
+        "sciagent-statistical-analysis"
+      ]
     },
     {
       "path": "kdense-statistical-power",
@@ -1686,7 +2272,17 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/statistical-power"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/statistical-power"
+        }
+      ],
+      "replaces": [
+        "kalaris-statistical-power"
+      ]
     },
     {
       "path": "kdense-statsmodels",
@@ -1694,7 +2290,23 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/statsmodels"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/statsmodels"
+        },
+        {
+          "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
+          "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
+          "path": "skills/biostatistics/statsmodels-statistical-modeling"
+        }
+      ],
+      "replaces": [
+        "kalaris-statsmodels",
+        "statsmodels-statistical-modeling"
+      ]
     },
     {
       "path": "kdense-sympy",
@@ -1702,7 +2314,23 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/sympy"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/sympy"
+        },
+        {
+          "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
+          "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
+          "path": "skills/scientific-computing/sympy-symbolic-math"
+        }
+      ],
+      "replaces": [
+        "kalaris-sympy",
+        "sympy-symbolic-math"
+      ]
     },
     {
       "path": "kdense-torch-geometric",
@@ -1710,7 +2338,23 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/torch-geometric"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/torch-geometric"
+        },
+        {
+          "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
+          "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
+          "path": "skills/scientific-computing/torch-geometric-graph-neural-networks"
+        }
+      ],
+      "replaces": [
+        "kalaris-torch-geometric",
+        "torch-geometric-graph-neural-networks"
+      ]
     },
     {
       "path": "kdense-transformers",
@@ -1718,7 +2362,17 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/transformers"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/transformers"
+        }
+      ],
+      "replaces": [
+        "kalaris-transformers"
+      ]
     },
     {
       "path": "kdense-umap-learn",
@@ -1726,7 +2380,29 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/umap-learn"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/umap-learn"
+        },
+        {
+          "repository": "https://github.com/wu-yc/LabClaw",
+          "commit": "df378022e8b0764e5ee07df3e3a03e2fa7c7dd65",
+          "path": "skills/bio/umap-learn"
+        },
+        {
+          "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
+          "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
+          "path": "skills/scientific-computing/umap-learn"
+        }
+      ],
+      "replaces": [
+        "kalaris-umap-learn",
+        "labclaw-umap-learn",
+        "sciagent-umap-learn"
+      ]
     },
     {
       "path": "kdense-uncertainty-and-units",
@@ -1734,7 +2410,17 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/uncertainty-and-units"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/uncertainty-and-units"
+        }
+      ],
+      "replaces": [
+        "kalaris-uncertainty-and-units"
+      ]
     },
     {
       "path": "kdense-vaex",
@@ -1742,7 +2428,17 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/vaex"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/vaex"
+        }
+      ],
+      "replaces": [
+        "kalaris-vaex"
+      ]
     },
     {
       "path": "kdense-venue-templates",
@@ -1750,7 +2446,17 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/venue-templates"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/venue-templates"
+        }
+      ],
+      "replaces": [
+        "kalaris-venue-templates"
+      ]
     },
     {
       "path": "kdense-zarr-python",
@@ -1758,31 +2464,17 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/zarr-python"
-      }
-    },
-    {
-      "path": "lab-protocols",
-      "source": {
-        "repository": "https://github.com/mims-harvard/ToolUniverse",
-        "commit": "23168a559128900f743be48f4094e4b99596f672",
-        "path": "skills/tooluniverse-lab-protocols"
-      }
-    },
-    {
-      "path": "labclaw-umap-learn",
-      "source": {
-        "repository": "https://github.com/wu-yc/LabClaw",
-        "commit": "df378022e8b0764e5ee07df3e3a03e2fa7c7dd65",
-        "path": "skills/bio/umap-learn"
-      }
-    },
-    {
-      "path": "lamindb-data-management",
-      "source": {
-        "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
-        "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
-        "path": "skills/systems-biology-multiomics/lamindb-data-management"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/KalarisLabs/research-agent-skills",
+          "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
+          "path": "skills/zarr-python"
+        }
+      ],
+      "replaces": [
+        "kalaris-zarr-python"
+      ]
     },
     {
       "path": "linear-solvers",
@@ -1798,7 +2490,17 @@
         "repository": "https://github.com/mims-harvard/ToolUniverse",
         "commit": "23168a559128900f743be48f4094e4b99596f672",
         "path": "skills/tooluniverse-literature-deep-research"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/wu-yc/LabClaw",
+          "commit": "df378022e8b0764e5ee07df3e3a03e2fa7c7dd65",
+          "path": "skills/literature/tooluniverse-literature-deep-research"
+        }
+      ],
+      "replaces": [
+        "tooluniverse-literature-deep-research"
+      ]
     },
     {
       "path": "literature-parsing",
@@ -1814,7 +2516,17 @@
         "repository": "https://github.com/google-deepmind/science-skills",
         "commit": "370f8f33e5bb27dffe8289ea9bdec436686613ce",
         "path": "skills/literature_search_biorxiv"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/learningmatter-mit/AtomisticSkills",
+          "commit": "0aee5ec716616344a5420af74a6c43cf92fdc9ce",
+          "path": "skills/general-biorxiv-search"
+        }
+      ],
+      "replaces": [
+        "general-biorxiv-search"
+      ]
     },
     {
       "path": "literature-search-europepmc",
@@ -1838,22 +2550,6 @@
         "repository": "https://github.com/wu-yc/LabClaw",
         "commit": "df378022e8b0764e5ee07df3e3a03e2fa7c7dd65",
         "path": "skills/literature/literature_to_hypothesis"
-      }
-    },
-    {
-      "path": "matlab-scientific-computing",
-      "source": {
-        "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
-        "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
-        "path": "skills/scientific-computing/matlab-scientific-computing"
-      }
-    },
-    {
-      "path": "matplotlib-scientific-plotting",
-      "source": {
-        "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
-        "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
-        "path": "skills/data-visualization/matplotlib-scientific-plotting"
       }
     },
     {
@@ -1921,14 +2617,6 @@
       }
     },
     {
-      "path": "nature-downloader",
-      "source": {
-        "repository": "https://github.com/taobaoaz/nature-chemistry-skills",
-        "commit": "b5add3b9744017f93ce602f1cc5b47bd6d87d417",
-        "path": "skills/nature-downloader"
-      }
-    },
-    {
       "path": "nature-experiment-log",
       "source": {
         "repository": "https://github.com/taobaoaz/nature-chemistry-skills",
@@ -1942,14 +2630,6 @@
         "repository": "https://github.com/taobaoaz/nature-chemistry-skills",
         "commit": "b5add3b9744017f93ce602f1cc5b47bd6d87d417",
         "path": "skills/nature-figure"
-      }
-    },
-    {
-      "path": "nature-paper-card",
-      "source": {
-        "repository": "https://github.com/taobaoaz/nature-chemistry-skills",
-        "commit": "b5add3b9744017f93ce602f1cc5b47bd6d87d417",
-        "path": "skills/nature-paper-card"
       }
     },
     {
@@ -1985,59 +2665,11 @@
       }
     },
     {
-      "path": "nature-ref-verifier",
-      "source": {
-        "repository": "https://github.com/taobaoaz/nature-chemistry-skills",
-        "commit": "b5add3b9744017f93ce602f1cc5b47bd6d87d417",
-        "path": "skills/nature-ref-verifier"
-      }
-    },
-    {
-      "path": "nature-response",
-      "source": {
-        "repository": "https://github.com/taobaoaz/nature-chemistry-skills",
-        "commit": "b5add3b9744017f93ce602f1cc5b47bd6d87d417",
-        "path": "skills/nature-response"
-      }
-    },
-    {
-      "path": "nature-reviewer",
-      "source": {
-        "repository": "https://github.com/taobaoaz/nature-chemistry-skills",
-        "commit": "b5add3b9744017f93ce602f1cc5b47bd6d87d417",
-        "path": "skills/nature-reviewer"
-      }
-    },
-    {
       "path": "nature-statistics",
       "source": {
         "repository": "https://github.com/taobaoaz/nature-chemistry-skills",
         "commit": "b5add3b9744017f93ce602f1cc5b47bd6d87d417",
         "path": "skills/nature-statistics"
-      }
-    },
-    {
-      "path": "nature-writing",
-      "source": {
-        "repository": "https://github.com/taobaoaz/nature-chemistry-skills",
-        "commit": "b5add3b9744017f93ce602f1cc5b47bd6d87d417",
-        "path": "skills/nature-writing"
-      }
-    },
-    {
-      "path": "networkx-graph-analysis",
-      "source": {
-        "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
-        "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
-        "path": "skills/scientific-computing/networkx-graph-analysis"
-      }
-    },
-    {
-      "path": "nextflow-workflow-engine",
-      "source": {
-        "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
-        "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
-        "path": "skills/scientific-computing/nextflow-workflow-engine"
       }
     },
     {
@@ -2073,331 +2705,11 @@
       }
     },
     {
-      "path": "openai4s-bio-batch-downloads",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-database-access-batch-downloads"
-      }
-    },
-    {
-      "path": "openai4s-bio-data-visualization-color-palettes",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-data-visualization-color-palettes"
-      }
-    },
-    {
-      "path": "openai4s-bio-data-visualization-dimensionality-reduction-plots",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-data-visualization-dimensionality-reduction-plots"
-      }
-    },
-    {
-      "path": "openai4s-bio-data-visualization-distribution-plots",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-data-visualization-distribution-plots"
-      }
-    },
-    {
-      "path": "openai4s-bio-data-visualization-flow-and-transition-plots",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-data-visualization-flow-and-transition-plots"
-      }
-    },
-    {
-      "path": "openai4s-bio-data-visualization-forest-funnel-plots",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-data-visualization-forest-funnel-plots"
-      }
-    },
-    {
-      "path": "openai4s-bio-data-visualization-ggplot2-fundamentals",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-data-visualization-ggplot2-fundamentals"
-      }
-    },
-    {
-      "path": "openai4s-bio-data-visualization-heatmaps-clustering",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-data-visualization-heatmaps-clustering"
-      }
-    },
-    {
-      "path": "openai4s-bio-data-visualization-interactive-visualization",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-data-visualization-interactive-visualization"
-      }
-    },
-    {
-      "path": "openai4s-bio-data-visualization-matplotlib-fundamentals",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-data-visualization-matplotlib-fundamentals"
-      }
-    },
-    {
-      "path": "openai4s-bio-data-visualization-multipanel-figures",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-data-visualization-multipanel-figures"
-      }
-    },
-    {
-      "path": "openai4s-bio-data-visualization-network-visualization",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-data-visualization-network-visualization"
-      }
-    },
-    {
-      "path": "openai4s-bio-data-visualization-statistical-annotation",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-data-visualization-statistical-annotation"
-      }
-    },
-    {
-      "path": "openai4s-bio-data-visualization-upset-plots",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-data-visualization-upset-plots"
-      }
-    },
-    {
-      "path": "openai4s-bio-data-visualization-volcano-and-ma-plots",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-data-visualization-volcano-and-ma-plots"
-      }
-    },
-    {
-      "path": "openai4s-bio-entrez-fetch",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-database-access-entrez-fetch"
-      }
-    },
-    {
-      "path": "openai4s-bio-entrez-link",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-database-access-entrez-link"
-      }
-    },
-    {
-      "path": "openai4s-bio-entrez-search",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-database-access-entrez-search"
-      }
-    },
-    {
-      "path": "openai4s-bio-experimental-design-batch-design",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-experimental-design-batch-design"
-      }
-    },
-    {
-      "path": "openai4s-bio-experimental-design-multiple-testing",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-experimental-design-multiple-testing"
-      }
-    },
-    {
-      "path": "openai4s-bio-experimental-design-power-analysis",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-experimental-design-power-analysis"
-      }
-    },
-    {
-      "path": "openai4s-bio-experimental-design-randomization-blocking",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-experimental-design-randomization-blocking"
-      }
-    },
-    {
-      "path": "openai4s-bio-experimental-design-sample-size",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-experimental-design-sample-size"
-      }
-    },
-    {
-      "path": "openai4s-bio-machine-learning-biomarker-discovery",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-machine-learning-biomarker-discovery"
-      }
-    },
-    {
-      "path": "openai4s-bio-machine-learning-model-validation",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-machine-learning-model-validation"
-      }
-    },
-    {
-      "path": "openai4s-bio-machine-learning-omics-classifiers",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-machine-learning-omics-classifiers"
-      }
-    },
-    {
-      "path": "openai4s-bio-machine-learning-prediction-explanation",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-machine-learning-prediction-explanation"
-      }
-    },
-    {
-      "path": "openai4s-bio-reporting-automated-qc-reports",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-reporting-automated-qc-reports"
-      }
-    },
-    {
-      "path": "openai4s-bio-reporting-figure-export",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-reporting-figure-export"
-      }
-    },
-    {
-      "path": "openai4s-bio-reporting-jupyter-reports",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-reporting-jupyter-reports"
-      }
-    },
-    {
-      "path": "openai4s-bio-reporting-publication-tables",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-reporting-publication-tables"
-      }
-    },
-    {
-      "path": "openai4s-bio-reporting-quarto-reports",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-reporting-quarto-reports"
-      }
-    },
-    {
-      "path": "openai4s-bio-reporting-rmarkdown-reports",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-reporting-rmarkdown-reports"
-      }
-    },
-    {
-      "path": "openai4s-bio-temporal-genomics-trajectory-modeling",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-temporal-genomics-trajectory-modeling"
-      }
-    },
-    {
-      "path": "openai4s-bio-workflow-management-cwl-workflows",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-workflow-management-cwl-workflows"
-      }
-    },
-    {
-      "path": "openai4s-bio-workflow-management-nextflow-pipelines",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-workflow-management-nextflow-pipelines"
-      }
-    },
-    {
-      "path": "openai4s-bio-workflow-management-snakemake-workflows",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-workflow-management-snakemake-workflows"
-      }
-    },
-    {
-      "path": "openai4s-bio-workflow-management-wdl-workflows",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/bioskills/bio-workflow-management-wdl-workflows"
-      }
-    },
-    {
-      "path": "openai4s-literature-review",
-      "source": {
-        "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
-        "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
-        "path": "skills/literature-review"
-      }
-    },
-    {
       "path": "opencv-bioimage-analysis",
       "source": {
         "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
         "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
         "path": "skills/cell-biology/opencv-bioimage-analysis"
-      }
-    },
-    {
-      "path": "opentrons-protocol-api",
-      "source": {
-        "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
-        "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
-        "path": "skills/lab-automation/opentrons-protocol-api"
       }
     },
     {
@@ -2414,7 +2726,17 @@
         "repository": "https://github.com/KalarisLabs/research-agent-skills",
         "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
         "path": "skills/paper-card"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/taobaoaz/nature-chemistry-skills",
+          "commit": "b5add3b9744017f93ce602f1cc5b47bd6d87d417",
+          "path": "skills/nature-paper-card"
+        }
+      ],
+      "replaces": [
+        "nature-paper-card"
+      ]
     },
     {
       "path": "paper-corpus-rag",
@@ -2438,14 +2760,6 @@
         "repository": "https://github.com/PKU-YuanGroup/OpenAI4S",
         "commit": "9bfefac5436ec3e72bfd0e005f4802c39761aa44",
         "path": "skills/pdf-explore"
-      }
-    },
-    {
-      "path": "peer-review-methodology",
-      "source": {
-        "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
-        "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
-        "path": "skills/scientific-writing/peer-review-methodology"
       }
     },
     {
@@ -2486,15 +2800,17 @@
         "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
         "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
         "path": "skills/data-visualization/plotly-interactive-plots"
-      }
-    },
-    {
-      "path": "plotly-interactive-visualization",
-      "source": {
-        "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
-        "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
-        "path": "legacy/plotly-interactive-visualization"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
+          "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
+          "path": "legacy/plotly-interactive-visualization"
+        }
+      ],
+      "replaces": [
+        "plotly-interactive-visualization"
+      ]
     },
     {
       "path": "post-processing",
@@ -2510,14 +2826,6 @@
         "repository": "https://github.com/KalarisLabs/research-agent-skills",
         "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
         "path": "skills/presenting-conference-talks"
-      }
-    },
-    {
-      "path": "protocols-io",
-      "source": {
-        "repository": "https://github.com/ClawBio/ClawBio",
-        "commit": "aff1e26a51effc10286394f7e514ab392eb44ccc",
-        "path": "skills/protocols-io"
       }
     },
     {
@@ -2550,7 +2858,17 @@
         "repository": "https://github.com/KalarisLabs/research-agent-skills",
         "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
         "path": "skills/rebuttal-and-response-to-reviewers"
-      }
+      },
+      "additional_sources": [
+        {
+          "repository": "https://github.com/taobaoaz/nature-chemistry-skills",
+          "commit": "b5add3b9744017f93ce602f1cc5b47bd6d87d417",
+          "path": "skills/nature-response"
+        }
+      ],
+      "replaces": [
+        "nature-response"
+      ]
     },
     {
       "path": "reference-manager-interop",
@@ -2593,14 +2911,6 @@
       }
     },
     {
-      "path": "sciagent-aeon",
-      "source": {
-        "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
-        "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
-        "path": "skills/scientific-computing/aeon"
-      }
-    },
-    {
       "path": "sciagent-citation-management",
       "source": {
         "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
@@ -2609,107 +2919,11 @@
       }
     },
     {
-      "path": "sciagent-exploratory-data-analysis",
-      "source": {
-        "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
-        "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
-        "path": "skills/scientific-computing/exploratory-data-analysis"
-      }
-    },
-    {
-      "path": "sciagent-hypothesis-generation",
-      "source": {
-        "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
-        "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
-        "path": "skills/scientific-writing/hypothesis-generation"
-      }
-    },
-    {
-      "path": "sciagent-omero-integration",
-      "source": {
-        "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
-        "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
-        "path": "skills/medical-imaging/omero-integration"
-      }
-    },
-    {
-      "path": "sciagent-opentrons-integration",
-      "source": {
-        "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
-        "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
-        "path": "legacy/opentrons-integration"
-      }
-    },
-    {
-      "path": "sciagent-protocolsio-integration",
-      "source": {
-        "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
-        "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
-        "path": "skills/lab-automation/protocolsio-integration"
-      }
-    },
-    {
-      "path": "sciagent-pubmed-database",
-      "source": {
-        "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
-        "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
-        "path": "skills/scientific-writing/pubmed-database"
-      }
-    },
-    {
-      "path": "sciagent-pylabrobot",
-      "source": {
-        "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
-        "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
-        "path": "skills/lab-automation/pylabrobot"
-      }
-    },
-    {
-      "path": "sciagent-pymoo",
-      "source": {
-        "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
-        "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
-        "path": "skills/scientific-computing/pymoo"
-      }
-    },
-    {
-      "path": "sciagent-scientific-brainstorming",
-      "source": {
-        "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
-        "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
-        "path": "skills/scientific-writing/scientific-brainstorming"
-      }
-    },
-    {
       "path": "sciagent-scientific-schematics",
       "source": {
         "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
         "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
         "path": "skills/scientific-writing/scientific-schematics"
-      }
-    },
-    {
-      "path": "sciagent-scientific-visualization",
-      "source": {
-        "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
-        "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
-        "path": "skills/data-visualization/scientific-visualization"
-      }
-    },
-    {
-      "path": "sciagent-statistical-analysis",
-      "source": {
-        "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
-        "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
-        "path": "skills/biostatistics/statistical-analysis"
-      }
-    },
-    {
-      "path": "sciagent-umap-learn",
-      "source": {
-        "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
-        "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
-        "path": "skills/scientific-computing/umap-learn"
       }
     },
     {
@@ -2729,14 +2943,6 @@
       }
     },
     {
-      "path": "scientific-peer-review",
-      "source": {
-        "repository": "https://github.com/mims-harvard/ToolUniverse",
-        "commit": "23168a559128900f743be48f4094e4b99596f672",
-        "path": "skills/tooluniverse-scientific-peer-review"
-      }
-    },
-    {
       "path": "scientific-problem-selection",
       "source": {
         "repository": "https://github.com/mims-harvard/ToolUniverse",
@@ -2753,30 +2959,6 @@
       }
     },
     {
-      "path": "scikit-learn-machine-learning",
-      "source": {
-        "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
-        "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
-        "path": "skills/scientific-computing/scikit-learn-machine-learning"
-      }
-    },
-    {
-      "path": "seaborn-statistical-plots",
-      "source": {
-        "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
-        "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
-        "path": "skills/data-visualization/seaborn-statistical-plots"
-      }
-    },
-    {
-      "path": "seaborn-statistical-visualization",
-      "source": {
-        "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
-        "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
-        "path": "legacy/seaborn-statistical-visualization"
-      }
-    },
-    {
       "path": "segment-anything-model",
       "source": {
         "repository": "https://github.com/KalarisLabs/research-agent-skills",
@@ -2790,14 +2972,6 @@
         "repository": "https://github.com/KalarisLabs/research-agent-skills",
         "commit": "a74b0dbe5fa865d73b9f250ba5b0c9f107bd1baa",
         "path": "skills/sentence-transformers"
-      }
-    },
-    {
-      "path": "shap-model-explainability",
-      "source": {
-        "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
-        "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
-        "path": "skills/scientific-computing/shap-model-explainability"
       }
     },
     {
@@ -2841,35 +3015,11 @@
       }
     },
     {
-      "path": "snakemake-workflow-engine",
-      "source": {
-        "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
-        "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
-        "path": "skills/scientific-computing/snakemake-workflow-engine"
-      }
-    },
-    {
-      "path": "statsmodels-statistical-modeling",
-      "source": {
-        "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
-        "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
-        "path": "skills/biostatistics/statsmodels-statistical-modeling"
-      }
-    },
-    {
       "path": "surrogate-validation",
       "source": {
         "repository": "https://github.com/SFETNI/Deep-Matter-Chem-Skills",
         "commit": "0a3ad100a791b8e34facb423e4514a1ba4bd027f",
         "path": "skills/surrogate-active-learning/surrogate-validation"
-      }
-    },
-    {
-      "path": "sympy-symbolic-math",
-      "source": {
-        "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
-        "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
-        "path": "skills/scientific-computing/sympy-symbolic-math"
       }
     },
     {
@@ -2902,22 +3052,6 @@
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
         "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
         "path": "skills/timesfm-forecasting"
-      }
-    },
-    {
-      "path": "tooluniverse-literature-deep-research",
-      "source": {
-        "repository": "https://github.com/wu-yc/LabClaw",
-        "commit": "df378022e8b0764e5ee07df3e3a03e2fa7c7dd65",
-        "path": "skills/literature/tooluniverse-literature-deep-research"
-      }
-    },
-    {
-      "path": "torch-geometric-graph-neural-networks",
-      "source": {
-        "repository": "https://github.com/jaechang-hits/SciAgent-Skills",
-        "commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
-        "path": "skills/scientific-computing/torch-geometric-graph-neural-networks"
       }
     },
     {

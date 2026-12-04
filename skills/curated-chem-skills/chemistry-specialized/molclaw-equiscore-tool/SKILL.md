@@ -1,6 +1,6 @@
 ---
 name: molclaw-equiscore-tool
-description: 'Use when calling these MolClaw MCP tools: `mcp__molclaw-scp__equiscore_pipeline`, `mcp__molclaw-scp__equiscore_pocket`, `mcp__molclaw-scp__equiscore_screen`. Unified EquiScore skill for pocket extraction, pocket scoring, and end-to-end docking-to-score pipeline execution.'
+description: "Prepare and rank protein-ligand docking poses through MolClaw EquiScore services. Supports pocket extraction, scoring and combined pipelines, plus an end-to-end pose-preserving docking-to-ranking workflow."
 license: MIT license
 metadata:
   skill-author: PJLab
@@ -245,8 +245,18 @@ key_output = result["predictions_path"]
 ```
 
 
+## Additional workflows
+
+Use the primary instructions above for the default workflow. Read only the additional workflow needed for the task. Run its commands from its own directory.
+
+- [Docking Workflow](modes/docking-workflow/WORKFLOW.md): Prepare/convert aligned ligand poses, dock where needed, then run EquiScore pocket extraction and ranking.
+
+
 ## Source
 
 Adapted from [InternScience/MolClaw](https://github.com/InternScience/MolClaw/blob/c16be3a70deef4228f19930b4495ec2748fafa38/skills/L1_tools/molclaw-equiscore-tool/SKILL.md) at `c16be3a70deef4228f19930b4495ec2748fafa38`. Local changes cover package paths, required support files, and the selected workflow scope.
 
 Upstream terms: [LICENSE](LICENSE).
+
+
+Consolidated source record: [SOURCES.md](SOURCES.md).

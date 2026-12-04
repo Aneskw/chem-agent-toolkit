@@ -365,3 +365,6 @@ See `tooluniverse-data-wrangling` skill for format cookbook and bulk download pa
 Adapted from [mims-harvard/ToolUniverse](https://github.com/mims-harvard/ToolUniverse/blob/23168a559128900f743be48f4094e4b99596f672/skills/tooluniverse-spatial-transcriptomics/SKILL.md) at `23168a559128900f743be48f4094e4b99596f672`. Local changes cover package paths, required support files, and the selected workflow scope.
 
 Upstream terms: [LICENSE](LICENSE).
+
+
+Consolidated source record: [SOURCES.md](SOURCES.md).

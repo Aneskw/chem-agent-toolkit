@@ -18,7 +18,7 @@ The IUPHAR/BPS Guide to Pharmacology (GtoPdb) catalogues drug targets, ligands, 
 - Retrieving the IUPHAR family hierarchy (867 families) for receptor classification
 - Pulling structure descriptors (SMILES, InChI, InChIKey) for chemoinformatics
 - Mapping HGNC symbol → UniProt → GtoPdb target ID for cross-database integration
-- Use `chembl-database-bioactivity` for larger bioactivity datasets (2.4M+ compounds); GtoPdb is curated, smaller, with more annotation depth
+- Use `chembl` for larger bioactivity datasets (2.4M+ compounds); GtoPdb is curated, smaller, with more annotation depth
 - Use `dailymed-database` for FDA-approved drug labelling; GtoPdb is for pharmacology, not regulatory text
 
 ## Prerequisites
@@ -444,10 +444,10 @@ print(smiles_table([1627, 1638, 5466]).to_string(index=False))  # morphine, nalo
 
 ## Related Skills
 
-- `chembl-database-bioactivity` — Larger-scale bioactivity (2.4M+ compounds) for the same target classes
+- `chembl` — Larger-scale bioactivity (2.4M+ compounds) for the same target classes
 - `pubchem-compound-search` — Compound-centric chemoinformatics; cross-reference via PubChem CID from `/ligands/{id}/databaseLinks`
 - `dailymed-database` — FDA-approved label text for marketed drugs (regulatory complement)
-- `uniprot-protein-database` — Resolve the UniProt accession that GtoPdb cross-references
+- `bioskills-bio-uniprot-access` — Resolve the UniProt accession that GtoPdb cross-references
 
 ## References
 

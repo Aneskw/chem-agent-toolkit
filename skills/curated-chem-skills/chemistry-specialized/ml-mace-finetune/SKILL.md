@@ -43,7 +43,7 @@ MACE fine-tuning is divided into a data preparation step, a configuration genera
 | `--output-dir` | str | `./fine_tuning_data` | Directory to save the converted .xyz data |
 | `--val-split` | float | 0.1 | Fraction of data to set aside for validation |
 | `--seed` | int | 42 | Random seed for validation splitting |
-| `--vasp-stress-conversion`| flag | - | If set, multiplies stress values by -1/160.2x to convert VASP raw kB to eV/Å³ |
+| `--vasp-stress-conversion`| flag | - | If set, multiplies stress values by -1/1602.1766208 to convert VASP raw kB to eV/Å³ |
 
 ### Basic Arguments (Configuration Generation Script)
 
@@ -72,7 +72,7 @@ MACE fine-tuning is divided into a data preparation step, a configuration genera
 ### Advanced Parameters (Manual YAML Injection)
 
 > [!IMPORTANT]
-> The following parameters govern Optimizer, Regularization, and Scheduling. They are **NOT** exposed via the `prepare_mace_data.py` CLI. Note that `prepare_mace_data.py` exposes `--energy-weight`, `--forces-weight` (default 10.0), and `--stress-weight` which inject cleanly into the initial YAML. For all other properties below, you must manually append the keys to the generated `finetune_config.yaml` file prior to running `mace_run_train`.
+> The following parameters govern Optimizer, Regularization, and Scheduling. They are **NOT** exposed via the `prepare_mace_data.py` CLI. The configuration script `generate_mace_config.py` exposes `--energy-weight`, `--forces-weight` (default 10.0), and `--stress-weight` which inject cleanly into the initial YAML. For all other properties below, you must manually append the keys to the generated `finetune_config.yaml` file prior to running `mace_run_train`.
 
 #### Optimizer & Regularization
 
@@ -119,7 +119,7 @@ MACE fine-tuning is divided into a data preparation step, a configuration genera
 | `compute_stress` | bool | False | `True`, `False` | Include stress in training (auto-enabled by data script). |
 
 > [!WARNING]
-> **Stress Units**: MACE expects stress in `eV/Å³`. Raw VASP stress obtained directly via some JSON files may be in kilo-Bar (`kB`), which is ~160x larger and will cause catastrophic training divergence. The Atomate2 MCP tool handles this conversion automatically when `convert_units=True`. However, if your JSON labels contain raw `kB` stress, you MUST pass the `--vasp-stress-conversion` flag to `scripts/prepare_mace_data.py` to automatically scale them by `-1/160.2x`. For more details on unit standardization, see @[skills/general-property-units/SKILL.md].
+> **Stress Units**: MACE expects stress in `eV/Å³`. Raw VASP stress obtained directly via some JSON files may be in kilo-Bar (`kB`), which is ~1602x larger and will cause catastrophic training divergence. The Atomate2 MCP tool handles this conversion automatically when `convert_units=True`. However, if your JSON labels contain raw `kB` stress, you MUST pass the `--vasp-stress-conversion` flag to `scripts/prepare_mace_data.py` to automatically scale them by `-1/1602.1766208`. For more details on unit standardization, see @[skills/general-property-units/SKILL.md].
 
 > [!WARNING]
 > **Learning rate sensitivity for MACE-OMAT**: The official MACE docs recommend `lr=0.01` for MACE-MP-0, but MACE-OMAT-0-small requires `lr=1e-4` to avoid divergence. Higher values (1e-3, 0.01) cause catastrophic forgetting even with frozen backbone + EMA.
@@ -127,7 +127,7 @@ MACE fine-tuning is divided into a data preparation step, a configuration genera
 > [!IMPORTANT]
 > The generated `finetune_config.yaml` maps exactly to `mace_run_train` arguments. You can open and manually modify the YAML file before running `mace_run_train` to inject any advanced parameter.
 
-- [MACE Si-O fine-tuning with frozen backbone](examples/mace-sio-frozen/) — MACE-OMAT-0-small, 10 epochs
+- [WBM fine-tuning example](examples/mace-wbm-finetune/README.md) — MACE-OMAT-0-small, 10 epochs
 
 Usage:
 ```bash

@@ -420,7 +420,7 @@ xyzrender --smi "$SMILES" --hy -o caffeine.svg
 
 ```bash
 # 一键生成（SMILES → 3D 嵌入 → 论文级 SVG）
-xyzrender --smi "C1=CC(=CC=C1C(=O)O)C(=O)O" --hy --config paton -o aspirin.svg
+xyzrender --smi "CC(=O)Oc1ccccc1C(=O)O" --hy --config paton -o aspirin.svg
 ```
 
 ### 示例 2: 过渡态分析

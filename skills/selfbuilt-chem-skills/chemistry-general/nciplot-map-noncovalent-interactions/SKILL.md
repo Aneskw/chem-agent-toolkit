@@ -1,6 +1,7 @@
 ---
 name: nciplot-map-noncovalent-interactions
-description: Use NCIPLOT to generate reduced-density-gradient data and colored noncovalent-interaction surfaces from supplied WFN/WFX wavefunctions or molecular XYZ geometries.
+description: Use NCIPLOT to generate reduced-density-gradient data and colored noncovalent-interaction surfaces
+  from supplied WFN/WFX wavefunctions or molecular XYZ geometries.
 ---
 
 # Map noncovalent contacts with NCIPLOT
@@ -78,3 +79,9 @@ Keep the cubes beside the script. The generated script uses the density cube as 
 The generated blue-green-red scale associates negative signed density with attractive contacts, values near zero with weak van der Waals contacts, and positive values with repulsive regions. Compare the locations of these surfaces with the molecular geometry. A color or patch alone does not establish a bond, a stabilization energy or the cause of an observed selectivity.
 
 An empty scatter file or absent surface can reflect the chosen reporting cutoffs, display isovalue or spatial box; check these and the log before concluding that interactions are absent. For comparisons across structures, keep the density method, grid and display settings consistent. Preserve the cubes, input and log with any saved visualization so that the map remains interpretable.
+
+## Existing NCIPLOT 4.2 environments
+
+The main workflow targets NCIPLOT **4.4**. If reproducing a calculation specifically with the pinned 4.2 implementation, use [the complete 4.2 route](references/nciplot-4-2.md), including its XYZ filtering reference. Keep its settings and generated viewer script together.
+
+**Do not mix versions' input keywords or cube color units.** In the documented 4.4 route the signed-density cube is in atomic units; the pinned 4.2 route stores it multiplied by 100, while its DAT values remain unscaled. The legacy filtering procedure is specific to its inspected implementation; consult the selected version's source before translating it to another release.

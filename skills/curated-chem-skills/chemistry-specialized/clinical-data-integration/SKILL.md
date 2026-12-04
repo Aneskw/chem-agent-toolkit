@@ -21,7 +21,7 @@ Clinical data integration starts with data harmonization. Different hospitals co
 ## LOOK UP, DON'T GUESS
 When uncertain about any scientific fact, SEARCH databases first rather than reasoning from memory. A database-verified answer is always more reliable than a guess.
 
-**Differentiation**: This skill emphasizes *regulatory-grade data integration* across the full drug lifecycle. For focused FAERS signal detection with quantitative scoring, see `tooluniverse-adverse-event-detection`. For general pharmacovigilance workflows, see `tooluniverse-pharmacovigilance`.
+**Differentiation**: This skill emphasizes *regulatory-grade data integration* across the full drug lifecycle. For focused FAERS signal detection with quantitative scoring, see `adverse-event-detection`. For general pharmacovigilance workflows, see `tooluniverse-pharmacovigilance`.
 
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: aimat-xtb
-description: 'Run semiempirical tight-binding quantum-chemistry calculations with the Grimme group''s xtb program from the command line: single-point energies, geometry optimizations (--opt), vibrational frequencies and thermochemistry (--hess/--ohess), implicit solvation (ALPB/GBSA), and method selection across GFN0/GFN1/GFN2-xTB and the GFN-FF force field. Also covers the new g-xTB general-purpose method and CREST conformer/rotamer searches. Use whenever the user wants to optimize a molecule, get energies/frequencies/free energies, pre-screen geometries cheaply, search conformers, or mentions xtb, GFN2-xTB, GFN-FF, g-xTB, crest, ALPB, or an xtbopt/coord/.CHRG file.'
+description: "Run and interpret semiempirical xTB/CREST calculations with explicit method, charge, spin and convergence settings. Includes direct CLI guidance and an alternative workflow through ASE or dpdata."
 compatibility: Requires the `xtb` binary on PATH (and `crest` for conformer search). g-xTB needs the separate g-xtb release.
 metadata:
   domain: computational-chemistry
@@ -211,8 +211,18 @@ If the user wants to run on a cluster (Slurm etc.) or screen many structures,
   g-xTB https://github.com/grimme-lab/g-xtb
 
 
+## Additional workflows
+
+Use the primary instructions above for the default workflow. Read only the additional workflow needed for the task. Run its commands from its own directory.
+
+- [Ase Dpdata](modes/ase-dpdata/WORKFLOW.md): Use xTB through the packaged ASE or dpdata bridge; use the primary guide for direct xTB/CREST CLI calculations.
+
+
 ## Source
 
 Adapted from [aimat-lab/agent-skills](https://github.com/aimat-lab/agent-skills/blob/255436690891676f755d26e9f50cea368ea664fb/xtb/SKILL.md) at `255436690891676f755d26e9f50cea368ea664fb`. Local changes cover package paths, required support files, and the selected workflow scope.
 
 The pinned upstream repository does not include a top-level license file.
+
+
+Consolidated source record: [SOURCES.md](SOURCES.md).

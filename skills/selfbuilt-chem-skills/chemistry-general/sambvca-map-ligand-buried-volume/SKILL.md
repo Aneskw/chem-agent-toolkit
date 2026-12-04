@@ -1,6 +1,7 @@
 ---
 name: sambvca-map-ligand-buried-volume
-description: Calculate and compare ligand buried volumes, quadrant occupancies and topographic steric maps from prepared molecular coordinates using the SambVca 2.1 web interface.
+description: Calculate and compare ligand buried volumes, quadrant occupancies and topographic steric maps from
+  prepared molecular coordinates using the SambVca 2.1 web interface.
 ---
 
 # Map a catalytic pocket with SambVca
@@ -57,3 +58,10 @@ Save each run under a distinct local stem, for example `cu-binap-r3p5`, and reco
 A page with no calculated tables or map is an incomplete run, not evidence of zero buried volume. If preview shows the wrong subset or orientation, correct those selections and rerun before comparing results. Zero free or buried volume, if actually returned in a completed table, is a geometric result under the chosen settings and should first be checked against the retained atoms and sphere placement.
 
 For a free ligand requiring an artificial coordination direction, the official help's **ADD DUMMY** path uses three atoms P1, P2 and P3 to define a plane, with P1 the coordinating atom. Inspect the direction in preview and use **INVERT DUMMY** when needed; retain the externally justified donor-to-center distance with the result.
+
+## Ligand-only inputs and map conventions
+
+**Ligand-only mode:** load the prepared ligand instead. Select its donor atom (or the intended multi-atom coordination point) in the coordination-point control and enter the supplied distance to the putative metal center in angstroms. Zero distance would center the sphere on the donor, which changes the quantity being measured. For an NHC, the carbene carbon can define the coordination point, the geometric average of its two adjacent ring N atoms can define the ligand-side z direction with **Z-negative**, and one ring N can define the xz plane. This example is appropriate only when that direction represents the intended coordination geometry; otherwise supply appropriate axis-defining atoms. If an external direction is needed, **ADD DUMMY** uses three plane-defining atoms P1, P2 and P3, with P1 the coordination atom. Preview its direction and invert the dummy if necessary. Remove any non-ligand atoms and continue with the same calculation and output steps below. Record the distance and its structural justification; this is a constructed metal position, not a measured position supplied in the file.
+
+
+Each quadrant percentage is normalized to its own quadrant volume; the four percentages are not additive contributions to the total percentage. A steric map reports surface height in the retained orientation, not local buried-volume percentage. For the specific Ru/Cp* sphere/radii/orientation choices, read [the conditional protocol](references/ru-cpstar.md). A symmetric ring centroid alone cannot fix an xz plane; choose a chemically corresponding off-axis anchor.

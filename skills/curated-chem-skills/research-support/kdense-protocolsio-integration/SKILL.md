@@ -1,6 +1,6 @@
 ---
 name: kdense-protocolsio-integration
-description: Reads, validates, and safely exports protocols.io data with current official REST/MCP contracts, or creates non-executing mutation plans. The bundled client makes bounded official-host GET requests only with explicit --execute. Use only for tasks explicitly targeting protocols.io or an exact protocols.io protocol version.
+description: "Search and retrieve protocols.io protocols, steps, references and PDF output; validate authentication and pagination, and plan protocol writes. Includes REST helpers and a standalone protocol-download bridge."
 license: MIT
 allowed-tools: Read Write Python
 compatibility: Bundled CLIs require Python 3.11+ and use only the standard library. Offline validation and planning need no credentials or network. REST reads require HTTPS access to official protocols.io hosts and usually a named bearer token; network access is disabled unless --execute is supplied. The scripts never load .env files or execute mutations.
@@ -272,8 +272,18 @@ the author list, year, and version from that record. If the record lists a journ
 or publisher DOI, cite the published version instead.
 
 
+## Additional workflows
+
+Use the primary instructions above for the default workflow. Read only the additional workflow needed for the task. Run its commands from its own directory.
+
+- [Protocol Download](modes/protocol-download/WORKFLOW.md): Use the standalone bridge to retrieve protocol steps, references and PDF output; use the primary workflow for REST authentication, validation and planned writes.
+
+
 ## Source
 
 Adapted from [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills/blob/c21d13b3cc2894680229ba9959a53281acb9200e/skills/protocolsio-integration/SKILL.md) at `c21d13b3cc2894680229ba9959a53281acb9200e`. Local changes cover package paths, required support files, and the selected workflow scope.
 
 Upstream terms: [LICENSE.md](LICENSE.md).
+
+
+Consolidated source record: [SOURCES.md](SOURCES.md).

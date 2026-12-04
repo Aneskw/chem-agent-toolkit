@@ -1,6 +1,6 @@
 ---
 name: open-targets
-description: Query the Open Targets Platform GraphQL API for target-disease associations, genetic and clinical evidence, tractability and safety liabilities, target prioritisation metrics, known drugs and mechanisms of action, and disease ontology. Use this skill for target identification and validation, target-disease evidence review, druggability assessment, drug repurposing, and resolving gene, disease, and drug names to Ensembl, MONDO, and ChEMBL identifiers. Also trigger when a query mentions Open Targets, platform.opentargets.org, association scores, tractability buckets, or api.platform.opentargets.org.
+description: "Retrieve and interpret Open Targets target-disease associations, target profiles and locus-to-gene evidence through GraphQL. Includes focused association/query helpers and an additional standalone GraphQL client."
 license: MIT
 allowed-tools: Read Write Edit Bash
 compatibility: Requires Python 3.10+ and outbound HTTPS access to api.platform.opentargets.org. The bundled client uses only the Python standard library and needs no API key or account. Data is CC0; the API is a shared public resource, so batch requests rather than looping.
@@ -195,8 +195,18 @@ scores with their release and their datatype breakdown, never as a probability o
 verify anything decision-relevant against the primary source the evidence record names.
 
 
+## Additional workflows
+
+Use the primary instructions above for the default workflow. Read only the additional workflow needed for the task. Run its commands from its own directory.
+
+- [Graphql Client](modes/graphql-client/WORKFLOW.md): Use the standalone GraphQL query helper for target profiles, disease associations and locus-to-gene queries.
+
+
 ## Source
 
 Adapted from [K-Dense-AI/drug-discovery-agent-skills](https://github.com/K-Dense-AI/drug-discovery-agent-skills/blob/d6b040531874bd9cfae5571ef7216246582a560c/skills/open-targets/SKILL.md) at `d6b040531874bd9cfae5571ef7216246582a560c`. Local changes cover package paths, required support files, and the selected workflow scope.
 
 Upstream terms: [LICENSE.md](LICENSE.md).
+
+
+Consolidated source record: [SOURCES.md](SOURCES.md).

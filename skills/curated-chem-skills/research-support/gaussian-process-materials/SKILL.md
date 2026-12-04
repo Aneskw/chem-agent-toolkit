@@ -166,7 +166,7 @@ def cross_validate_gpr(
 
     pred_df = pd.DataFrame(rows)
     mae = mean_absolute_error(pred_df["y_true"], pred_df["y_pred"])
-    rmse = mean_squared_error(pred_df["y_true"], pred_df["y_pred"], squared=False)
+    rmse = (mean_squared_error(pred_df["y_true"], pred_df["y_pred"]) ** 0.5)
     coverage_1sigma = (pred_df["abs_error"] <= pred_df["y_std"]).mean()
     coverage_2sigma = (pred_df["abs_error"] <= 2 * pred_df["y_std"]).mean()
 

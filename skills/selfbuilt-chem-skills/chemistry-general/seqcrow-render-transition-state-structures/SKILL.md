@@ -1,79 +1,69 @@
 ---
 name: seqcrow-render-transition-state-structures
-description: Create transition-state structure figures from supplied molecular coordinates or quantum-chemistry output using SEQCROW in ChimeraX, including reactive-bond annotations, orientation, and PNG export.
+description: Render supplied transition-state coordinates in ChimeraX with SEQCROW, adding specified forming/breaking
+  bonds and persistent atom or bond highlights before image export.
 ---
 
-# Transition-state figures with SEQCROW
+# Annotated transition-state molecular figures
 
-Render supplied structures and mark identified forming or breaking bonds. The reactive atoms and scientific assignment must come from the supplied calculation or user; a graphical TS bond does not validate a transition state or establish a mechanism.
+Use this workflow when coordinates and the chemical identities of the features to depict are already supplied. Choose TS-bond annotation for forming/breaking atom pairs, persistent highlighting for emphasis on atoms or ordinary covalent bonds, or both. These visual annotations do not establish a transition state, bond order, or mechanism.
 
-## Setup and inputs
+## Prepare the application and inputs
 
-Use **UCSF ChimeraX 1.12** from the [official download page](https://www.rbvi.ucsf.edu/chimerax/download.html) and **SEQCROW 1.10.2** from this [pinned official wheel](https://raw.githubusercontent.com/QChASM/SEQCROW/449e6853aeef0469057b62742889e657ca2224e8/dist/seqcrow-1.10.2-py3-none-any.whl). The bundle declares ChimeraX compatibility from 1.6 through 1.14 and includes AaronTools. No Gaussian installation is needed to render existing files.
+Use **ChimeraX 1.12 with SEQCROW 1.10.2** in an interactive graphical session. Obtain ChimeraX from its [official download page](https://www.rbvi.ucsf.edu/chimerax/download.html). In ChimeraX, choose **Tools → More Tools…**, find [SEQCROW in the Toolshed](https://cxtoolshed.rbvi.ucsf.edu/apps/seqcrow), install release 1.10.2, and restart ChimeraX. Confirm the installed versions. The bundle declares compatibility with ChimeraX 1.6–1.14; this workflow targets 1.12.
 
-Open ChimeraX and install the downloaded wheel through its **ChimeraX command line**, using its actual local path:
+Have these inputs ready:
 
-```text
-toolshed install "C:/work/seqcrow-1.10.2-py3-none-any.whl"
-```
+- An existing coordinate file, normally XYZ, and its absolute path. SEQCROW also opens Gaussian input/output and ORCA output; for calculation output, confirm the displayed structure is the intended geometry.
+- Scientifically identified atom pairs for forming/breaking bonds, plus atoms or covalent bonds to emphasize. Map those identities to the opened model; do not assume an XYZ row number equals an atom name.
+- An output path, image format, dimensions in pixels, and background choice.
 
-Restart ChimeraX. When replacing an existing SEQCROW installation, the [official installation instructions](https://github.com/QChASM/SEQCROW/blob/449e6853aeef0469057b62742889e657ca2224e8/README.md#installation) prescribe `toolshed uninstall SEQCROW`, a restart, then installation and another restart.
+Keep the original coordinate file. `tsbond` replaces covalent bond representations with pseudobonds in the open model, creating a temporary covalent bond first if the pair was unbonded. Work on this display model without overwriting the source structure.
 
-Prepare these inputs:
+## Open, style, and identify the model
 
-| Input | Required preparation |
-| --- | --- |
-| Structure | A single-geometry `.xyz`, or supported quantum-chemistry output such as a Gaussian `.log`. For XYZ: atom count, comment line, then element and Cartesian x/y/z for every atom. |
-| Reactive endpoints | Two identified atoms per forming/breaking bond, in the same molecular model. |
-| Orientation | Two distinct atoms defining the desired viewing direction. |
-| Output | A writable directory and a new PNG filename. |
-
-Commands below run inside ChimeraX, not a system shell. Replace example paths, model IDs, and atom names with those for the supplied structure.
-
-## Import, annotate, and orient
-
-Open the structure in a fresh ChimeraX session:
+Enter commands in the **ChimeraX command line**. Paths and selections below are replaceable examples.
 
 ```text
-open "C:/work/ts.xyz"
+open "D:/figures/input/ts.xyz"
 ```
 
-For existing Gaussian output, substitute its `.log` path. Check that the displayed geometry is the intended one. The Models panel identifies model IDs. Hover over an atom to find its name; `#1@C1` means atom C1 in model 1. In XYZ imports, names count each element separately (C1, C2, O1, etc.); they are not global XYZ row numbers.
+Alternatively use **File → Open**. In the **Models** tool, note the atomic model ID and hide other structures that should not appear. Under **Presets**, choose SEQCROW's **ball-stick-endcap** for balls on nonhydrogen atoms and sticks/endcaps on hydrogens. Its **sticks** preset hides most carbon-bound hydrogens; choose it only when that omission suits the figure.
 
-For a ball-and-stick presentation, choose SEQCROW's **ball-stick-endcap** preset. It draws non-hydrogen atoms as balls and sticks and hydrogen atoms as sticks/endcaps.
+Hover over atoms to obtain names/specifiers and check them against the supplied chemical identities. For example, `select #1@C1` selects atom C1 in model 1; replace both identifiers with those actually displayed. Unqualified `@C1` can match several models.
 
-Select the first reactive atom with Ctrl-click, then add the second with Ctrl-Shift-click. Confirm that exactly those two atoms are selected in the same model, then run:
+For interactive selection, **Ctrl-click** an atom or bond to replace the selection and **Ctrl-Shift-click** to toggle additional items. Selected objects have a green outline.
+
+## Annotate the selected features
+
+**Forming/breaking bonds:** select exactly the two intended atoms in the same atomic model, then run:
 
 ```text
-tsbond sel transparency 50
+tsbond sel
+select clear
 ```
 
-Repeat with a new two-atom selection for each additional reactive bond. This creates a graphical pseudobond and removes the corresponding ordinary bond from the working model, if present. It does not alter atom positions. The 50 setting gives a half-transparent depiction; valid values are strictly between 0 and 100.
+Repeat pair-by-pair for each requested connection. The pair can be bonded or unbonded. Selecting existing covalent bonds is also supported; one pair per invocation avoids converting other inadvertently selected bonds. Inspect the **TS bonds** child group and the visible endpoints. The default is a pale cyan, partially transparent, undashed connection.
 
-Orient along a separate pair of atoms. For example, **if C1 and O1 are the intended orientation pair in model 1**:
+Optional `color`, `radius`, and `transparency` keywords style the TS-bond group: changing them for another pair in the same model also restyles earlier TS bonds. Start with the defaults. The transparency parameter must be strictly between 0 and 100.
+
+**Persistent emphasis:** after TS-bond annotation, select the desired atoms or ordinary covalent bonds and run:
 
 ```text
-lookDown #1@C1 atom2 #1@O1 axis z
+highlight sel
+select clear
 ```
 
-The default z axis points out of the screen; x and y are alternatives. Both atom specifications must match the same model. `lookDown` rotates the model's coordinates about the second atom; it is not merely a camera change. Use the same chemically corresponding orientation pair for related figures, then adjust framing with the mouse as needed. Keep the original coordinate file unchanged.
+The default green highlight, scale 1.5, remains after clearing the selection. It is a marker/link overlay attached to the original model. Highlighting handles atoms and covalent bonds, not TS pseudobonds; emphasize their endpoint atoms or style the TS group instead. For emphasis alone, skip the `tsbond` step.
 
-## Export and inspect
+To remove emphasis, reselect the original atoms/bonds and run `~highlight sel`, then clear the selection. To restart bond annotation from original connectivity, reopen the untouched coordinate file. `~tsbond sel` removes selected TS pseudobonds but only attempts to recreate a chemically reasonable covalent bond; it is not an exact restoration route.
 
-Export the visible scene to a new file:
+## Compose, export, and inspect
 
-```text
-save "C:/work/ts.png" width 2400 supersample 3 transparentBackground true
-```
+Rotate with the left mouse button, translate with the right mouse button, and frame the requested features. Run `select clear` before saving: ordinary selection outlines appear in exported images.
 
-Width is in pixels; omitted height follows the window aspect ratio. Supersampling 3 smooths edges and is also the default. Transparent background adds an alpha channel to PNG. These are example presentation settings. See [Save Image options](https://www.rbvi.ucsf.edu/chimerax/docs/user/commands/save.html#image) when another size or background is required.
+Choose **File → Save…**, select **PNG**, **TIFF**, or **JPEG**, and set the destination and pixel dimensions. Set supersampling and background transparency there as needed; use a format supporting transparency, such as PNG, for transparent backgrounds. Save, then inspect the saved image at its intended display size for readable annotations and unclipped geometry.
 
-Open the PNG and confirm framing, atom visibility, and reactive-bond depiction. It contains the displayed scene, including other visible models. For an editable handoff, additionally save the session under a new name:
+Deliver the image path with a brief record of the source coordinates, annotated pairs/features, and export dimensions/background. The image communicates the supplied structure and annotation choices; it does not validate the stationary point.
 
-```text
-save "C:/work/ts-figure.cxs"
-```
-
-A coordinate-only XYZ export does not preserve the figure's graphical annotations.
-
-If the Log reports `2 atoms must be selected` or `atoms must be on the same structure`, correct the selection before repeating `tsbond`. If orientation does nothing, check the model ID and both atom names, and ensure the two endpoints are distinct. Inspect the model after either operation before exporting; graphical annotations and orientation do not establish optimization convergence, vibrational character, or relative energy.
+If annotation is absent, check the selection and model visibility. The Log reports `2 atoms must be selected`, `atoms must be on the same structure`, or invalid transparency for the corresponding TS-bond errors. An empty selection has nothing to annotate. A selected TS pseudobond alone does not produce a `highlight` overlay.

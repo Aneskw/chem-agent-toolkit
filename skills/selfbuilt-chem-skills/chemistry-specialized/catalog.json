@@ -1,6 +1,12 @@
 {
   "skills": [
     {
+      "path": "aaron-screen-catalyst-stereoselectivity",
+      "papers": [
+        "10.1002/adsc.202000936"
+      ]
+    },
+    {
       "path": "aggregate-augmented-reaction-predictions",
       "source": {
         "repository": "https://github.com/Aneskw/chem-agent-toolkit",
@@ -155,12 +161,6 @@
       ]
     },
     {
-      "path": "crystalexplorer-analyze-hirshfeld-contact-fingerprints",
-      "papers": [
-        "10.1016/j.molstruc.2024.139035"
-      ]
-    },
-    {
       "path": "defect-formation-reference",
       "source": {
         "repository": "https://github.com/Aneskw/chem-agent-toolkit",
@@ -191,14 +191,9 @@
       ]
     },
     {
-      "path": "easyspin-compare-xq-band-frozen-spectra",
-      "papers": [
-        "10.1002/anie.202318956"
-      ]
-    },
-    {
       "path": "easyspin-simulate-frozen-solution-epr",
       "papers": [
+        "10.1002/anie.202318956",
         "10.1038/s41557-025-01945-2"
       ]
     },
@@ -225,45 +220,21 @@
       }
     },
     {
-      "path": "freestyle-review-peptide-msms-spectra",
+      "path": "flowjo-compare-ros-probe-fluorescence",
       "papers": [
-        "10.1021/acs.jmedchem.0c01464"
+        "10.1038/s41467-023-41268-9"
       ]
     },
     {
-      "path": "gaussian-build-rhodium-free-energy-profiles",
+      "path": "flowjo-quantify-annexin-pi-populations",
       "papers": [
-        "10.1038/s41467-024-52209-5"
+        "10.1038/s41467-023-41268-9"
       ]
     },
     {
       "path": "gaussian-calculate-dp4plus-compatible-giao-shielding",
       "papers": [
         "10.1021/acs.joc.2c01962"
-      ]
-    },
-    {
-      "path": "gaussian-calculate-nmr-shielding-and-couplings",
-      "papers": [
-        "10.1021/jacs.3c12597"
-      ]
-    },
-    {
-      "path": "gaussian-calculate-rhodium-thf-free-energies",
-      "papers": [
-        "10.1038/s41929-021-00643-9"
-      ]
-    },
-    {
-      "path": "gaussian-export-ecd-transition-data",
-      "papers": [
-        "10.1002/anie.202403707"
-      ]
-    },
-    {
-      "path": "gaussian-validate-palladium-stationary-points",
-      "papers": [
-        "10.1039/d2nj04657a"
       ]
     },
     {
@@ -341,30 +312,12 @@
       }
     },
     {
-      "path": "mnova-calculate-internal-standard-nmr-purity",
-      "papers": [
-        "10.1021/acs.jmedchem.5c00520"
-      ]
-    },
-    {
-      "path": "mnova-review-and-export-nmr-documents",
-      "papers": [
-        "10.1038/s41467-024-48936-4"
-      ]
-    },
-    {
       "path": "nmr-kinetics-deconvolution",
       "source": {
         "repository": "https://github.com/Aneskw/chem-agent-toolkit",
         "commit": "1e7cada4f693501b35e69b99676cdcbcc801c29c",
         "path": "skills/nmr-kinetics-deconvolution"
       }
-    },
-    {
-      "path": "olex2-refine-small-molecule-crystal-models",
-      "papers": [
-        "10.1039/d3sc04474b"
-      ]
     },
     {
       "path": "parent-standardized-lead-triage",
@@ -378,12 +331,6 @@
       "path": "pca-doe-initial-batch",
       "papers": [
         "10.1038/s41586-021-03213-y"
-      ]
-    },
-    {
-      "path": "pkcsm-predict-admet-properties",
-      "papers": [
-        "10.1016/j.molstruc.2024.139035"
       ]
     },
     {
@@ -439,6 +386,13 @@
         "commit": "1e7cada4f693501b35e69b99676cdcbcc801c29c",
         "path": "skills/generated/verified20-LJMZ9IL6-resource-label-fix/prepare-single-product-reaction-sequences"
       }
+    },
+    {
+      "path": "prism-fit-inhibitory-dose-response",
+      "papers": [
+        "10.1038/s41467-023-41268-9",
+        "10.3390/molecules29050936"
+      ]
     },
     {
       "path": "quasi-harmonic-volume-scan",
@@ -502,9 +456,24 @@
       ]
     },
     {
-      "path": "scipy-analyze-initial-rates-isotope-effects-and-orders",
+      "path": "scipy-analyze-calibrated-thiol-reactivity",
       "papers": [
-        "10.1002/anie.202419127"
+        "10.1021/acs.joc.2c01530"
+      ]
+    },
+    {
+      "path": "scipy-analyze-reaction-kinetics",
+      "papers": [
+        "10.1002/anie.202416089",
+        "10.1002/anie.202419127",
+        "10.1002/anie.202424273",
+        "10.1021/acs.orglett.4c04586",
+        "10.1021/acscatal.0c05225",
+        "10.1021/acscatal.1c03014",
+        "10.1021/acscatal.5c03915",
+        "10.1021/acscatal.5c05647",
+        "10.1038/s41929-019-0346-z",
+        "10.1039/c9sc00603f"
       ]
     },
     {
@@ -514,14 +483,12 @@
       ]
     },
     {
-      "path": "scipy-check-depletion-and-catalyst-rate-linearity",
-      "papers": [
-        "10.1039/c9sc00603f"
-      ]
-    },
-    {
       "path": "scipy-compare-intensity-and-lifetime-quenching",
       "papers": [
+        "10.1002/chem.202304010",
+        "10.1002/cjoc.202400705",
+        "10.1021/acscatal.5c04424",
+        "10.1038/s41467-022-30655-3",
         "10.1039/d4qo01153h"
       ]
     },
@@ -532,12 +499,6 @@
       ]
     },
     {
-      "path": "scipy-compare-transition-state-ensemble-selectivity",
-      "papers": [
-        "10.1002/chem.202001236"
-      ]
-    },
-    {
       "path": "scipy-extract-second-order-rates-from-absorbance",
       "papers": [
         "10.1039/d1cc06786a",
@@ -545,9 +506,9 @@
       ]
     },
     {
-      "path": "scipy-fit-concentration-or-pressure-orders",
+      "path": "scipy-fit-descriptor-selectivity-correlations",
       "papers": [
-        "10.1002/anie.202424273"
+        "10.1016/j.tetlet.2024.155247"
       ]
     },
     {
@@ -557,33 +518,16 @@
       ]
     },
     {
-      "path": "scipy-fit-first-order-substrate-depletion",
-      "papers": [
-        "10.1038/s41929-019-0346-z"
-      ]
-    },
-    {
-      "path": "scipy-fit-grouped-initial-rate-orders",
-      "papers": [
-        "10.1002/anie.202416089"
-      ]
-    },
-    {
-      "path": "scipy-fit-hammett-diastereoselectivity",
-      "papers": [
-        "10.1021/acscatal.2c00464"
-      ]
-    },
-    {
-      "path": "scipy-fit-hammett-enantioselectivity",
-      "papers": [
-        "10.1038/s41467-025-57381-w"
-      ]
-    },
-    {
       "path": "scipy-fit-hammett-rate-correlations",
       "papers": [
         "10.1039/d5sc02831k"
+      ]
+    },
+    {
+      "path": "scipy-fit-hammett-selectivity",
+      "papers": [
+        "10.1021/acscatal.2c00464",
+        "10.1038/s41467-025-57381-w"
       ]
     },
     {
@@ -592,24 +536,6 @@
         "10.1016/j.polymer.2022.124712",
         "10.1021/acs.macromol.0c02198",
         "10.1021/acs.macromol.4c00699"
-      ]
-    },
-    {
-      "path": "scipy-fit-rate-concentration-or-loading",
-      "papers": [
-        "10.1021/acs.orglett.4c04586",
-        "10.1021/acscatal.0c05225",
-        "10.1021/acscatal.5c03915",
-        "10.1021/acscatal.5c05647"
-      ]
-    },
-    {
-      "path": "scipy-fit-stern-volmer-quenching",
-      "papers": [
-        "10.1002/chem.202304010",
-        "10.1002/cjoc.202400705",
-        "10.1021/acscatal.5c04424",
-        "10.1038/s41467-022-30655-3"
       ]
     },
     {
@@ -659,7 +585,7 @@
       ]
     },
     {
-      "path": "swissadme-screen-druglikeness",
+      "path": "swissadme-pkcsm-screen-admet",
       "papers": [
         "10.1016/j.molstruc.2024.139035"
       ]

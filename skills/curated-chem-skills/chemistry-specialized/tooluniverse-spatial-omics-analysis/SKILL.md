@@ -39,12 +39,12 @@ Apply when users:
 - Ask "What cell-cell interactions occur in this spatial domain?"
 
 **NOT for** (use other skills instead):
-- Single gene interpretation without spatial context -> Use `tooluniverse-target-research`
+- Single gene interpretation without spatial context -> Use `target-research`
 - Variant interpretation -> Use `tooluniverse-variant-interpretation`
-- Drug safety profiling -> Use `tooluniverse-adverse-event-detection`
+- Drug safety profiling -> Use `adverse-event-detection`
 - Disease-only analysis without spatial data -> Use `tooluniverse-multiomic-disease-characterization`
 - GWAS analysis -> Use `tooluniverse-gwas-*` skills
-- Bulk RNA-seq (non-spatial) -> Use `tooluniverse-systems-biology`
+- Bulk RNA-seq (non-spatial) -> Use `systems-biology`
 
 ---
 

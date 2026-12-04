@@ -143,13 +143,7 @@ def analyze_protein_network(
 
     # Try STRING first (always available)
     try:
-        network_result = tu.tools.STRING_get_network(
-            protein_ids=string_ids,
-            species=species,
-            confidence_score=confidence_score,
-            add_nodes=0,
-            network_type="functional"
-        )
+        network_result = tu.tools.STRING_get_network(species=species, identifiers='\r'.join(string_ids), required_score=int(round(confidence_score * 1000)), limit=0)
 
         if network_result["status"] == "success":
             network_edges = network_result["data"]
@@ -252,26 +246,7 @@ def analyze_protein_network(
         print(f"\n🔬 Phase 4: Searching structural data...")
         structural_data = []
 
-        for protein in proteins[:3]:  # Limit to first 3 proteins
-            try:
-                struct_result = tu.tools.SASBDB_search_entries(
-                    query=protein,
-                    method="all",
-                    limit=5
-                )
-
-                if struct_result["status"] == "success":
-                    results = struct_result.get("data", {}).get("results", [])
-                    if results:
-                        structural_data.extend(results)
-                        print(f"  ✅ {protein}: Found {len(results)} SAXS/SANS entries")
-                    else:
-                        print(f"  ℹ️  {protein}: No structural data")
-                else:
-                    warnings.append(f"SASBDB search failed for {protein}")
-
-            except Exception as e:
-                warnings.append(f"SASBDB error for {protein}: {str(e)}")
+        warnings.append("SASBDB offers molecule-type listings, not protein-name search; structural lookup skipped.")
 
     # ============================================================================
     # Return Results

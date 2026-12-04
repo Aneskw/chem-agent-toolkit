@@ -450,7 +450,7 @@ print({"title": (ct.get("title") or "").strip(),
 
 - `pdb-database` — RCSB PDB for the atomic-model side of EMDB cross-references
 - `alphafold-database-access` — AI-predicted structures (complement to experimental EMDB maps)
-- `uniprot-protein-database` — Resolve organism / sequence context for an EMDB sample
+- `bioskills-bio-uniprot-access` — Resolve organism / sequence context for an EMDB sample
 - `cellxgene-census` — Tissue/cell-type expression data complementary to structural surveys
 
 ## References

@@ -1,8 +1,6 @@
 ---
 name: molclaw-generative-molecular-design
-description: 'Generative molecular design using REINVENT4: de novo generation, mol-to-mol transformation, scaffold R-group exploration, linker design, and peptide generation. Includes full iteration protocol aligned with L3 methodology.
-
-  '
+description: "MCP-hosted molecule/peptide design and iterative service workflow; distinct from local REINVENT configuration."
 license: MIT license
 metadata:
   skill-author: PJLab
